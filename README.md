@@ -8,54 +8,49 @@ No JavaScript, external assets, libraries, network requests, or saved data are u
 
 ## Play
 
-Open [index.html](index.html) in a current desktop browser. The game works offline.
+Open [index.html](index.html) in a current browser. The game works offline.
 
 Modern versions of Chrome, Edge, Firefox, and Safari are supported. The game relies on the CSS `:has()` selector to reveal each completed stage.
 
 ## How it works
 
-The game unfolds down a single page. Each cleared room reveals the next one:
+The game unfolds down a single page. Each cleared room reveals the next one. Choose a track on the opening screen:
 
-1. Identity Verification
-2. Temporal Compliance
-3. Emergency Contact
-4. Consent to Be Processed
-5. Exit Interview
+- **Standard escape:** Identity Verification, Temporal Compliance, Emergency Contact, Consent to Be Processed and the Exit Interview.
+- **Management track:** a harder route with headcount planning, budget allocation, delegation, a backdated termination and sign-off.
 
-Choose a track on the opening screen:
-
-- **Standard escape:** the original five rooms.
-- **Management track:** a harder route with headcount, budgeting, delegation, backdating and sign-off. It has its own ending, secret ending and violations.
+Each track has its own ending, secret ending, hints and hidden violations.
 
 Look closely at the expandable policy notes. They contain everything needed to solve the puzzles.
 
 There is more on the page than the main route:
 
 - **Assistance** is available in some rooms. It is logged.
-- **Three policy violations** are hidden in places a careful applicant would not look.
-- **A second disposition** exists for applicants whose answers are wrong in exactly the right way.
+- **Three policy violations** per track are hidden in places a careful applicant would not look.
+- **A second disposition** exists on each track for applicants whose answers are wrong in exactly the right way.
 
-Both endings show a performance review with your assistance requests, confessed violations and a rating.
+Every ending shows a performance review with your assistance requests, confessed violations and a rating.
 
 Finish both tracks, and the form will finally have nothing left to ask you.
 
-The ending includes a print-ready certificate. Use the browser’s normal print command to print it; plain HTML cannot open the print dialog by itself.
+Every ending has a print-ready version. Use the browser’s normal print command to print it; plain HTML cannot open the print dialog by itself.
 
 ## Implementation notes
 
-- Native form validation (`required` and `pattern`) checks text answers.
-- Radio buttons, checkboxes, a `<select>`, and `number`/`date` inputs hold answer state.
+- Native form validation (`required` and exact, case-insensitive `pattern`s) checks typed answers.
+- Radio buttons, checkboxes and a `<select>` hold choice answers.
 - A masthead radio pair switches between the Standard and Management tracks.
-- CSS `:valid`, `:checked`, and `:has()` control the progression, completion messages, and progress rail.
-- `<details>` elements provide optional lore and hints.
-- CSS counters tally opened hints and confessed violations for the scorecard.
-- `@media print` displays whichever ending is unlocked cleanly when printed.
+- CSS `:valid`, `:checked` and `:has()` control the progression, feedback, endings and progress rail.
+- `<details>` elements hold policy documents and hidden violations. Hints are radio buttons, so once requested they stay logged.
+- CSS counters show "n / 5" progress and tally hints and violations for the scorecard.
+- `@media print` prints whichever ending is unlocked.
+- The favicon is an inline SVG, so the game stays a single file.
 
 ## Files
 
 ```text
 FormHell/
-├── index.html      # The complete playable game, including its CSS
+├── index.html      # The complete playable game, including its CSS and favicon
 ├── build-plan.md   # Design plan and implementation decisions
 └── README.md       # This file
 ```
