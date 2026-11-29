@@ -393,6 +393,24 @@ Implementation notes:
 - The secret rails, the finale gate and the "both alternatives" line use `:is()` lists of the alternative conditions (S2x, S3x, S4x on the standard track; M2x, M3x on Management). The full condition table is in the CSS comments.
 - Print hides the case file and the File button, so a printout shows only the ending.
 
+## Processing-time clock
+
+A clock counts the player's time in the form ("Time in system", `MM:SS`). It shows in three places:
+
+- next to the dots in both progress bars, ticking live;
+- as a "Time in system" row on every scorecard;
+- in the final disposition, as "Total time in system: 12:41. Your processing time has been noted."
+
+It starts at page load and freezes while the selected track shows any of its endings. It resumes when the player amends an answer or switches to the other track, so the time adds up across the whole visit, and the final disposition shows the total for both tracks. It stops at 99 minutes.
+
+Implementation notes:
+
+- Two registered integer properties, `--clock-m` and `--clock-s` (`@property`, `inherits: true`), are animated on `<body>`: `clock-s 60s steps(60) infinite` and `clock-m 5940s steps(99) forwards`. Because they inherit, any `.clock` element can show them: `counter-reset: clock-m var(--clock-m) clock-s var(--clock-s)` and `counter(…, decimal-leading-zero)` in `::before`.
+- The animations must live on an element that is always rendered. An element inside a hidden ending would only start its animation when it appears.
+- Pausing is `animation-play-state: paused` on `body`, when `#mode-standard` is checked with any standard ending condition, or `#mode-management` with any Management one. These are the same `:is()` condition lists as the final disposition gate.
+- Both animations pause and resume together, so minutes and seconds stay in step.
+- The reduced-motion rule (`animation-duration: .01ms !important` on everything) would fast-forward the clock to 99 minutes. A second reduced-motion rule restores `body { animation-duration: 60s, 5940s !important; }`; the clock isn't motion.
+
 ## Final disposition
 
 When both tracks have reached an ending, any of the four standard-track endings combined with any of the three Management endings, a final section appears below the current track: **"Nothing further is required."** The form has nothing left to ask. If an alternative disposition is showing on both tracks, an extra red line reads "Alternative dispositions claimed on both tracks. The Department no longer knows what you are, and has filed you under “Other”."
