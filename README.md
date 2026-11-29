@@ -8,7 +8,7 @@ No JavaScript, external assets, libraries, network requests, or saved data are u
 
 ## Play
 
-Open [index.html](index.html) in a current browser. The game works offline.
+**[Play Form Hell online](https://areaneofob.github.io/FormHell/)**, or download [index.html](index.html) and open it in a current browser. The game works offline.
 
 Modern versions of Chrome, Edge, Firefox, and Safari are supported. The game relies on the CSS `:has()` selector to reveal each completed stage.
 
