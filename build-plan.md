@@ -329,3 +329,15 @@ The following details were added during feasibility review and are required for 
 - **Never give a single answer as a range or step limit.** Number and date inputs let the player step with arrow keys, the scroll wheel or the spinner, and stepping always lands on a value the field accepts. `min="3" max="3"` therefore hands out the answer. Exact-value answers must be text inputs with a `pattern`. (M1 and M4 originally used `type="number"` and `type="date"` and could be solved by pressing an arrow key.)
 - **Hints are one-way.** Each hint is a visually hidden radio button with its own `name` (`hint-1` … `hint-6`), inside a "Request assistance" label. A checked radio cannot be unchecked by clicking, Space or arrow keys, so the request stays logged until the page is reloaded. Once checked, the label is hidden. Don't use a checkbox here: a hidden checkbox keeps keyboard focus, and a second Space press unchecks it. (Hints were originally `<details>`, and closing one un-logged it.)
 - Text answers have `autocapitalize="off" autocorrect="off" spellcheck="false"`, so phone keyboards don't rewrite answers. Inputs outside the forms (the track radios and `#v-clause`) have `autocomplete="off"`, so "Return to Form Hell" (a reload) starts fresh in Firefox too.
+
+## Final disposition
+
+When both tracks have reached an ending, in any combination of standard and secret endings, a final section appears below the current track: **"Nothing further is required."** The form has nothing left to ask. If both secret endings were claimed, an extra red line reads "You are now the terms and the department."
+
+The section offers the one thing the tagline promised did not exist: a **Cancel** button. Pressing it hides the entire page and leaves a black screen reading "Application withdrawn. You were never here." with a "Begin again" link, which reloads the page.
+
+Implementation notes:
+
+- The gate is `body:is(<standard ending>, <standard secret>):is(<management ending>, <self-managed>)`, using the same flat ID conditions as the track gates. `:has()` may sit inside `:is()`; only `:has()` inside `:has()` is forbidden.
+- The section sits outside both `<main>` elements, so it shows whichever track is selected, and it hides again if either track is un-solved.
+- Cancel is a lone radio button, so it cannot be undone. `body:has(#cancel:checked) > :not(.withdrawn)` hides everything else, including the red-alert overlay.
