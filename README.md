@@ -35,8 +35,6 @@ Every ending shows a performance review with your assistance requests, confessed
 
 Finish all three tracks, and the form will finally have nothing left to ask you.
 
-Every ending has a print-ready version. Use the browser’s normal print command to print it; plain HTML cannot open the print dialog by itself.
-
 ## Implementation notes
 
 - Native form validation (`required` and exact, case-insensitive `pattern`s) checks typed answers.
@@ -47,7 +45,6 @@ Every ending has a print-ready version. Use the browser’s normal print command
 - CSS counters show "n / 5" progress, tally hints and violations for the scorecard, and count filed dispositions in the case file.
 - Filing an ending is a lone radio button, so it stays filed for the rest of the visit.
 - The clock is two registered `@property` integers animated on `<body>` and shown with counters. It pauses on endings with `animation-play-state`.
-- `@media print` prints whichever ending is unlocked.
 - The favicon is an inline SVG, so the game stays a single file.
 - Room results are announced to screen readers through live regions, and each completion message has a "Proceed" link to the next room. Automated accessibility checks (axe) run with the tests.
 
