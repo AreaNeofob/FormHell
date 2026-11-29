@@ -90,5 +90,4 @@ These are deliberately out of scope because they break the ground rules:
 
 - Saved progress or high scores. These need storage or a server.
 - Analytics or tracking. These need network requests.
-- Sound effects on state changes. CSS can't play audio.
 - Random or daily puzzles. CSS can't generate randomness. (Several fixed variants as separate pages would still be possible.)
