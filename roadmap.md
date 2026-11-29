@@ -88,6 +88,20 @@ The case file and alternative dispositions are built (see the build plan). The p
 - **CSS "slot machine":** stack the revision labels and cycle them with a fast `steps()` animation. Whichever label is on top when the player clicks Begin gets selected, so the pick is effectively random.
 - **Daily form:** a scheduled GitHub Action republishes the site each day with that day's revision. The randomness happens at build time, and the game stays JS-free.
 
+### Remembering endings across visits
+The case file forgets everything on reload, because no data is saved. **Case reference numbers** would let players carry progress between visits without breaking that rule. It's the classic video-game password save, in bureaucratic form:
+
+- Filing an ending shows a reference number on its stamp, e.g. `REF 0-0/PO-4471`, one fixed number per ending.
+- The case file gets a "Restore from case references" area with seven short text fields. Each field's `pattern` accepts only its own ending's reference.
+- A valid reference marks that ending as filed, exactly like pressing its File button. The redaction, the "n / 7" count and the "complete" message all count either one.
+- Works across devices and browsers, and needs no storage. The player keeps the numbers ("Keep your case references. The Department will not.").
+
+To build: each list item's condition becomes `body:is(:has(#file-x:checked), :has(#ref-x:valid))`. The references should be hard to guess but easy to type, and accepted in either letter case.
+
+Rejected alternatives:
+- **`:visited` links:** browsers limit `:visited` to colour changes, so it can't drive the count, and clearing history wipes it.
+- **`localStorage`:** needs JavaScript.
+
 ### Departmental objectives
 List challenge goals on the opening screen so players know what to replay for: finish with no assistance, confess every violation, file all seven dispositions, finish both tracks under par time. The scorecards and case file already detect most of these.
 
