@@ -1,8 +1,10 @@
 {
   "name": "formhell-tests",
   "private": true,
-  "description": "Test tooling for Form Hell. The game itself (index.html) has no dependencies.",
+  "description": "Build and test tooling for Form Hell. The game itself (index.html) has no dependencies.",
   "scripts": {
+    "build": "node scripts/build.js",
+    "check": "node scripts/build.js --check",
     "test": "playwright test",
     "test:chromium": "playwright test --project=chromium"
   },
