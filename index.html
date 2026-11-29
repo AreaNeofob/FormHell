@@ -72,7 +72,7 @@
     .tagline { margin: 0; color: var(--red); font-size: clamp(1.2rem, 3vw, 1.65rem); }
     .intro { max-width: 54ch; color: #c6c5bb; font-size: 1.06rem; }
 
-    .button, .escape-link {
+    .button {
       display: inline-block;
       width: fit-content;
       border: 1px solid var(--amber);
@@ -86,7 +86,7 @@
       transition: transform .15s ease, background .15s ease;
     }
 
-    .button:hover, .button:focus-visible, .escape-link:hover, .escape-link:focus-visible {
+    .button:hover, .button:focus-visible {
       background: #ffd17e;
       transform: translate(-2px, -2px);
       outline: 3px solid #fff;
@@ -368,7 +368,6 @@
     .ending--secret .eyebrow { color: #8f231c; }
     .ending--secret .ending-inner { border-color: var(--red); color: #2b1412; background: #f1d6cc; }
     .ending--secret h2 { color: #8f231c; font-size: clamp(2rem, 7vw, 3.4rem); }
-    .ending--secret .escape-link { border-color: var(--red); background: var(--red); }
     .quiet { margin-top: 1.5rem; color: #45534a; font-size: .9rem; }
     .ending--secret .quiet { color: #6b3b35; }
     .quiet a { color: inherit; }
@@ -617,20 +616,11 @@
     @media (max-width: 520px) { .progress { padding-inline: .2rem; } .progress-label { font-size: .58rem; } }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
     @media (prefers-reduced-motion: reduce) { body { animation-duration: 60s, 5940s !important; } }
-    @media print {
-      /* Hide the rooms, not the form: the endings live inside the form and keep their own gates. */
-      body { color: #000; background: #fff; }
-      .masthead, .progress, .room { display: none !important; }
-      form { padding: 0; }
-      .ending { margin: 1cm; animation: none; }
-      .ending-inner { border: 2px solid #000; box-shadow: none; }
-      .escape-link, .quiet, .casefile, .file-disposition, .filed-note { display: none !important; }
-    }
   </style>
 </head>
 <body>
   <header class="shell masthead">
-    <p class="control-no">Control No. DEA-0-0-0004</p>
+    <p class="control-no">Control No. DEA-0-0-0005</p>
     <p class="eyebrow">Department of Existential Administration · Form 0-0</p>
     <h1>FORM<br>HELL</h1>
     <p class="tagline">There is no cancel button.</p>
@@ -834,8 +824,7 @@
             <p class="rank rank--exemplary">Rating: Exemplary compliance. You will be studied.</p>
             <p class="rank rank--offender">Rating: Repeat offender. Promotion fast-tracked.</p>
           </div>
-          <a class="escape-link" href="#certificate">View print-ready certificate</a>
-          <p id="certificate" class="quiet">Use your browser’s print command to keep a physical record of your nonexistence. <a href="">Return to Form Hell</a>. Close this tab and pretend it was voluntary.</p>
+          <p class="quiet"><a href="">Return to Form Hell</a>. Close this tab and pretend it was voluntary.</p>
         </div>
       </section>
 
@@ -860,8 +849,7 @@
             <p class="rank rank--exemplary">Rating: Exemplary compliance. You will be studied.</p>
             <p class="rank rank--offender">Rating: Repeat offender. Promotion fast-tracked.</p>
           </div>
-          <a class="escape-link" href="#binding">View print-ready binding copy</a>
-          <p id="binding" class="quiet">Use your browser’s print command to file yourself. <a href="">Return to Form Hell</a>. There is no tab to close. You are the tab. Answers on file may be amended at any time. Amendments are also final.</p>
+          <p class="quiet"><a href="">Return to Form Hell</a>. There is no tab to close. You are the tab. Answers on file may be amended at any time. Amendments are also final.</p>
         </div>
       </section>
       <section id="perpetual" class="ending ending--secret ending--perpetual" aria-labelledby="perpetual-title">
@@ -884,8 +872,7 @@
             <p class="rank rank--exemplary">Rating: Exemplary compliance. You will be studied.</p>
             <p class="rank rank--offender">Rating: Repeat offender. Promotion fast-tracked.</p>
           </div>
-          <a class="escape-link" href="#perpetual-print">View print-ready welcome pack</a>
-          <p id="perpetual-print" class="quiet">Use your browser’s print command to keep your welcome pack. <a href="">Return to Form Hell</a>. Welcome, again. Answers on file may be amended at any time. Amendments are also final.</p>
+          <p class="quiet"><a href="">Return to Form Hell</a>. Welcome, again. Answers on file may be amended at any time. Amendments are also final.</p>
         </div>
       </section>
 
@@ -909,8 +896,7 @@
             <p class="rank rank--exemplary">Rating: Exemplary compliance. You will be studied.</p>
             <p class="rank rank--offender">Rating: Repeat offender. Promotion fast-tracked.</p>
           </div>
-          <a class="escape-link" href="#escalation-print">View print-ready incident report</a>
-          <p id="escalation-print" class="quiet">Use your browser’s print command to file the incident report. <a href="">Return to Form Hell</a>. Please remain calm. You are the reason not to. Answers on file may be amended at any time. Amendments are also final.</p>
+          <p class="quiet"><a href="">Return to Form Hell</a>. Please remain calm. You are the reason not to. Answers on file may be amended at any time. Amendments are also final.</p>
         </div>
       </section>
     </form>
@@ -1094,8 +1080,7 @@
             <p class="rank rank--exemplary">Rating: Exemplary leadership. You will be promoted beyond reach.</p>
             <p class="rank rank--offender">Rating: Repeat offender. You have been made an example, then a template.</p>
           </div>
-          <a class="escape-link" href="#severance-certificate">View print-ready severance letter</a>
-          <p id="severance-certificate" class="quiet">Use your browser’s print command to keep your severance letter. <a href="">Return to Form Hell</a>. Close this tab and call it a strategic realignment.</p>
+          <p class="quiet"><a href="">Return to Form Hell</a>. Close this tab and call it a strategic realignment.</p>
         </div>
       </section>
 
@@ -1119,8 +1104,7 @@
             <p class="rank rank--exemplary">Rating: Exemplary leadership. You will be promoted beyond reach.</p>
             <p class="rank rank--offender">Rating: Repeat offender. You have been made an example, then a template.</p>
           </div>
-          <a class="escape-link" href="#selfmanaged-certificate">View print-ready org chart</a>
-          <p id="selfmanaged-certificate" class="quiet">Use your browser’s print command to file your org chart. <a href="">Return to Form Hell</a>. You cannot close this tab. You report to it. Answers on file may be amended at any time. Amendments are also final.</p>
+          <p class="quiet"><a href="">Return to Form Hell</a>. You cannot close this tab. You report to it. Answers on file may be amended at any time. Amendments are also final.</p>
         </div>
       </section>
       <section id="neverhappened" class="ending ending--secret ending--neverhappened" aria-labelledby="neverhappened-title">
@@ -1143,8 +1127,7 @@
             <p class="rank rank--exemplary">Rating: Exemplary leadership. You will be promoted beyond reach.</p>
             <p class="rank rank--offender">Rating: Repeat offender. You have been made an example, then a template.</p>
           </div>
-          <a class="escape-link" href="#neverhappened-print">View print-ready void notice</a>
-          <p id="neverhappened-print" class="quiet">Use your browser’s print command to keep the void notice. <a href="">Return to Form Hell</a>. You were not here, and you did not leave. Answers on file may be amended at any time. Amendments are also final.</p>
+          <p class="quiet"><a href="">Return to Form Hell</a>. You were not here, and you did not leave. Answers on file may be amended at any time. Amendments are also final.</p>
         </div>
       </section>
     </form>
@@ -1322,8 +1305,7 @@
             <p class="rank rank--exemplary">Rating: Exemplary diligence. You read everything, including this.</p>
             <p class="rank rank--offender">Rating: Repeat offender. You are now a precedent.</p>
           </div>
-          <a class="escape-link" href="#executed-print">View print-ready counterpart</a>
-          <p id="executed-print" class="quiet">Use your browser’s print command to keep your counterpart of the Agreement. <a href="">Return to Form Hell</a>. Close this tab without prejudice.</p>
+          <p class="quiet"><a href="">Return to Form Hell</a>. Close this tab without prejudice.</p>
         </div>
       </section>
 
@@ -1347,8 +1329,7 @@
             <p class="rank rank--exemplary">Rating: Exemplary diligence. You read everything, including this.</p>
             <p class="rank rank--offender">Rating: Repeat offender. You are now a precedent.</p>
           </div>
-          <a class="escape-link" href="#selfgoverning-print">View print-ready clause 12</a>
-          <p id="selfgoverning-print" class="quiet">Use your browser’s print command to keep a copy of clause 12. <a href="">Return to Form Hell</a>. There is no court to appeal to. Clause 12 is the court. Answers on file may be amended at any time. Amendments are also final.</p>
+          <p class="quiet"><a href="">Return to Form Hell</a>. There is no court to appeal to. Clause 12 is the court. Answers on file may be amended at any time. Amendments are also final.</p>
         </div>
       </section>
 
@@ -1372,8 +1353,7 @@
             <p class="rank rank--exemplary">Rating: Exemplary diligence. You read everything, including this.</p>
             <p class="rank rank--offender">Rating: Repeat offender. You are now a precedent.</p>
           </div>
-          <a class="escape-link" href="#clauseten-print">View print-ready Clause 10</a>
-          <p id="clauseten-print" class="quiet">Use your browser’s print command to file yourself. <a href="">Return to Form Hell</a>. You cannot close this tab. You are part of the document now. Answers on file may be amended at any time. Amendments are also final.</p>
+          <p class="quiet"><a href="">Return to Form Hell</a>. You cannot close this tab. You are part of the document now. Answers on file may be amended at any time. Amendments are also final.</p>
         </div>
       </section>
     </form>

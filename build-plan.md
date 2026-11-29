@@ -241,7 +241,6 @@ Copy:
 
 Final controls:
 
-- `View print-ready certificate` — a print-friendly view using `@media print`; the player uses the browser’s native print command because HTML alone cannot open the print dialog.
 - `Return to Form Hell` — reset/reload link.
 - `Close this tab and pretend it was voluntary` — deliberately nonfunctional styled text; HTML cannot close a browser tab.
 
@@ -402,7 +401,6 @@ These rules came out of feasibility review and later bug fixes. Keep to them whe
 - A room with an alternative answer has two stamps. Its normal stamp rule must use `.stamp:not(.stamp--secret)`, so the red stamp only appears for the alternative answer.
 - Scorecard numbers use CSS counters: `counter-reset: hints violations` on `body`, `counter-increment` on `.hint:has(input:checked)` and on `.violation:has(input:checked)`, displayed with `counter()` in `::before`. The scorecard is later in document order than every counted element, so it shows final totals. 
 - Ratings are mutually exclusive `:has()` conditions on `body`: no hint or violation checked (`.rank--exemplary`), or all three of the track's violation IDs checked (`.rank--offender`). `.rank--adequate` is the default.
-- Print styles hide `.room` elements, not `form`, because both endings live inside the form. Printing shows whichever ending is currently unlocked.
 - Each track's ratings are scoped to its own `<main>` (`#compliance …` / `#management …` / `#legal …`) and its own violation IDs. The masthead violation `#v-clause` counts for all three. Counters need no scoping, because `counter-increment` ignores elements inside the hidden track.
 - The standard track's progress rail and secret-rail rules are scoped to `#compliance`, and the Management ones to `#management`.
 - A `<select>` gate tests the specific `<option>` with `:checked`; its wrong-answer state is `option:not(#q5):not(#q0):not([value=""]):checked`, because Q0 is an alternative disposition rather than a wrong answer. Never nest `:has()` inside `:has()`: an invalid selector drops the *whole* selector list it is in.
@@ -432,7 +430,7 @@ Some answers are wrong but philosophically consistent. Choosing one ends the tra
 Every alternative ending:
 
 - Replaces the rest of its track. Later rooms stay hidden, the rail turns red with all five dots lit, and its label becomes `YOU ARE THE COMPLIANCE EVENTS` / `YOU ARE THE MANAGEMENT OBJECTIVES`.
-- Has its own room feedback and red stamp, a scorecard with `Alternative disposition: Claimed`, and a print link.
+- Has its own room feedback and red stamp, and a scorecard with `Alternative disposition: Claimed`.
 - Reminds the player that answers can be amended: "Answers on file may be amended at any time. Amendments are also final." Changing the answer back resumes the normal route.
 
 ### Case file
@@ -448,7 +446,6 @@ Implementation notes:
 - Each File button is a lone radio button (`#file-approved`, `#file-assumed`, `#file-perpetual`, `#file-escalation`, `#file-severance`, `#file-selfmanaged`, `#file-neverhappened`). A filed ending stays filed when the player amends answers and the ending itself is hidden again, which is what lets the case file collect endings from different runs within one visit.
 - The case file's list items are always displayed, so they can carry `counter-increment: filed` when `body:has(#file-…:checked)`. Don't put the counter on the File radios themselves: they sit inside endings that may be `display: none`, and hidden elements don't increment counters.
 - The secret rails, the finale gate and the "both alternatives" line use the `…_ALT` and `…_ANY_ENDING` conditions of each track (see Build step). These are `:is()` lists of the individual endings' conditions.
-- Print hides the case file and the File button, so a printout shows only the ending.
 
 ## Processing-time clock
 
@@ -481,13 +478,17 @@ Implementation notes:
 - Cancel is a lone radio button, so it cannot be undone. `body:has(#cancel:checked) > :not(.withdrawn)` hides everything else, including the red-alert overlay.
 - The finale also has the `.shell` class, so its margin must keep `auto` on the sides (`margin: 0 auto 4rem`); otherwise it loses the centring.
 
+## Printing (removed)
+
+Endings used to have a "View print-ready …" button and a print stylesheet that printed only the unlocked ending as a certificate. HTML can't open the print dialog without JavaScript, so the button could only scroll down to an instruction to press Cmd/Ctrl+P, which looked broken. Printing was dropped in version `0005`: no print buttons, no `@media print` styles, and a source test keeps it that way. Each ending's last line keeps its "Return to Form Hell" link and closing joke.
+
 ## Version number
 
 The top-right corner of the opening screen shows `Control No. DEA-0-0-0001` in small, muted monospace. To players it's one more piece of bureaucratic decoration, like the control numbers printed on real government forms. The last group is actually the game's version number, so the owner can check which version GitHub Pages is serving.
 
 - **Bump it by one in every pull request that changes the game** (`0001` → `0002` …), keeping four digits. Docs-only and test-only changes don't bump it.
 - The number lives in one place: `<p class="control-no">` in the masthead of `src/index.html`.
-- Version history: `0001` is the release after the processing-time clock (PR #13). `0002` introduced the build step. `0003` is the accessibility pass. `0004` adds the Legal track.
+- Version history: `0001` is the release after the processing-time clock (PR #13). `0002` introduced the build step. `0003` is the accessibility pass. `0004` adds the Legal track. `0005` removes printing from the endings.
 
 ## Build step
 
@@ -541,7 +542,6 @@ What the suite covers:
 | `finale.spec.js` | Final disposition for all 12 ending combinations, the both-alternatives line, un-solving, Cancel. |
 | `clock.spec.js` | Clock runs, freezes, resumes on amend and track switch, `MM:SS`, reduced motion. |
 | `tracks.spec.js` | Track switching, kept answers, red-alert replay, control number. |
-| `print.spec.js` | Printing shows only the unlocked ending. |
 
 Tests that play through many endings call `test.slow()` (triple timeout), because WebKit on GitHub's runners is noticeably slower than the other browsers.
 

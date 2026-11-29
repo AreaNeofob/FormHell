@@ -56,6 +56,12 @@ test('text answers are protected from phone autocorrect', () => {
   }
 });
 
+test('has no print feature (dropped on purpose)', () => {
+  // HTML can't open the print dialog, so the old "print-ready" links only scrolled the page.
+  expect(css).not.toMatch(/@media print/);
+  expect(html).not.toMatch(/print-ready|escape-link/i);
+});
+
 test('has a version number disguised as a control number', () => {
   expect(html).toMatch(/<p class="control-no">Control No\. DEA-0-0-\d{4}<\/p>/);
 });

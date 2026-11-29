@@ -26,7 +26,6 @@ The automated tests run Chromium, Firefox and WebKit headless on Linux. That cov
 
 - Safari on iPhone and macOS, and Firefox on Android.
 - Phone keyboards with long answers (`3-Q5-1996-REPLACEMENT`, `non-binding`).
-- Printing all ten endings on paper or to PDF.
 - Screen readers: play all three tracks with VoiceOver (macOS/iOS) and NVDA (Windows), checking that results are announced and the "Proceed" links land on the new room. The accessibility pass (see the build plan) was only checked with automated tools.
 
 ## 2. New content
@@ -46,9 +45,6 @@ Today a choice room can be solved by clicking every option until one works, at n
   - Text rooms can't count attempts without JavaScript (every keystroke changes the value), so the penalty covers choice rooms only: Rooms 2–3, M2–M3, L1, L3.
   - Room 4 and L4 are multi-checkbox puzzles. There, a penalty would mean any forbidden box ticked is logged permanently, which needs separate design.
 - **Open question:** a gentler alternative is to count wrong answers without making them permanent. But CSS can only see the current state, so a count that disappears when corrected wouldn't stop guessing.
-
-### Personalized certificate
-Fold the scorecard rating and the player's answers into the printable ending, so the printout differs between runs.
 
 ## 3. Replayability
 
