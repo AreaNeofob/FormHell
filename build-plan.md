@@ -122,7 +122,8 @@ The player chooses **Before** in a required radio group. Only that option clears
 Wrong answers:
 
 - `21 August 1996`: "That is the date you began existing. Employment began earlier."
-- `Immediately`: "“Immediately” is a speed, not a date. Your answer has been forwarded to Logistics."
+
+**Alternative disposition — Perpetual orientation:** `Immediately` is not wrong, since the profile does say contract commencement was immediate. Combined with an ongoing orientation, it means you are still starting the job. Room 2 shows "Commencement confirmed as immediate. Orientation will therefore never end." and the stamp `PERPETUALLY ONBOARDING`. The rest of the track is replaced by the *Perpetual orientation* ending (see Alternative dispositions).
 
 The progress rail advances to `2 / 5 COMPLIANCE EVENTS RESOLVED`.
 
@@ -151,7 +152,8 @@ Wrong answers:
 
 - My family: "Your family has been notified that they are not an emergency. They took it well."
 - Local authorities: "Local authorities have no jurisdiction here. Nobody does."
-- Myself: "You are already aware. Notifying you would be redundant, and redundancy is handled by Room 5."
+
+**Alternative disposition — You are the emergency:** listing yourself as your emergency contact makes you the emergency. Room 3 shows "Contact registered. You will be notified of yourself." and the stamp `SELF-ESCALATED`. The rest of the track is replaced by the *You are the emergency* ending.
 
 After completion, the background gains a brief red-alert pulse and settles.
 
@@ -254,8 +256,9 @@ Implemented additions:
   - Room 2 redacted profile line `Termination date: ██████████` → `#v-redacted` ("I did not see that.")
   - Room 3 footnote marker `¹` → `#v-footnote` ("I would have called for help anyway.")
 - **Assistance requests (3).** A "Request assistance" control in Rooms 2, 4 and 5 gives a direct nudge. Opening one logs the request permanently: it counts against the player and cannot be withdrawn (see "Hints are one-way" below).
-- **Secret ending — Terms Assumed.** In Room 4, checking *all six* statements is philosophically consistent: if you are the terms, you have read, understood and agreed to yourself, and personhood was never needed. Room 4 shows the red stamp `TERMS ASSUMED`. Room 5 stays hidden, the secret ending appears instead, the whole progress rail turns red, and its label becomes `YOU ARE THE COMPLIANCE EVENTS`.
-- **Scorecard.** Both endings show an "Applicant performance review": assistance requests logged (n / 3), violations confessed (n / 3), alternative disposition (`Unclaimed` / `Claimed`) and a rating:
+- **Alternative disposition — Terms assumed.** In Room 4, checking *all six* statements is philosophically consistent: if you are the terms, you have read, understood and agreed to yourself, and personhood was never needed. Room 4 shows the red stamp `TERMS ASSUMED`. Room 5 stays hidden, the secret ending appears instead, the whole progress rail turns red, and its label becomes `YOU ARE THE COMPLIANCE EVENTS`.
+- **More alternative dispositions and a case file.** See "Alternative dispositions" below.
+- **Scorecard.** Every ending shows an "Applicant performance review": assistance requests logged (n / 3), violations confessed (n / 3), alternative disposition (`Unclaimed` / `Claimed`) and a rating:
   - `Exemplary compliance` — no hints opened and no violations.
   - `Repeat offender` — all three violations confessed.
   - `Adequately processed` — everything else.
@@ -280,13 +283,15 @@ The org chart lists: Manages: You (applicant), You (reviewer), Your replacement 
 
 The memo says Q1–Q4 are fully allocated, unbudgeted departures roll into the next available quarter, and Q0 is reserved for things that never happened. **Answer: Q5.** This is a required `<select>`, gated by the `#q5` option being `:checked`, because any non-empty option would make the select `:valid`.
 
+**Alternative disposition — Departure never happened:** choosing `Q0` follows the memo literally. Q0 holds things that never happened, so your departure, and with it your employment, never happened. M2 shows "Departure budgeted in Q0. It has been retroactively prevented." and the stamp `NEVER HAPPENED`. The rest of the track is replaced by the *Departure never happened* ending.
+
 ### M3 — Delegation
 
 > Delegate your departure.
 
 The policy says tasks may be delegated only to a direct report, and to the one with the least seniority. **Answer: Your replacement** (still pending). HR and Your manager are upward delegation and get a wrong-answer message.
 
-**Secret ending — Self-management achieved:** choosing *Yourself* is wrong but consistent, since you do report to yourself. Like the standard secret ending, it replaces the rest of the track: M4–M5 stay hidden, the rail turns red and its label becomes `YOU ARE THE MANAGEMENT OBJECTIVES`.
+**Alternative disposition — Self-management achieved:** choosing *Yourself* is wrong but consistent, since you do report to yourself. Like every alternative disposition, it replaces the rest of the track: M4–M5 stay hidden, the rail turns red and its label becomes `YOU ARE THE MANAGEMENT OBJECTIVES`.
 
 ### M4 — Termination effective date
 
@@ -303,7 +308,7 @@ The format is `HEADCOUNT-QUARTER-YEAR-DELEGATE`, where YEAR is the effective yea
 ### Endings
 
 - **Exit approved, with severance:** the amber standard Management ending.
-- **Self-management achieved:** the red secret ending.
+- **Self-management achieved** (M3) and **Departure never happened** (M2): red alternative endings.
 
 Both have a scorecard with Management-specific ratings: `Adequately managed`, `Exemplary leadership` and `Repeat offender`.
 
@@ -338,13 +343,14 @@ These rules came out of feasibility review and later bug fixes. Keep to them whe
 - Completion messages and stamps must use the same exact solution selectors as their room gates. A generic `input:valid` selector is not sufficient because any selected required radio is valid, even when it is the wrong answer.
 - Text-answer patterns accept either letter case while CSS presents answers in uppercase, so the puzzle is about the words rather than keyboard capitalization.
 - The implementation is a single `index.html` with embedded CSS so it can be opened offline. `build-plan.md` remains the source of truth for future changes.
-- The secret ending is gated by Rooms 1–3 plus all six Room 4 checkbox IDs being `:checked`. It is mutually exclusive with the standard Room 4 gate, which excludes the four extra boxes.
+- The Terms assumed ending (`.ending--assumed`) is gated by Rooms 1–3 plus all six Room 4 checkbox IDs being `:checked`. It is mutually exclusive with the standard Room 4 gate, which excludes the four extra boxes. Each alternative ending has its own class (`.ending--assumed`, `.ending--perpetual`, `.ending--escalation`, `.ending--selfmanaged`, `.ending--neverhappened`). Never gate on the shared `.ending--secret` class, which only provides the red styling.
+- A room with an alternative answer has two stamps. Its normal stamp rule must use `.stamp:not(.stamp--secret)`, so the red stamp only appears for the alternative answer.
 - Scorecard numbers use CSS counters: `counter-reset: hints violations` on `body`, `counter-increment` on `.hint:has(input:checked)` and on `.violation:has(input:checked)`, displayed with `counter()` in `::before`. The scorecard is later in document order than every counted element, so it shows final totals. 
 - Ratings are mutually exclusive `:has()` conditions on `body`: no hint or violation checked (`.rank--exemplary`), or all three of the track's violation IDs checked (`.rank--offender`). `.rank--adequate` is the default.
 - Print styles hide `.room` elements, not `form`, because both endings live inside the form. Printing shows whichever ending is currently unlocked.
 - Each track's ratings are scoped to its own `<main>` (`#compliance …` / `#management …`) and its own violation IDs. The masthead violation `#v-clause` counts for both. Counters need no scoping, because `counter-increment` ignores elements inside the hidden track.
 - The standard track's progress rail and secret-rail rules are scoped to `#compliance`, and the Management ones to `#management`.
-- A `<select>` gate tests the specific `<option>` with `:checked`; its wrong-answer state is `option:not(#q5):not([value=""]):checked`. Never nest `:has()` inside `:has()`: an invalid selector drops the *whole* selector list it is in.
+- A `<select>` gate tests the specific `<option>` with `:checked`; its wrong-answer state is `option:not(#q5):not(#q0):not([value=""]):checked`, because Q0 is an alternative disposition rather than a wrong answer. Never nest `:has()` inside `:has()`: an invalid selector drops the *whole* selector list it is in.
 - **Wrong-answer messages:** each wrong radio in Rooms 2–3 has its own message, gated by that radio's ID. Room 4 shows "over-consent" when any forbidden box is checked, unless all six are (the secret path). Room 5 and M5 show a message while any field is invalid and non-empty, like Room 1.
 - **Panel jitter:** only wrong *choices* (radios, the Room 4 checkboxes and the select) shake their panel. Text fields don't, so they don't shake while being typed in. A CSS animation replays only when its name changes, so wrong radios cycle between the identical keyframes `jitter-1`, `jitter-2` and `jitter-3`, and switching from one wrong option to another replays the shake.
 - **Red alert after Room 3:** a fixed `body::after` overlay plays `redalert` once whenever Rooms 1–3 become solved, in the standard track only. Switching to Management and back replays it; this is intended.
@@ -354,15 +360,48 @@ These rules came out of feasibility review and later bug fixes. Keep to them whe
 - **Hints are one-way.** Each hint is a visually hidden radio button with its own `name` (`hint-1` … `hint-6`), inside a "Request assistance" label. A checked radio cannot be unchecked by clicking, Space or arrow keys, so the request stays logged until the page is reloaded. Once checked, the label is hidden. Don't use a checkbox here: a hidden checkbox keeps keyboard focus, and a second Space press unchecks it. (Hints were originally `<details>`, and closing one un-logged it.)
 - Text answers have `autocapitalize="off" autocorrect="off" spellcheck="false"`, so phone keyboards don't rewrite answers. Inputs outside the forms (the track radios and `#v-clause`) have `autocomplete="off"`, so "Return to Form Hell" (a reload) starts fresh in Firefox too.
 
+## Alternative dispositions
+
+Some answers are wrong but philosophically consistent. Choosing one ends the track early with its own red ending, and the case file collects every ending you file. Together they make up most of the game's replay value.
+
+| Track | Room | Answer | Ending |
+|---|---|---|---|
+| Standard | 2 | Immediately | **Perpetual orientation.** You began immediately and orientation is ongoing, so you are still starting the job and cannot leave it. |
+| Standard | 3 | Myself | **You are the emergency.** Listing yourself as your emergency contact gets you reclassified as the emergency. |
+| Standard | 4 | All six statements | **Terms assumed.** You are the terms and have agreed to yourself. |
+| Management | M2 | Q0 | **Departure never happened.** Q0 holds things that never happened, so neither did your departure or your employment. |
+| Management | M3 | Yourself | **Self-management achieved.** The task circulates between you forever. |
+
+Every alternative ending:
+
+- Replaces the rest of its track. Later rooms stay hidden, the rail turns red with all five dots lit, and its label becomes `YOU ARE THE COMPLIANCE EVENTS` / `YOU ARE THE MANAGEMENT OBJECTIVES`.
+- Has its own room feedback and red stamp, a scorecard with `Alternative disposition: Claimed`, and a print link.
+- Reminds the player that answers can be amended: "Answers on file may be amended at any time. Amendments are also final." Changing the answer back resumes the normal route.
+
+### Case file
+
+Every ending, normal or alternative, has a **File this disposition** button. Pressing it stamps the ending "Disposition filed" and adds it to the **case file**, a panel below both tracks that appears once anything has been filed:
+
+- It lists all seven dispositions. Unfiled ones are redacted (`██████████████`), so players can see how many remain without learning what they are.
+- It counts "n / 7 dispositions filed". When all seven are filed, it adds "Case file complete. The Department has nothing left to learn about you, which it finds suspicious."
+- It says it's kept for the current visit only, which is true: a reload clears it, because no data is saved.
+
+Implementation notes:
+
+- Each File button is a lone radio button (`#file-approved`, `#file-assumed`, `#file-perpetual`, `#file-escalation`, `#file-severance`, `#file-selfmanaged`, `#file-neverhappened`). A filed ending stays filed when the player amends answers and the ending itself is hidden again, which is what lets the case file collect endings from different runs within one visit.
+- The case file's list items are always displayed, so they can carry `counter-increment: filed` when `body:has(#file-…:checked)`. Don't put the counter on the File radios themselves: they sit inside endings that may be `display: none`, and hidden elements don't increment counters.
+- The secret rails, the finale gate and the "both alternatives" line use `:is()` lists of the alternative conditions (S2x, S3x, S4x on the standard track; M2x, M3x on Management). The full condition table is in the CSS comments.
+- Print hides the case file and the File button, so a printout shows only the ending.
+
 ## Final disposition
 
-When both tracks have reached an ending, in any combination of standard and secret endings, a final section appears below the current track: **"Nothing further is required."** The form has nothing left to ask. If both secret endings were claimed, an extra red line reads "You are now the terms and the department."
+When both tracks have reached an ending, any of the four standard-track endings combined with any of the three Management endings, a final section appears below the current track: **"Nothing further is required."** The form has nothing left to ask. If an alternative disposition is showing on both tracks, an extra red line reads "Alternative dispositions claimed on both tracks. The Department no longer knows what you are, and has filed you under “Other”."
 
 The section offers the one thing the tagline promised did not exist: a **Cancel** button. Pressing it hides the entire page and leaves a black screen reading "Application withdrawn. You were never here." with a "Begin again" link, which reloads the page.
 
 Implementation notes:
 
-- The gate is `body:is(<standard ending>, <standard secret>):is(<management ending>, <self-managed>)`, using the same flat ID conditions as the track gates. `:has()` may sit inside `:is()`; only `:has()` inside `:has()` is forbidden.
+- The gate is `body:is(<any standard ending>):is(<any management ending>)`, using the same flat ID conditions as the track gates. `:has()` may sit inside `:is()`; only `:has()` inside `:has()` is forbidden.
 - The section sits outside both `<main>` elements, so it shows whichever track is selected, and it hides again if either track is un-solved.
 - Cancel is a lone radio button, so it cannot be undone. `body:has(#cancel:checked) > :not(.withdrawn)` hides everything else, including the red-alert overlay.
 - The finale also has the `.shell` class, so its margin must keep `auto` on the sides (`margin: 0 auto 4rem`); otherwise it loses the centring.

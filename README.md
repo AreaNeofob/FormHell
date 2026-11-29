@@ -19,7 +19,7 @@ The game unfolds down a single page. Each cleared room reveals the next one. Cho
 - **Standard escape:** Identity Verification, Temporal Compliance, Emergency Contact, Consent to Be Processed and the Exit Interview.
 - **Management track:** a harder route with headcount planning, budget allocation, delegation, a backdated termination and sign-off.
 
-Each track has its own ending, secret ending, hints and hidden violations.
+Each track has its own endings, hints and hidden violations.
 
 Look closely at the expandable policy notes. They contain everything needed to solve the puzzles.
 
@@ -27,7 +27,8 @@ There is more on the page than the main route:
 
 - **Assistance** is available in some rooms. It is logged.
 - **Three policy violations** per track are hidden in places a careful applicant would not look.
-- **A second disposition** exists on each track for applicants whose answers are wrong in exactly the right way.
+- **Alternative dispositions:** five answers across the two tracks are wrong in exactly the right way, and each leads to its own ending. Amend your answers to find the others.
+- **A case file** collects every ending you file during your visit: seven in total, redacted until found.
 
 Every ending shows a performance review with your assistance requests, confessed violations and a rating.
 
@@ -42,7 +43,8 @@ Every ending has a print-ready version. Use the browser’s normal print command
 - A masthead radio pair switches between the Standard and Management tracks.
 - CSS `:valid`, `:checked` and `:has()` control the progression, feedback, endings and progress rail.
 - `<details>` elements hold policy documents and hidden violations. Hints are radio buttons, so once requested they stay logged.
-- CSS counters show "n / 5" progress and tally hints and violations for the scorecard.
+- CSS counters show "n / 5" progress, tally hints and violations for the scorecard, and count filed dispositions in the case file.
+- Filing an ending is a lone radio button, so it stays filed for the rest of the visit.
 - `@media print` prints whichever ending is unlocked.
 - The favicon is an inline SVG, so the game stays a single file.
 
