@@ -1,0 +1,78 @@
+// Shared helpers: open the game, pick a track, and drive each room to a given answer.
+const path = require('path');
+const { pathToFileURL } = require('url');
+const { expect } = require('@playwright/test');
+
+const GAME_URL = pathToFileURL(path.join(__dirname, '..', 'index.html')).href;
+
+async function open(page) {
+  await page.goto(GAME_URL);
+}
+
+async function selectTrack(page, track) {
+  await page.locator(`label:has(#mode-${track})`).click();
+}
+
+// ---- Standard track ----
+const std = {
+  r1: (p) => p.fill('#identity', 'unassigned'),
+  r2: (p) => p.check('#temporal-before'),
+  r3: (p) => p.check('#contact-emergency'),
+  r4: async (p) => { await p.check('#terms'); await p.check('#nonbinding'); },
+  r5: async (p) => {
+    for (const [id, v] of [['final-name', 'Unassigned'], ['final-began', 'before'], ['final-authorize', 'the terms'], ['final-notify', 'THE EMERGENCY'], ['final-am', 'non-binding']]) {
+      await p.fill(`#${id}`, v);
+    }
+  },
+};
+
+// ---- Management track ----
+const mgt = {
+  m1: (p) => p.fill('#m-headcount', '3'),
+  m2: (p) => p.selectOption('#m-quarter', 'Q5'),
+  m3: (p) => p.check('#m-delegate-replacement'),
+  m4: (p) => p.fill('#m-effective', '1996-08-21'),
+  m5: (p) => p.fill('#m-code', '3-Q5-1996-REPLACEMENT'),
+};
+
+// Every ending, with the steps that reach it. Steps for the management track assume it is selected.
+const ENDINGS = {
+  approved: { track: 'standard', alternative: false, reach: async (p) => { await std.r1(p); await std.r2(p); await std.r3(p); await std.r4(p); await std.r5(p); } },
+  assumed: { track: 'standard', alternative: true, reach: async (p) => { await std.r1(p); await std.r2(p); await std.r3(p); for (const id of ['read', 'understand', 'agree', 'terms', 'waive', 'nonbinding']) await p.check(`#${id}`); } },
+  perpetual: { track: 'standard', alternative: true, reach: async (p) => { await std.r1(p); await p.check('#temporal-immediately'); } },
+  escalation: { track: 'standard', alternative: true, reach: async (p) => { await std.r1(p); await std.r2(p); await p.check('#contact-myself'); } },
+  severance: { track: 'management', alternative: false, reach: async (p) => { await mgt.m1(p); await mgt.m2(p); await mgt.m3(p); await mgt.m4(p); await mgt.m5(p); } },
+  selfmanaged: { track: 'management', alternative: true, reach: async (p) => { await mgt.m1(p); await mgt.m2(p); await p.check('#m-delegate-self'); } },
+  neverhappened: { track: 'management', alternative: true, reach: async (p) => { await mgt.m1(p); await p.selectOption('#m-quarter', 'Q0'); } },
+};
+const MAIN = { standard: '#compliance', management: '#management' };
+
+async function reach(page, ending) {
+  const e = ENDINGS[ending];
+  await selectTrack(page, e.track);
+  await e.reach(page);
+  await expect(page.locator(`#${ending}`)).toBeVisible();
+}
+
+// Number of rendered elements matching `selector` whose computed counter-increment uses `counter`.
+// Counter values themselves live in ::before content, which browsers don't expose as numbers.
+function countIncrements(page, selector, counter) {
+  return page.evaluate(([sel, name]) => [...document.querySelectorAll(sel)]
+    .filter((e) => e.getClientRects().length > 0 && getComputedStyle(e).counterIncrement.split(' ').includes(name)).length,
+  [selector, counter]);
+}
+
+function clockValue(page) {
+  return page.evaluate(() => {
+    const cs = getComputedStyle(document.body);
+    return { m: parseInt(cs.getPropertyValue('--clock-m'), 10), s: parseInt(cs.getPropertyValue('--clock-s'), 10) };
+  });
+}
+
+function clockStates(page) {
+  return page.evaluate(() => document.body.getAnimations()
+    .filter((a) => a.animationName && a.animationName.startsWith('clock'))
+    .map((a) => a.playState));
+}
+
+module.exports = { GAME_URL, open, selectTrack, std, mgt, ENDINGS, MAIN, reach, countIncrements, clockValue, clockStates };

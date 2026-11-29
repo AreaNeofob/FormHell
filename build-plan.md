@@ -322,6 +322,10 @@ Both have a scorecard with Management-specific ratings: `Adequately managed`, `E
 ```text
 FormHell/
 ├── index.html      # The whole game: markup, embedded CSS and the inline SVG favicon
+├── tests/          # Playwright test suite (see Testing)
+├── .github/workflows/tests.yml  # Runs the tests in Chromium, Firefox and WebKit
+├── package.json, playwright.config.js  # Test tooling only; the game has no dependencies
+├── CLAUDE.md       # Working rules for AI assistants: tests, version bump, docs
 ├── build-plan.md   # This document — the source of truth for design and implementation
 ├── roadmap.md      # Plans and ideas not yet built; move an item here once it's implemented
 └── README.md       # Player-facing overview
@@ -431,6 +435,32 @@ The top-right corner of the opening screen shows `Control No. DEA-0-0-0001` in s
 - **Bump it by one in every pull request that changes `index.html`** (`0001` → `0002` …), keeping four digits. Docs-only changes don't bump it.
 - The number lives in one place: `<p class="control-no">` in the masthead.
 - Version history: `0001` is the release after the processing-time clock (PR #13).
+
+## Testing
+
+An automated Playwright test suite in `tests/` plays the game in real browsers. GitHub Actions (`.github/workflows/tests.yml`) runs it in Chromium, Firefox and WebKit (Safari's engine) on every pull request and every push to `main`. A failing run uploads an HTML report as an artifact.
+
+**Rule: always expand the tests.** Every new feature, room, ending, rule or bug fix gets tests, and existing tests are updated when behaviour changes on purpose. A bug fix should come with a test that would have caught it. A pull request that changes the game without touching `tests/` needs a reason.
+
+What the suite covers:
+
+| File | Covers |
+|---|---|
+| `static.spec.js` | Ground rules checked in the source: no JavaScript, no network loads, no `:has()` inside `:has()`, no `min`/`max`/`step` or number/date inputs, autocorrect off on text answers, the control number, unique one-way radios. |
+| `standard.spec.js` | Standard route, every wrong answer, letter case, un-solving, red alert. |
+| `management.spec.js` | Management route, every wrong answer, M4 date formats, arrow keys, un-solving. |
+| `dispositions.spec.js` | All seven endings (rail, scorecard), alternative answers, amending, the case file. |
+| `scoring.spec.js` | Hints (click and keyboard), violations, ratings per track, hidden-track counting. |
+| `finale.spec.js` | Final disposition for all 12 ending combinations, the both-alternatives line, un-solving, Cancel. |
+| `clock.spec.js` | Clock runs, freezes, resumes on amend and track switch, `MM:SS`, reduced motion. |
+| `tracks.spec.js` | Track switching, kept answers, red-alert replay, control number. |
+| `print.spec.js` | Printing shows only the unlocked ending. |
+
+`tests/helpers.js` has shared helpers. `ENDINGS` lists every ending with the steps to reach it, so a new ending added there is automatically covered by the ending, finale and case-file tests.
+
+Counter values live in `::before` content, which browsers don't expose as numbers. Tests therefore count the elements whose computed `counter-increment` uses the counter (`countIncrements`). The clock is read from the `--clock-m`/`--clock-s` custom properties and its animations' `playState`.
+
+Running locally: `npm install`, `npx playwright install`, then `npm test` (all three browsers) or `npm run test:chromium`. To use an already-installed Chromium, set `CHROMIUM_PATH` to its executable.
 
 ## Favicon
 

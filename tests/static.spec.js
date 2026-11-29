@@ -1,0 +1,67 @@
+// Source-level checks for the build plan's ground rules. These read index.html directly.
+const fs = require('fs');
+const path = require('path');
+const { test, expect } = require('@playwright/test');
+
+const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+const css = [...html.matchAll(/<style>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('\n');
+
+// Source checks don't depend on the browser; run them once.
+test.beforeEach(({}, testInfo) => test.skip(testInfo.project.name !== 'chromium', 'source check, runs once'));
+
+test('contains no JavaScript', () => {
+  expect(html).not.toMatch(/<script\b/i);
+  expect(html).not.toMatch(/\son[a-z]+\s*=/i); // inline event handlers
+  expect(html).not.toMatch(/javascript:/i);
+});
+
+test('loads nothing from the network', () => {
+  expect(html).not.toMatch(/\b(src|href)\s*=\s*"(https?:)?\/\//i);
+  expect(css).not.toMatch(/url\(\s*['"]?(https?:)?\/\//i);
+  expect(css).not.toMatch(/@import/i);
+});
+
+test('never nests :has() inside :has()', () => {
+  // An invalid selector silently drops its whole rule, so this must never happen.
+  const offenders = [];
+  let i = css.indexOf(':has(');
+  while (i !== -1) {
+    let depth = 0;
+    let j = i + 4;
+    for (; j < css.length; j++) {
+      if (css[j] === '(') depth++;
+      else if (css[j] === ')' && --depth === 0) break;
+    }
+    const inner = css.slice(i + 5, j);
+    if (inner.includes(':has(')) offenders.push(css.slice(i, j + 1).slice(0, 120));
+    i = css.indexOf(':has(', i + 1);
+  }
+  expect(offenders).toEqual([]);
+});
+
+test('answers are never given as a range or step limit', () => {
+  // Number and date inputs can be stepped with arrow keys straight to a min = max answer.
+  expect(html).not.toMatch(/<input[^>]*type="(number|date|range|time|month|week)"/i);
+  expect(html).not.toMatch(/<input[^>]*\s(min|max|step)=/i);
+});
+
+test('text answers are protected from phone autocorrect', () => {
+  const textInputs = html.match(/<input[^>]*type="text"[^>]*>/g) || [];
+  expect(textInputs.length).toBeGreaterThan(0);
+  for (const input of textInputs) {
+    expect(input).toContain('autocapitalize="off"');
+    expect(input).toContain('autocorrect="off"');
+    expect(input).toContain('spellcheck="false"');
+    expect(input).toMatch(/pattern="/);
+  }
+});
+
+test('has a version number disguised as a control number', () => {
+  expect(html).toMatch(/<p class="control-no">Control No\. DEA-0-0-\d{4}<\/p>/);
+});
+
+test('hints and filing buttons are one-way radios with unique names', () => {
+  const names = [...html.matchAll(/class="(?:hint-request|file-disposition|cancel)"><input[^>]*type="radio" name="([^"]+)"/g)].map((m) => m[1]);
+  expect(names.length).toBe(6 + 7 + 1);
+  expect(new Set(names).size).toBe(names.length);
+});

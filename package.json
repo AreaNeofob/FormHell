@@ -1,0 +1,12 @@
+{
+  "name": "formhell-tests",
+  "private": true,
+  "description": "Test tooling for Form Hell. The game itself (index.html) has no dependencies.",
+  "scripts": {
+    "test": "playwright test",
+    "test:chromium": "playwright test --project=chromium"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1"
+  }
+}
