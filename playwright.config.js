@@ -1,0 +1,22 @@
+// Playwright configuration for Form Hell's test suite.
+// The game is a single static file, so tests open index.html directly (file://).
+// Set CHROMIUM_PATH to use an already-installed Chromium instead of Playwright's download.
+const { defineConfig, devices } = require('@playwright/test');
+
+const localChromium = process.env.CHROMIUM_PATH
+  ? { launchOptions: { executablePath: process.env.CHROMIUM_PATH } }
+  : {};
+
+module.exports = defineConfig({
+  testDir: 'tests',
+  fullyParallel: true,
+  forbidOnly: !!process.env.CI,
+  retries: process.env.CI ? 1 : 0,
+  reporter: process.env.CI ? [['github'], ['html', { open: 'never' }]] : 'list',
+  use: { viewport: { width: 1000, height: 900 } },
+  projects: [
+    { name: 'chromium', use: { ...devices['Desktop Chrome'], viewport: { width: 1000, height: 900 }, ...localChromium } },
+    { name: 'firefox', use: { ...devices['Desktop Firefox'], viewport: { width: 1000, height: 900 } } },
+    { name: 'webkit', use: { ...devices['Desktop Safari'], viewport: { width: 1000, height: 900 } } },
+  ],
+});

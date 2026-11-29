@@ -1,0 +1,90 @@
+// All seven endings, the alternative dispositions, and the case file.
+const { test, expect } = require('@playwright/test');
+const { open, selectTrack, std, ENDINGS, MAIN, reach, countIncrements } = require('./helpers');
+
+test.beforeEach(async ({ page }) => open(page));
+
+for (const [id, e] of Object.entries(ENDINGS)) {
+  test(`ending: ${id}`, async ({ page }) => {
+    await reach(page, id);
+    const main = MAIN[e.track];
+    await expect(page.locator(`${main} .ending:visible`)).toHaveCount(1);
+    // Alternative endings turn the rail red and replace the rest of the track.
+    await expect(page.locator(`${main} .progress-label--secret`)).toBeVisible({ visible: e.alternative });
+    await expect(page.locator(`${main} .progress-label--standard`)).toBeVisible({ visible: !e.alternative });
+    expect(await countIncrements(page, `${main} .steps .step`, 'resolved')).toBe(5);
+    await expect(page.locator(`#${id} .scorecard dd`).nth(3)).toHaveText(e.alternative ? 'Claimed' : 'Unclaimed');
+  });
+}
+
+test('alternative answers show a red stamp, not a wrong-answer message', async ({ page }) => {
+  await std.r1(page);
+  await page.check('#temporal-immediately');
+  await expect(page.locator('.room--temporal .stamp--secret')).toBeVisible();
+  await expect(page.locator('.room--temporal .feedback--secret')).toBeVisible();
+  await expect(page.locator('.room--temporal .feedback--bad:visible')).toHaveCount(0);
+  await expect(page.locator('.room--emergency')).toBeHidden();
+});
+
+test('Q0 is an alternative, not a wrong quarter', async ({ page }) => {
+  await reach(page, 'neverhappened');
+  await expect(page.locator('.room--budget .feedback--bad')).toBeHidden();
+  await expect(page.locator('.room--budget .stamp--secret')).toBeVisible();
+  await expect(page.locator('.room--delegation')).toBeHidden();
+});
+
+test('amending an alternative answer resumes the normal route', async ({ page }) => {
+  await reach(page, 'perpetual');
+  await std.r2(page);
+  await expect(page.locator('#perpetual')).toBeHidden();
+  await expect(page.locator('.room--emergency')).toBeVisible();
+  await expect(page.locator('#compliance .progress-label--standard')).toBeVisible();
+});
+
+test.describe('case file', () => {
+  const filedCount = (page) => countIncrements(page, '.casefile .disp', 'filed');
+
+  test('is hidden until something is filed', async ({ page }) => {
+    await reach(page, 'approved');
+    await expect(page.locator('.casefile')).toBeHidden();
+    await page.locator('#approved .file-disposition').click();
+    await expect(page.locator('#approved .filed-note')).toBeVisible();
+    await expect(page.locator('#approved .file-disposition')).toBeHidden();
+    await expect(page.locator('.casefile')).toBeVisible();
+  });
+
+  test('redacts unfiled dispositions and counts filed ones', async ({ page }) => {
+    await reach(page, 'perpetual');
+    await page.locator('#perpetual .file-disposition').click();
+    await expect(page.locator('.disp--perpetual .disp-name')).toBeVisible();
+    await expect(page.locator('.disp--perpetual .disp-redacted')).toBeHidden();
+    await expect(page.locator('.disp-name:visible')).toHaveCount(1);
+    await expect(page.locator('.disp-redacted:visible')).toHaveCount(6);
+    expect(await filedCount(page)).toBe(1);
+  });
+
+  test('keeps filed dispositions after answers are amended', async ({ page }) => {
+    await reach(page, 'perpetual');
+    await page.locator('#perpetual .file-disposition').click();
+    await std.r2(page);
+    await expect(page.locator('#perpetual')).toBeHidden();
+    await expect(page.locator('#file-perpetual')).toBeChecked();
+    await expect(page.locator('.disp--perpetual .disp-name')).toBeVisible();
+    expect(await filedCount(page)).toBe(1);
+  });
+
+  test('is complete when all seven are filed', async ({ page }) => {
+    const order = ['perpetual', 'escalation', 'assumed', 'approved', 'neverhappened', 'selfmanaged', 'severance'];
+    for (const id of order) {
+      await reach(page, id);
+      await page.locator(`#${id} .file-disposition`).click();
+      if (id === 'perpetual') await std.r2(page);
+      if (id === 'escalation') await std.r3(page);
+      if (id === 'assumed') for (const c of ['read', 'understand', 'agree', 'waive']) await page.uncheck(`#${c}`);
+      if (id === 'neverhappened') await page.selectOption('#m-quarter', 'Q5');
+    }
+    expect(await filedCount(page)).toBe(7);
+    await expect(page.locator('.casefile-complete')).toBeVisible();
+    await expect(page.locator('.disp-redacted:visible')).toHaveCount(0);
+  });
+});

@@ -15,28 +15,19 @@ These come from the build plan and still apply:
 - Never give a single answer as a `min`/`max`/`step` limit. Use text inputs with a `pattern`.
 - Never nest `:has()` inside `:has()`.
 
-Tooling outside `index.html` (tests, scripts, CI) may use anything.
+Tooling outside `index.html` (tests, scripts, CI) may use anything. Every idea that gets built also gets tests (see "Testing" in the build plan).
 
 ## 1. Quality and maintenance
 
 These are the most useful next steps. They protect what already works.
 
-### Automated tests
-Every change so far has been checked with throwaway Playwright scripts. Keep them in the repo instead:
-
-- A `tests/` folder with a script that plays every path: both tracks, all four endings, the final disposition, Cancel, every wrong answer, un-solving a room, the scorecard counts and ratings, and print.
-- A GitHub Actions workflow that runs it on every pull request, in Chromium, Firefox and WebKit.
-
-This also covers most of the manual browser checks below.
-
 ### Real-device checks
-Never done systematically:
+The automated tests run Chromium, Firefox and WebKit headless on Linux. That covers the browser engines, but not real devices. Still to do by hand:
 
-- Safari on iPhone and macOS, and Firefox on desktop and Android.
+- Safari on iPhone and macOS, and Firefox on Android.
 - Phone keyboards with long answers (`3-Q5-1996-REPLACEMENT`, `non-binding`).
-- Printing all four endings.
-- The reduced-motion setting.
-- Keyboard-only play.
+- Printing all seven endings on paper or to PDF.
+- Screen readers and keyboard-only play (see Accessibility pass).
 
 ### Keep the CSS conditions manageable
 Each solution condition (S1–S5, S2x, S3x, S4x, M1–M5, M2x, M3x) is written out in full wherever it's used. The longest selectors repeat ten or more `:has()` clauses, and the final disposition repeats them all. Options:

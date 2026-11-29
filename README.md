@@ -54,6 +54,10 @@ Every ending has a print-ready version. Use the browser’s normal print command
 ```text
 FormHell/
 ├── index.html      # The complete playable game, including its CSS and favicon
+├── tests/          # Automated Playwright tests
+├── .github/        # GitHub Actions workflow that runs the tests
+├── package.json    # Test tooling (with playwright.config.js and package-lock.json)
+├── CLAUDE.md       # Working rules for AI assistants
 ├── build-plan.md   # Design plan and implementation decisions
 ├── roadmap.md      # Plans and ideas for future development
 └── README.md       # This file
@@ -62,3 +66,16 @@ FormHell/
 ## Development
 
 `index.html` is intentionally self-contained. Keep it free of JavaScript and external dependencies. If the game design changes, update `build-plan.md` alongside the implementation. Every change to `index.html` also bumps the version number (see "Version number" in the build plan). Ideas that are not yet built go in `roadmap.md`.
+
+### Tests
+
+An automated Playwright suite in `tests/` plays every route, wrong answer and ending. It runs in Chromium, Firefox and WebKit on every pull request (see the Actions tab). New features and bug fixes should always come with new tests.
+
+```sh
+npm install
+npx playwright install
+npm test                 # all three browsers
+npm run test:chromium    # quicker, Chromium only
+```
+
+The tests and their tooling (`package.json`, `playwright.config.js`) are separate from the game, which still has no dependencies.
