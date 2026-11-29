@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Form Hell — an HTML and CSS only escape game.">
   <title>Form Hell — There is no cancel button</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2212%22 fill=%22%23101721%22/%3E%3Crect x=%2212%22 y=%2218%22 width=%2240%22 height=%2238%22 fill=%22none%22 stroke=%22%23e9e4d5%22 stroke-width=%226%22/%3E%3Cpath d=%22M32 4C41 17 48 24 46 38C45 47 39 52 32 52C25 52 19 47 18 38C17 29 24 25 27 15C30 22 34 23 32 4Z%22 fill=%22%23f2584b%22/%3E%3Cpath d=%22M32 26C37 33 39 38 38 43C37 48 35 49 32 49C29 49 26 47 26 43C26 38 30 35 32 26Z%22 fill=%22%23f5b547%22/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#101721">
   <style>
     :root {
       color-scheme: dark;
@@ -451,7 +453,7 @@
         body:is(standard ending, standard secret):is(management ending, self-managed)
       :has() inside :is() is allowed; only :has() inside :has() is not.
     */
-    .finale { display: none; margin: 0 0 4rem; animation: arrive .9s ease both; }
+    .finale { display: none; margin: 0 auto 4rem; animation: arrive .9s ease both; }
     .finale-inner { border: 1px solid var(--paper); padding: clamp(1.4rem, 5vw, 3rem); color: var(--paper); background: #080b0f; box-shadow: 0 0 0 6px #080b0f, 0 0 0 7px var(--line), var(--shadow); }
     .finale .eyebrow { color: var(--amber); }
     .finale h2 { margin: .2rem 0 1rem; color: var(--paper); font-size: clamp(2.2rem, 8vw, 4.4rem); line-height: .95; }

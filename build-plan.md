@@ -341,3 +341,8 @@ Implementation notes:
 - The gate is `body:is(<standard ending>, <standard secret>):is(<management ending>, <self-managed>)`, using the same flat ID conditions as the track gates. `:has()` may sit inside `:is()`; only `:has()` inside `:has()` is forbidden.
 - The section sits outside both `<main>` elements, so it shows whichever track is selected, and it hides again if either track is un-solved.
 - Cancel is a lone radio button, so it cannot be undone. `body:has(#cancel:checked) > :not(.withdrawn)` hides everything else, including the red-alert overlay.
+- The finale also has the `.shell` class, so its margin must keep `auto` on the sides (`margin: 0 auto 4rem`); otherwise it loses the centring.
+
+## Favicon
+
+An inline SVG data URI in `<link rel="icon">`, so the game stays a single file: a cream checkbox on the dark ink background with a red-and-amber flame burning out of it. The palette is the game's own (`--ink`, `--paper`, `--red`, `--amber`). `<meta name="theme-color">` tints the browser UI to match.
