@@ -36,6 +36,17 @@ The automated tests run Chromium, Firefox and WebKit headless on Linux. That cov
 - A fourth hidden violation per track, or one that only appears after another has been confessed.
 - Extend the case file with achievements beyond endings: every violation confessed, finishing with no assistance, all tracks under par time. Like the case file, it would only last for the current visit.
 
+### A penalty for guessing ("rejected submissions")
+Today a choice room can be solved by clicking every option until one works, at no cost. A penalty would make guessing a decision. It also fits the theme: submissions are final.
+
+- **How it could work without JavaScript:** wrong options in choice rooms become one-way, like hints. Choosing one stamps it `REJECTED`, it can't be unselected, and it stays on file even after the right answer is chosen. Technically the options would be checkboxes (or lone radios) styled as a choice list, and the room is solved when the correct option is checked, whatever else is.
+- **Scoring:** the scorecard gets an "Incorrect submissions: n" row (CSS counters), and "Exemplary" requires zero. Possibly a new rating for many rejections ("Persistent applicant").
+- **Constraints:**
+  - Alternative-disposition answers (Immediately, Myself, Q0, Yourself, No law, ticking yourself in L4) are not wrong, so they must stay penalty-free and amendable. Otherwise exploring for endings gets punished.
+  - Text rooms can't count attempts without JavaScript (every keystroke changes the value), so the penalty covers choice rooms only: Rooms 2–3, M2–M3, L1, L3.
+  - Room 4 and L4 are multi-checkbox puzzles. There, a penalty would mean any forbidden box ticked is logged permanently, which needs separate design.
+- **Open question:** a gentler alternative is to count wrong answers without making them permanent. But CSS can only see the current state, so a count that disappears when corrected wouldn't stop guessing.
+
 ### Personalized certificate
 Fold the scorecard rating and the player's answers into the printable ending, so the printout differs between runs.
 
