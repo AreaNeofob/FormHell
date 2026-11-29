@@ -323,6 +323,8 @@ FormHell/
 
 `index.html` is self-contained: it works offline, uses no libraries, stores no data, makes no network requests and contains no JavaScript.
 
+The game is published with GitHub Pages from `main` (root folder) at <https://areaneofob.github.io/FormHell/>. Every merge to `main` redeploys it automatically.
+
 ## Implementation refinements
 
 These rules came out of feasibility review and later bug fixes. Keep to them when changing the game:
