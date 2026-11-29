@@ -81,6 +81,6 @@ npm test                 # all three browsers
 npm run test:chromium    # quicker, Chromium only
 ```
 
-If a browser fails to start (every test for that browser fails at `browserType.launch`), reinstall it with `npx playwright install --force firefox` (or `chromium`/`webkit`). To skip it locally, run the others, e.g. `npx playwright test --project=chromium --project=webkit`. CI always runs all three.
+On macOS 27, Playwright's Firefox can't start by default ("Could not find profile folder"); the test config works around this automatically. If a browser still fails to start (every test for that browser fails at `browserType.launch`), reinstall it with `npx playwright install --force firefox` (or `chromium`/`webkit`). To skip it locally, run the others, e.g. `npx playwright test --project=chromium --project=webkit`. CI always runs all three.
 
 The build script, tests and their tooling are separate from the game, which still has no dependencies.

@@ -484,7 +484,7 @@ What the suite covers:
 
 Counter values live in `::before` content, which browsers don't expose as numbers. Tests therefore count the elements whose computed `counter-increment` uses the counter (`countIncrements`). The clock is read from the `--clock-m`/`--clock-s` custom properties and its animations' `playState`. A play-state change takes effect asynchronously, so wait for `clockSettled` (every clock animation's `ready` promise) before reading a frozen value. Otherwise the clock can tick once more on a fast machine.
 
-Running locally: `npm install`, `npx playwright install`, then `npm test` (all three browsers) or `npm run test:chromium`. To use an already-installed Chromium, set `CHROMIUM_PATH` to its executable.
+Running locally: `npm install`, `npx playwright install`, then `npm test` (all three browsers) or `npm run test:chromium`. To use an already-installed Chromium, set `CHROMIUM_PATH` to its executable. On macOS, `playwright.config.js` starts Firefox with `CFFIXED_USER_HOME` pointing at an empty temporary folder. macOS 27 protects `~/Library/Application Support/Firefox`, which Playwright's Firefox still reads, and without the workaround every Firefox test fails with "Could not find profile folder" (microsoft/playwright#42768).
 
 ## Favicon
 
