@@ -37,6 +37,8 @@ There is more on the page than the main route:
 
 Both endings show a performance review with your assistance requests, confessed violations and a rating.
 
+Finish both tracks, and the form will finally have nothing left to ask you.
+
 The ending includes a print-ready certificate. Use the browser’s normal print command to print it; plain HTML cannot open the print dialog by itself.
 
 ## Implementation notes
