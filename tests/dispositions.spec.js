@@ -59,7 +59,7 @@ test.describe('case file', () => {
     await expect(page.locator('.disp--perpetual .disp-name')).toBeVisible();
     await expect(page.locator('.disp--perpetual .disp-redacted')).toBeHidden();
     await expect(page.locator('.disp-name:visible')).toHaveCount(1);
-    await expect(page.locator('.disp-redacted:visible')).toHaveCount(6);
+    await expect(page.locator('.disp-redacted:visible')).toHaveCount(9);
     expect(await filedCount(page)).toBe(1);
   });
 
@@ -73,8 +73,9 @@ test.describe('case file', () => {
     expect(await filedCount(page)).toBe(1);
   });
 
-  test('is complete when all seven are filed', async ({ page }) => {
-    const order = ['perpetual', 'escalation', 'assumed', 'approved', 'neverhappened', 'selfmanaged', 'severance'];
+  test('is complete when all ten are filed', async ({ page }) => {
+    test.slow(); // plays through every ending
+    const order = ['perpetual', 'escalation', 'assumed', 'approved', 'neverhappened', 'selfmanaged', 'severance', 'selfgoverning', 'clauseten', 'executed'];
     for (const id of order) {
       await reach(page, id);
       await page.locator(`#${id} .file-disposition`).click();
@@ -82,8 +83,10 @@ test.describe('case file', () => {
       if (id === 'escalation') await std.r3(page);
       if (id === 'assumed') for (const c of ['read', 'understand', 'agree', 'waive']) await page.uncheck(`#${c}`);
       if (id === 'neverhappened') await page.selectOption('#m-quarter', 'Q5');
+      if (id === 'selfgoverning') await page.selectOption('#l-law', 'form');
+      if (id === 'clauseten') await page.uncheck('#l-you');
     }
-    expect(await filedCount(page)).toBe(7);
+    expect(await filedCount(page)).toBe(10);
     await expect(page.locator('.casefile-complete')).toBeVisible();
     await expect(page.locator('.disp-redacted:visible')).toHaveCount(0);
   });

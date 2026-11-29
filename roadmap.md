@@ -26,24 +26,15 @@ The automated tests run Chromium, Firefox and WebKit headless on Linux. That cov
 
 - Safari on iPhone and macOS, and Firefox on Android.
 - Phone keyboards with long answers (`3-Q5-1996-REPLACEMENT`, `non-binding`).
-- Printing all seven endings on paper or to PDF.
-- Screen readers: play both tracks with VoiceOver (macOS/iOS) and NVDA (Windows), checking that results are announced and the "Proceed" links land on the new room. The accessibility pass (see the build plan) was only checked with automated tools.
+- Printing all ten endings on paper or to PDF.
+- Screen readers: play all three tracks with VoiceOver (macOS/iOS) and NVDA (Windows), checking that results are announced and the "Proceed" links land on the new room. The accessibility pass (see the build plan) was only checked with automated tools.
 
 ## 2. New content
-
-### Third track
-Possible themes, each with five rooms and its own alternative dispositions, violations and hints:
-
-- **Intern track (tutorial):** easier, with heavy hints, aimed at first-time players. The punchline is that interns are not headcount.
-- **Legal track:** contracts, clauses, indemnities. Answers come from reading fine print literally.
-- **HR track:** processing *other* applicants, with the player's own earlier answers coming back as someone else's file.
-
-The final disposition would then need all three tracks, or a separate ending for each combination.
 
 ### More hidden content
 - Easter-egg answers with their own feedback. For example, typing `CANCEL` in Room 1 could get "Cancellation is not a name. Yet." (a second `pattern`-matched input state).
 - A fourth hidden violation per track, or one that only appears after another has been confessed.
-- Extend the case file with achievements beyond endings: every violation confessed, finishing with no assistance, both tracks under par time. Like the case file, it would only last for the current visit.
+- Extend the case file with achievements beyond endings: every violation confessed, finishing with no assistance, all tracks under par time. Like the case file, it would only last for the current visit.
 
 ### Personalized certificate
 Fold the scorecard rating and the player's answers into the printable ending, so the printout differs between runs.
@@ -53,7 +44,7 @@ Fold the scorecard rating and the player's answers into the printable ending, so
 
 ## 3. Replayability
 
-The case file, the alternative dispositions and the processing-time clock are built (see the build plan). A third track (above) would also add replay value. Further ideas:
+The case file, the alternative dispositions and the processing-time clock are built (see the build plan). Further ideas:
 
 ### Par times
 Reward fast runs on top of the clock: "Processed within regulation time" on the scorecard when a track is finished under, say, 5 minutes. CSS can't compare numbers in a selector, but container style queries can test a custom property's value. `@container style(--clock-m: 0)` through `style(--clock-m: 4)` would cover "under 5 minutes" with equality checks only. Browser support for style queries on custom properties needs checking first (Firefox especially). The clock's `--clock-m`/`--clock-s` properties already inherit, so any element can be the query container.
@@ -68,8 +59,8 @@ Reward fast runs on top of the clock: "Processed within regulation time" on the 
 The case file forgets everything on reload, because no data is saved. **Case reference numbers** would let players carry progress between visits without breaking that rule. It's the classic video-game password save, in bureaucratic form:
 
 - Filing an ending shows a reference number on its stamp, e.g. `REF 0-0/PO-4471`, one fixed number per ending.
-- The case file gets a "Restore from case references" area with seven short text fields. Each field's `pattern` accepts only its own ending's reference.
-- A valid reference marks that ending as filed, exactly like pressing its File button. The redaction, the "n / 7" count and the "complete" message all count either one.
+- The case file gets a "Restore from case references" area with ten short text fields. Each field's `pattern` accepts only its own ending's reference.
+- A valid reference marks that ending as filed, exactly like pressing its File button. The redaction, the "n / 10" count and the "complete" message all count either one.
 - Works across devices and browsers, and needs no storage. The player keeps the numbers ("Keep your case references. The Department will not.").
 
 To build: each list item's condition becomes `body:is(:has(#file-x:checked), :has(#ref-x:valid))`. The references should be hard to guess but easy to type, and accepted in either letter case.
@@ -79,7 +70,7 @@ Rejected alternatives:
 - **`localStorage`:** needs JavaScript.
 
 ### Departmental objectives
-List challenge goals on the opening screen so players know what to replay for: finish with no assistance, confess every violation, file all seven dispositions, finish both tracks under par time. The scorecards and case file already detect most of these (par time needs the "Par times" idea above).
+List challenge goals on the opening screen so players know what to replay for: finish with no assistance, confess every violation, file all ten dispositions, finish all three tracks under par time. The scorecards and case file already detect most of these (par time needs the "Par times" idea above).
 
 ### New Game+ ("Reapply")
 After Cancel, a "Reapply" link opens a second version where the form recognises the player ("Welcome back, UNASSIGNED") and twists old answers (Room 1 now wants `PREVIOUSLY UNASSIGNED`). It needs a second HTML file, which bends the one-file rule.

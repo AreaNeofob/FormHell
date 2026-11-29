@@ -7,8 +7,20 @@ test.beforeEach(async ({ page }) => open(page));
 test('standard track is shown by default', async ({ page }) => {
   await expect(page.locator('#compliance')).toBeVisible();
   await expect(page.locator('#management')).toBeHidden();
+  await expect(page.locator('#legal')).toBeHidden();
   await expect(page.locator('.button--standard')).toBeVisible();
   await expect(page.locator('.button--management')).toBeHidden();
+  await expect(page.locator('.button--legal')).toBeHidden();
+});
+
+test('each track shows only its own main and Begin button', async ({ page }) => {
+  for (const [track, main, button] of [['management', '#management', '.button--management'], ['legal', '#legal', '.button--legal'], ['standard', '#compliance', '.button--standard']]) {
+    await selectTrack(page, track);
+    await expect(page.locator('main.shell:visible')).toHaveCount(1);
+    await expect(page.locator(main)).toBeVisible();
+    await expect(page.locator('.masthead .button:visible')).toHaveCount(1);
+    await expect(page.locator(button)).toBeVisible();
+  }
 });
 
 test('switching tracks swaps the visible main and keeps each track’s answers', async ({ page }) => {

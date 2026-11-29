@@ -5,7 +5,7 @@
 // src/index.html refers to them as {{NAME}}; scripts/build.js expands them into index.html.
 // A condition may use other conditions. Never put one inside :has(): :has() cannot be nested.
 //
-// Naming: STD_ = Standard track, MGT_ = Management track. The digits list the rooms that are
+// Naming: STD_ = Standard track, MGT_ = Management track, LEG_ = Legal track. The digits list the rooms that are
 // solved, so STD_123 means "Rooms 1, 2 and 3 are solved".
 
 module.exports = {
@@ -40,4 +40,22 @@ module.exports = {
   MGT_NEVERHAPPENED: '{{MGT_1}}:has(#q0:checked)', // M2, "Q0"
   MGT_ALT: ':is({{MGT_SELFMANAGED}}, {{MGT_NEVERHAPPENED}})',
   MGT_ANY_ENDING: ':is({{MGT_DONE}}, {{MGT_SELFMANAGED}}, {{MGT_NEVERHAPPENED}})',
+
+  // ---- Legal track: single rooms ----
+  LEG_SURVIVAL_OK: ':has(#l-c3:checked):has(#l-c5:checked):has(#l-c9:checked):not(:has(#l-c7:checked, #l-you:checked))',
+  LEG_SURVIVAL_ALL: ':has(#l-c3:checked):has(#l-c5:checked):has(#l-c9:checked):has(#l-you:checked):not(:has(#l-c7:checked))',
+  LEG_EXEC_OK: ':has(#l-exec-name:valid):has(#l-exec-party:valid):has(#l-exec-law:valid)',
+
+  // ---- Legal track: cumulative progress ----
+  LEG_1: ':has(#l-company:checked)',
+  LEG_12: '{{LEG_1}}:has(#l-signature:valid)',
+  LEG_123: '{{LEG_12}}:has(#lq-form:checked)',
+  LEG_1234: '{{LEG_123}}{{LEG_SURVIVAL_OK}}',
+  LEG_DONE: '{{LEG_1234}}{{LEG_EXEC_OK}}',
+
+  // ---- Legal track: alternative dispositions ----
+  LEG_SELFGOVERNING: '{{LEG_12}}:has(#lq-none:checked)', // L3, "No law"
+  LEG_CLAUSETEN: '{{LEG_123}}{{LEG_SURVIVAL_ALL}}', // L4, ticking "You" as well
+  LEG_ALT: ':is({{LEG_SELFGOVERNING}}, {{LEG_CLAUSETEN}})',
+  LEG_ANY_ENDING: ':is({{LEG_DONE}}, {{LEG_SELFGOVERNING}}, {{LEG_CLAUSETEN}})',
 };

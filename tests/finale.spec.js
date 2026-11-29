@@ -1,45 +1,54 @@
-// The final disposition (both tracks finished) and the Cancel button.
+// The final disposition (all three tracks finished) and the Cancel button.
 const { test, expect } = require('@playwright/test');
-const { open, selectTrack, std, ENDINGS, reach } = require('./helpers');
+const { open, selectTrack, ENDINGS, reach } = require('./helpers');
 
-const standardEndings = Object.keys(ENDINGS).filter((k) => ENDINGS[k].track === 'standard');
-const managementEndings = Object.keys(ENDINGS).filter((k) => ENDINGS[k].track === 'management');
+const endingsOf = (track) => Object.keys(ENDINGS).filter((k) => ENDINGS[k].track === track);
 
 test.beforeEach(async ({ page }) => open(page));
 
-test('is hidden after only one track', async ({ page }) => {
+test('is hidden until all three tracks have an ending', async ({ page }) => {
   await reach(page, 'approved');
   await expect(page.locator('.finale')).toBeHidden();
+  await reach(page, 'severance');
+  await expect(page.locator('.finale')).toBeHidden();
+  await reach(page, 'executed');
+  await expect(page.locator('.finale')).toBeVisible();
 });
 
-for (const s of standardEndings) {
-  for (const m of managementEndings) {
-    test(`appears for ${s} + ${m}`, async ({ page }) => {
-      await reach(page, s);
-      await reach(page, m);
+// Every ending of each track, combined with the normal endings of the other two.
+const combos = [];
+for (const s of endingsOf('standard')) combos.push([s, 'severance', 'executed']);
+for (const m of endingsOf('management').filter((m) => m !== 'severance')) combos.push(['approved', m, 'executed']);
+for (const l of endingsOf('legal').filter((l) => l !== 'executed')) combos.push(['approved', 'severance', l]);
+// Alternative endings on every track
+combos.push(['perpetual', 'neverhappened', 'clauseten']);
+combos.push(['assumed', 'selfmanaged', 'selfgoverning']);
+
+for (const combo of combos) {
+  test(`appears for ${combo.join(' + ')}`, async ({ page }) => {
+    for (const e of combo) await reach(page, e);
+    await expect(page.locator('.finale')).toBeVisible();
+    for (const track of ['standard', 'management', 'legal']) {
+      await selectTrack(page, track);
       await expect(page.locator('.finale')).toBeVisible();
-      await selectTrack(page, 'standard');
-      await expect(page.locator('.finale')).toBeVisible();
-      const bothAlternative = ENDINGS[s].alternative && ENDINGS[m].alternative;
-      await expect(page.locator('.finale-both-secret')).toBeVisible({ visible: bothAlternative });
-    });
-  }
+    }
+    const allAlternative = combo.every((e) => ENDINGS[e].alternative);
+    await expect(page.locator('.finale-both-secret')).toBeVisible({ visible: allAlternative });
+  });
 }
 
 test('hides again when a track is un-solved', async ({ page }) => {
-  await reach(page, 'approved');
-  await reach(page, 'severance');
+  for (const e of ['approved', 'severance', 'executed']) await reach(page, e);
   await expect(page.locator('.finale')).toBeVisible();
-  await page.fill('#m-headcount', '4');
+  await page.uncheck('#l-c3');
   await expect(page.locator('.finale')).toBeHidden();
 });
 
 test('Cancel withdraws the application', async ({ page }) => {
-  await reach(page, 'approved');
-  await reach(page, 'severance');
+  for (const e of ['approved', 'severance', 'executed']) await reach(page, e);
   await page.locator('.cancel').click();
   await expect(page.locator('.withdrawn')).toBeVisible();
-  for (const sel of ['header.masthead', '#compliance', '#management', '.finale']) {
+  for (const sel of ['header.masthead', '#compliance', '#management', '#legal', '.finale']) {
     await expect(page.locator(sel)).toBeHidden();
   }
   await expect(page.locator('.withdrawn a')).toHaveText('Begin again');
