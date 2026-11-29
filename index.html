@@ -137,6 +137,7 @@
     @property --pct { syntax: "<integer>"; inherits: false; initial-value: 0; }
     @keyframes load { from { --pct: 0; width: 0; } to { --pct: 99; width: 99%; } }
     @keyframes stall { 50% { opacity: .55; } }
+    @keyframes thump { from { opacity: 0; transform: scale(1.4) rotate(-2deg); } to { opacity: 1; transform: scale(1) rotate(-2deg); } }
 
     fieldset {
       position: relative;
@@ -213,10 +214,8 @@
     }
     /* Wrong-answer messages for choice rooms */
     .room--temporal:has(#temporal-birth:checked) .feedback--birth,
-    .room--temporal:has(#temporal-immediately:checked) .feedback--immediately,
     .room--emergency:has(#contact-family:checked) .feedback--family,
     .room--emergency:has(#contact-authorities:checked) .feedback--authorities,
-    .room--emergency:has(#contact-myself:checked) .feedback--myself,
     .room--consent:has(#read:checked, #understand:checked, #agree:checked, #waive:checked):not(:has(#read:checked):has(#understand:checked):has(#agree:checked):has(#terms:checked):has(#waive:checked):has(#nonbinding:checked)) .feedback--bad,
     .room--exit:has(input:invalid:not(:placeholder-shown)) .feedback--bad,
     .room--code .answer:invalid:not(:placeholder-shown) ~ .feedback--bad { display: block; animation: alarm .18s linear; }
@@ -225,12 +224,10 @@
     .room--temporal:has(#temporal-birth:checked) fieldset,
     .room--emergency:has(#contact-family:checked) fieldset,
     .room--delegation:has(#m-delegate-hr:checked) fieldset { animation: jitter-1 .42s ease-out; }
-    .room--temporal:has(#temporal-immediately:checked) fieldset,
     .room--emergency:has(#contact-authorities:checked) fieldset,
     .room--delegation:has(#m-delegate-manager:checked) fieldset { animation: jitter-2 .42s ease-out; }
-    .room--emergency:has(#contact-myself:checked) fieldset,
     .room--consent:has(#read:checked, #understand:checked, #agree:checked, #waive:checked):not(:has(#read:checked):has(#understand:checked):has(#agree:checked):has(#terms:checked):has(#waive:checked):has(#nonbinding:checked)) fieldset,
-    .room--budget:has(#m-quarter option:not(#q5):not([value=""]):checked) fieldset { animation: jitter-3 .42s ease-out; }
+    .room--budget:has(#m-quarter option:not(#q5):not(#q0):not([value=""]):checked) fieldset { animation: jitter-3 .42s ease-out; }
 
     /* Red alert after Room 3: a full-screen flash that plays once each time the condition starts to hold. */
     body::after { content: ""; position: fixed; z-index: 50; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(circle at 50% 40%, rgb(242 88 75 / .55), rgb(120 12 8 / .9)); }
@@ -252,6 +249,8 @@
         S2  :has(#temporal-before:checked)
         S3  :has(#contact-emergency:checked)
         S4  :has(#terms:checked):has(#nonbinding:checked):not(:has(#read:checked, #understand:checked, #agree:checked, #waive:checked))
+        S2x :has(#temporal-immediately:checked)  (alternative: perpetual orientation)
+        S3x :has(#contact-myself:checked)        (alternative: you are the emergency)
         S4x :has(#read:checked):has(#understand:checked):has(#agree:checked):has(#terms:checked):has(#waive:checked):has(#nonbinding:checked)
         S5  :has(#final-name:valid):has(#final-began:valid):has(#final-authorize:valid):has(#final-notify:valid):has(#final-am:valid)
       Room-local stamps and feedback test only their own room. Room gates,
@@ -261,8 +260,8 @@
 
     /* Room-local completion messages and stamps */
     .room--identity:has(#identity:valid) .stamp,
-    .room--temporal:has(#temporal-before:checked) .stamp,
-    .room--emergency:has(#contact-emergency:checked) .stamp,
+    .room--temporal:has(#temporal-before:checked) .stamp:not(.stamp--secret),
+    .room--emergency:has(#contact-emergency:checked) .stamp:not(.stamp--secret),
     .room--consent:has(#terms:checked):has(#nonbinding:checked):not(:has(#read:checked, #understand:checked, #agree:checked, #waive:checked)) .stamp:not(.stamp--secret),
     .room--consent:has(#read:checked):has(#understand:checked):has(#agree:checked):has(#terms:checked):has(#waive:checked):has(#nonbinding:checked) .stamp--secret,
     .room--exit:has(#final-name:valid):has(#final-began:valid):has(#final-authorize:valid):has(#final-notify:valid):has(#final-am:valid) .stamp { display: block; }
@@ -279,7 +278,9 @@
     form:has(#identity:valid):has(#temporal-before:checked):has(#contact-emergency:checked) .room--consent,
     form:has(#identity:valid):has(#temporal-before:checked):has(#contact-emergency:checked):has(#terms:checked):has(#nonbinding:checked):not(:has(#read:checked, #understand:checked, #agree:checked, #waive:checked)) .room--exit,
     form:has(#identity:valid):has(#temporal-before:checked):has(#contact-emergency:checked):has(#terms:checked):has(#nonbinding:checked):not(:has(#read:checked, #understand:checked, #agree:checked, #waive:checked)):has(#final-name:valid):has(#final-began:valid):has(#final-authorize:valid):has(#final-notify:valid):has(#final-am:valid) .ending--standard,
-    form:has(#identity:valid):has(#temporal-before:checked):has(#contact-emergency:checked):has(#read:checked):has(#understand:checked):has(#agree:checked):has(#terms:checked):has(#waive:checked):has(#nonbinding:checked) .ending--secret { display: block; }
+    form:has(#identity:valid):has(#temporal-before:checked):has(#contact-emergency:checked):has(#read:checked):has(#understand:checked):has(#agree:checked):has(#terms:checked):has(#waive:checked):has(#nonbinding:checked) .ending--assumed,
+    form:has(#identity:valid):has(#temporal-immediately:checked) .ending--perpetual,
+    form:has(#identity:valid):has(#temporal-before:checked):has(#contact-myself:checked) .ending--escalation { display: block; }
 
     /* Cumulative progress rail */
     body:has(#identity:valid) #compliance .steps .step:nth-child(1),
@@ -290,9 +291,9 @@
 
     /* Secret disposition: the whole rail turns red and the label changes */
     .progress-label--secret { display: none; color: var(--red); }
-    body:has(#identity:valid):has(#temporal-before:checked):has(#contact-emergency:checked):has(#read:checked):has(#understand:checked):has(#agree:checked):has(#terms:checked):has(#waive:checked):has(#nonbinding:checked) #compliance .steps .step { border-color: var(--red); background: var(--red); box-shadow: 0 0 12px var(--red); counter-increment: resolved; }
-    body:has(#identity:valid):has(#temporal-before:checked):has(#contact-emergency:checked):has(#read:checked):has(#understand:checked):has(#agree:checked):has(#terms:checked):has(#waive:checked):has(#nonbinding:checked) #compliance .progress-label--standard { display: none; }
-    body:has(#identity:valid):has(#temporal-before:checked):has(#contact-emergency:checked):has(#read:checked):has(#understand:checked):has(#agree:checked):has(#terms:checked):has(#waive:checked):has(#nonbinding:checked) #compliance .progress-label--secret { display: block; }
+    body:is(:has(#identity:valid):has(#temporal-before:checked):has(#contact-emergency:checked):has(#read:checked):has(#understand:checked):has(#agree:checked):has(#terms:checked):has(#waive:checked):has(#nonbinding:checked), :has(#identity:valid):has(#temporal-immediately:checked), :has(#identity:valid):has(#temporal-before:checked):has(#contact-myself:checked)) #compliance .steps .step { border-color: var(--red); background: var(--red); box-shadow: 0 0 12px var(--red); counter-increment: resolved; }
+    body:is(:has(#identity:valid):has(#temporal-before:checked):has(#contact-emergency:checked):has(#read:checked):has(#understand:checked):has(#agree:checked):has(#terms:checked):has(#waive:checked):has(#nonbinding:checked), :has(#identity:valid):has(#temporal-immediately:checked), :has(#identity:valid):has(#temporal-before:checked):has(#contact-myself:checked)) #compliance .progress-label--standard { display: none; }
+    body:is(:has(#identity:valid):has(#temporal-before:checked):has(#contact-emergency:checked):has(#read:checked):has(#understand:checked):has(#agree:checked):has(#terms:checked):has(#waive:checked):has(#nonbinding:checked), :has(#identity:valid):has(#temporal-immediately:checked), :has(#identity:valid):has(#temporal-before:checked):has(#contact-myself:checked)) #compliance .progress-label--secret { display: block; }
 
     /* Hidden policy violations */
     .violation { margin: .8rem 0 0; font-size: .78rem; }
@@ -396,7 +397,7 @@
     }
     select:focus { border-color: #1975a3; outline: 3px solid rgb(25 117 163 / .25); }
     select:has(#q5:checked) { border-color: #4e8a45; box-shadow: inset 0 0 0 1px #4e8a45; }
-    select:has(option:not(#q5):not([value=""]):checked) { border-color: var(--red); }
+    select:has(option:not(#q5):not(#q0):not([value=""]):checked) { border-color: var(--red); }
     #m-headcount { width: min(100%, 10rem); }
     #m-effective { width: min(100%, 16rem); }
 
@@ -405,25 +406,32 @@
         M1  :has(#m-headcount:valid)
         M2  :has(#q5:checked)
         M3  :has(#m-delegate-replacement:checked)
-        M3x :has(#m-delegate-self:checked)       (secret: self-delegation)
+        M2x :has(#q0:checked)                    (alternative: Q0, departure never happened)
+        M3x :has(#m-delegate-self:checked)       (alternative: self-delegation)
         M4  :has(#m-effective:valid)
         M5  :has(#m-code:valid)
     */
     .room--headcount .answer:invalid:not(:placeholder-shown) ~ .feedback--bad,
     .room--effective .answer:invalid:not(:placeholder-shown) ~ .feedback--bad { display: block; animation: alarm .18s linear; }
-    .room--budget:has(#m-quarter option:not(#q5):not([value=""]):checked) .feedback--bad,
+    .room--budget:has(#m-quarter option:not(#q5):not(#q0):not([value=""]):checked) .feedback--bad,
     .room--delegation:has(#m-delegate-hr:checked, #m-delegate-manager:checked) .feedback--bad { display: block; animation: alarm .18s linear; }
 
     .room--headcount:has(#m-headcount:valid) .feedback--good,
     .room--budget:has(#q5:checked) .feedback--good,
     .room--delegation:has(#m-delegate-replacement:checked) .feedback--good,
     .room--delegation:has(#m-delegate-self:checked) .feedback--secret,
+    .room--budget:has(#q0:checked) .feedback--secret,
+    .room--budget:has(#q0:checked) .stamp--secret,
     .room--effective:has(#m-effective:valid) .feedback--good,
     .room--code:has(#m-code:valid) .feedback--good,
     .room--headcount:has(#m-headcount:valid) .stamp,
-    .room--budget:has(#q5:checked) .stamp,
+    .room--budget:has(#q5:checked) .stamp:not(.stamp--secret),
     .room--delegation:has(#m-delegate-replacement:checked) .stamp:not(.stamp--secret),
     .room--delegation:has(#m-delegate-self:checked) .stamp--secret,
+    .room--temporal:has(#temporal-immediately:checked) .feedback--secret,
+    .room--temporal:has(#temporal-immediately:checked) .stamp--secret,
+    .room--emergency:has(#contact-myself:checked) .feedback--secret,
+    .room--emergency:has(#contact-myself:checked) .stamp--secret,
     .room--effective:has(#m-effective:valid) .stamp,
     .room--code:has(#m-code:valid) .stamp { display: block; }
 
@@ -433,16 +441,17 @@
     form:has(#m-headcount:valid):has(#q5:checked):has(#m-delegate-replacement:checked) .room--effective,
     form:has(#m-headcount:valid):has(#q5:checked):has(#m-delegate-replacement:checked):has(#m-effective:valid) .room--code,
     form:has(#m-headcount:valid):has(#q5:checked):has(#m-delegate-replacement:checked):has(#m-effective:valid):has(#m-code:valid) .ending--management,
-    form:has(#m-headcount:valid):has(#q5:checked):has(#m-delegate-self:checked) .ending--selfmanaged { display: block; }
+    form:has(#m-headcount:valid):has(#q5:checked):has(#m-delegate-self:checked) .ending--selfmanaged,
+    form:has(#m-headcount:valid):has(#q0:checked) .ending--neverhappened { display: block; }
 
     body:has(#m-headcount:valid) #management .steps .step:nth-child(1),
     body:has(#m-headcount:valid):has(#q5:checked) #management .steps .step:nth-child(2),
     body:has(#m-headcount:valid):has(#q5:checked):has(#m-delegate-replacement:checked) #management .steps .step:nth-child(3),
     body:has(#m-headcount:valid):has(#q5:checked):has(#m-delegate-replacement:checked):has(#m-effective:valid) #management .steps .step:nth-child(4),
     body:has(#m-headcount:valid):has(#q5:checked):has(#m-delegate-replacement:checked):has(#m-effective:valid):has(#m-code:valid) #management .steps .step:nth-child(5) { border-color: var(--green); background: var(--green); box-shadow: 0 0 12px var(--green); counter-increment: resolved; }
-    body:has(#m-headcount:valid):has(#q5:checked):has(#m-delegate-self:checked) #management .steps .step { border-color: var(--red); background: var(--red); box-shadow: 0 0 12px var(--red); counter-increment: resolved; }
-    body:has(#m-headcount:valid):has(#q5:checked):has(#m-delegate-self:checked) #management .progress-label--standard { display: none; }
-    body:has(#m-headcount:valid):has(#q5:checked):has(#m-delegate-self:checked) #management .progress-label--secret { display: block; }
+    body:is(:has(#m-headcount:valid):has(#q5:checked):has(#m-delegate-self:checked), :has(#m-headcount:valid):has(#q0:checked)) #management .steps .step { border-color: var(--red); background: var(--red); box-shadow: 0 0 12px var(--red); counter-increment: resolved; }
+    body:is(:has(#m-headcount:valid):has(#q5:checked):has(#m-delegate-self:checked), :has(#m-headcount:valid):has(#q0:checked)) #management .progress-label--standard { display: none; }
+    body:is(:has(#m-headcount:valid):has(#q5:checked):has(#m-delegate-self:checked), :has(#m-headcount:valid):has(#q0:checked)) #management .progress-label--secret { display: block; }
 
     .ending--management .ending-inner { border-color: var(--amber); color: #2a2210; background: #f3e6c4; }
     .ending--management h2 { color: #7a5410; }
@@ -459,8 +468,53 @@
     .finale h2 { margin: .2rem 0 1rem; color: var(--paper); font-size: clamp(2.2rem, 8vw, 4.4rem); line-height: .95; }
     .finale p { max-width: 58ch; color: #c6c5bb; }
     .finale-both-secret { display: none; color: var(--red) !important; }
-    body:is(:has(#identity:valid):has(#temporal-before:checked):has(#contact-emergency:checked):has(#terms:checked):has(#nonbinding:checked):not(:has(#read:checked, #understand:checked, #agree:checked, #waive:checked)):has(#final-name:valid):has(#final-began:valid):has(#final-authorize:valid):has(#final-notify:valid):has(#final-am:valid), :has(#identity:valid):has(#temporal-before:checked):has(#contact-emergency:checked):has(#read:checked):has(#understand:checked):has(#agree:checked):has(#terms:checked):has(#waive:checked):has(#nonbinding:checked)):is(:has(#m-headcount:valid):has(#q5:checked):has(#m-delegate-replacement:checked):has(#m-effective:valid):has(#m-code:valid), :has(#m-headcount:valid):has(#q5:checked):has(#m-delegate-self:checked)) .finale { display: block; }
-    body:has(#identity:valid):has(#temporal-before:checked):has(#contact-emergency:checked):has(#read:checked):has(#understand:checked):has(#agree:checked):has(#terms:checked):has(#waive:checked):has(#nonbinding:checked):has(#m-headcount:valid):has(#q5:checked):has(#m-delegate-self:checked) .finale-both-secret { display: block; }
+    body:is(:has(#identity:valid):has(#temporal-before:checked):has(#contact-emergency:checked):has(#terms:checked):has(#nonbinding:checked):not(:has(#read:checked, #understand:checked, #agree:checked, #waive:checked)):has(#final-name:valid):has(#final-began:valid):has(#final-authorize:valid):has(#final-notify:valid):has(#final-am:valid), :has(#identity:valid):has(#temporal-before:checked):has(#contact-emergency:checked):has(#read:checked):has(#understand:checked):has(#agree:checked):has(#terms:checked):has(#waive:checked):has(#nonbinding:checked), :has(#identity:valid):has(#temporal-immediately:checked), :has(#identity:valid):has(#temporal-before:checked):has(#contact-myself:checked)):is(:has(#m-headcount:valid):has(#q5:checked):has(#m-delegate-replacement:checked):has(#m-effective:valid):has(#m-code:valid), :has(#m-headcount:valid):has(#q5:checked):has(#m-delegate-self:checked), :has(#m-headcount:valid):has(#q0:checked)) .finale { display: block; }
+    body:is(:has(#identity:valid):has(#temporal-before:checked):has(#contact-emergency:checked):has(#read:checked):has(#understand:checked):has(#agree:checked):has(#terms:checked):has(#waive:checked):has(#nonbinding:checked), :has(#identity:valid):has(#temporal-immediately:checked), :has(#identity:valid):has(#temporal-before:checked):has(#contact-myself:checked)):is(:has(#m-headcount:valid):has(#q5:checked):has(#m-delegate-self:checked), :has(#m-headcount:valid):has(#q0:checked)) .finale-both-secret { display: block; }
+
+    /* Filing an ending: a lone radio per ending, so a filed disposition stays on file for the visit. */
+    .file-disposition { display: inline-block; margin: 1.2rem 0 0; border: 2px solid currentColor; padding: .7rem 1.1rem; font: 800 .82rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
+    .file-disposition input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .file-disposition:has(input:focus-visible) { outline: 3px solid var(--amber); outline-offset: 3px; }
+    .file-disposition:has(input:checked) { display: none; }
+    .filed-note { display: none; width: fit-content; margin: 1.2rem 0 0; border: 3px double currentColor; padding: .35rem .7rem; font: 800 .82rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; transform: rotate(-2deg); }
+    .file-disposition:has(input:checked) + .filed-note { display: block; animation: thump .35s ease-out both; }
+
+    /* Case file: shown once anything is filed; lists every disposition, redacted until filed. */
+    .casefile { display: none; margin: 0 auto 3rem; counter-reset: filed; }
+    body:has(.file-disposition input:checked) .casefile { display: block; }
+    .casefile-inner { border-left: 6px solid var(--amber); padding: clamp(1.2rem, 4vw, 2.2rem); color: #18201e; background: var(--paper); box-shadow: var(--shadow); }
+    .casefile h2 { margin: .2rem 0 .6rem; font-size: clamp(1.6rem, 5vw, 2.4rem); }
+    .casefile .eyebrow { color: #6e4c0e; }
+    .dispositions { display: grid; gap: .35rem; margin: 1rem 0; padding-left: 1.6rem; }
+    .disp { font-weight: 700; }
+    .disp-track { display: inline-block; min-width: 7.5rem; color: #6b6450; font: 700 .7rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; }
+    .disp-name { display: none; }
+    .disp-redacted { color: #3a3f3c; letter-spacing: -.1em; }
+    body:has(#file-approved:checked) .disp--approved .disp-name,
+    body:has(#file-assumed:checked) .disp--assumed .disp-name,
+    body:has(#file-perpetual:checked) .disp--perpetual .disp-name,
+    body:has(#file-escalation:checked) .disp--escalation .disp-name,
+    body:has(#file-severance:checked) .disp--severance .disp-name,
+    body:has(#file-selfmanaged:checked) .disp--selfmanaged .disp-name,
+    body:has(#file-neverhappened:checked) .disp--neverhappened .disp-name { display: inline; }
+    body:has(#file-approved:checked) .disp--approved .disp-redacted,
+    body:has(#file-assumed:checked) .disp--assumed .disp-redacted,
+    body:has(#file-perpetual:checked) .disp--perpetual .disp-redacted,
+    body:has(#file-escalation:checked) .disp--escalation .disp-redacted,
+    body:has(#file-severance:checked) .disp--severance .disp-redacted,
+    body:has(#file-selfmanaged:checked) .disp--selfmanaged .disp-redacted,
+    body:has(#file-neverhappened:checked) .disp--neverhappened .disp-redacted { display: none; }
+    body:has(#file-approved:checked) .disp--approved,
+    body:has(#file-assumed:checked) .disp--assumed,
+    body:has(#file-perpetual:checked) .disp--perpetual,
+    body:has(#file-escalation:checked) .disp--escalation,
+    body:has(#file-severance:checked) .disp--severance,
+    body:has(#file-selfmanaged:checked) .disp--selfmanaged,
+    body:has(#file-neverhappened:checked) .disp--neverhappened { counter-increment: filed; }
+    .casefile-count { margin: 0; font: 800 1rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .casefile-count::before { content: counter(filed) " / 7 dispositions filed"; }
+    .casefile-complete { display: none; margin: .6rem 0 0; color: #7d201b; font-weight: 700; }
+    body:has(#file-approved:checked):has(#file-assumed:checked):has(#file-perpetual:checked):has(#file-escalation:checked):has(#file-severance:checked):has(#file-selfmanaged:checked):has(#file-neverhappened:checked) .casefile-complete { display: block; }
 
     /* The cancel button that the tagline said does not exist */
     .cancel { display: inline-block; margin-top: 1.4rem; border: 2px solid var(--red); padding: .85rem 1.3rem; color: var(--red); background: transparent; font: 800 .95rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .14em; text-transform: uppercase; cursor: pointer; }
@@ -485,7 +539,7 @@
       form { padding: 0; }
       .ending { margin: 1cm; animation: none; }
       .ending-inner { border: 2px solid #000; box-shadow: none; }
-      .escape-link, .quiet { display: none; }
+      .escape-link, .quiet, .casefile, .file-disposition, .filed-note { display: none !important; }
     }
   </style>
 </head>
@@ -567,9 +621,10 @@
             <p class="hint-text">You were asked when you began. Only one line of the profile is an answer to that question rather than to a different one.</p>
           </div>
           <p class="feedback feedback--bad feedback--birth">That is the date you began existing. Employment began earlier.</p>
-          <p class="feedback feedback--bad feedback--immediately">“Immediately” is a speed, not a date. Your answer has been forwarded to Logistics.</p>
+          <p class="feedback feedback--secret">Commencement confirmed as immediate. Orientation will therefore never end.</p>
           <p class="feedback feedback--good">Thank you. Seniority has been adjusted retroactively.</p>
           <p class="stamp">Temporal status aligned</p>
+          <p class="stamp stamp--secret">Perpetually onboarding</p>
         </fieldset>
       </section>
 
@@ -597,9 +652,10 @@
           </div>
           <p class="feedback feedback--bad feedback--family">Your family has been notified that they are not an emergency. They took it well.</p>
           <p class="feedback feedback--bad feedback--authorities">Local authorities have no jurisdiction here. Nobody does.</p>
-          <p class="feedback feedback--bad feedback--myself">You are already aware. Notifying you would be redundant, and redundancy is handled by Room 5.</p>
+          <p class="feedback feedback--secret">Contact registered. You will be notified of yourself.</p>
           <p class="feedback feedback--good">Emergency notified. It appreciates the courtesy.</p>
           <p class="stamp">Incident escalated</p>
+          <p class="stamp stamp--secret">Self-escalated</p>
         </fieldset>
       </section>
 
@@ -665,6 +721,8 @@
           <h2 id="approved-title">Exit approved.</h2>
           <p>Congratulations, Applicant. You have successfully escaped Form Hell.</p>
           <p>Your replacement has been created from the information you provided.</p>
+          <label class="file-disposition"><input id="file-approved" type="radio" name="file-approved" autocomplete="off"> File this disposition</label>
+          <p class="filed-note">Disposition filed. See your case file below.</p>
           <div class="scorecard">
             <p class="eyebrow">Applicant performance review</p>
             <dl>
@@ -681,13 +739,15 @@
         </div>
       </section>
 
-      <section id="assumed" class="ending ending--secret" aria-labelledby="assumed-title">
+      <section id="assumed" class="ending ending--secret ending--assumed" aria-labelledby="assumed-title">
         <div class="ending-inner">
           <p class="eyebrow">Form 0-0 · Disposition reversed</p>
           <h2 id="assumed-title">Terms assumed.</h2>
           <p>You confirmed every statement. This was not a mistake. If you are the terms, then of course you have read yourself, understood yourself and agreed to yourself. Personhood was only getting in the way.</p>
           <p>There is no exit interview for you. Exits are something people do <em>through</em> you.</p>
           <p>A new applicant has just opened Form 0-0. They are reading you now. Try to be fair. You will not be.</p>
+          <label class="file-disposition"><input id="file-assumed" type="radio" name="file-assumed" autocomplete="off"> File this disposition</label>
+          <p class="filed-note">Disposition filed. See your case file below.</p>
           <div class="scorecard">
             <p class="eyebrow">Applicant performance review</p>
             <dl>
@@ -700,7 +760,54 @@
             <p class="rank rank--offender">Rating: Repeat offender. Promotion fast-tracked.</p>
           </div>
           <a class="escape-link" href="#binding">View print-ready binding copy</a>
-          <p id="binding" class="quiet">Use your browser’s print command to file yourself. <a href="">Return to Form Hell</a>. There is no tab to close. You are the tab.</p>
+          <p id="binding" class="quiet">Use your browser’s print command to file yourself. <a href="">Return to Form Hell</a>. There is no tab to close. You are the tab. Answers on file may be amended at any time. Amendments are also final.</p>
+        </div>
+      </section>
+      <section id="perpetual" class="ending ending--secret ending--perpetual" aria-labelledby="perpetual-title">
+        <div class="ending-inner">
+          <p class="eyebrow">Form 0-0 · Disposition deferred</p>
+          <h2 id="perpetual-title">Perpetual orientation.</h2>
+          <p>You began immediately. Your orientation status is ongoing. Taken together, you have been starting this job continuously since before you arrived.</p>
+          <p>You cannot leave a position you have not finished beginning. Please collect your welcome pack. You will be collecting it forever.</p>
+          <label class="file-disposition"><input id="file-perpetual" type="radio" name="file-perpetual" autocomplete="off"> File this disposition</label>
+          <p class="filed-note">Disposition filed. See your case file below.</p>
+          <div class="scorecard">
+            <p class="eyebrow">Applicant performance review</p>
+            <dl>
+              <dt>Assistance requests logged</dt><dd class="count count--hints"></dd>
+              <dt>Policy violations confessed</dt><dd class="count count--violations"></dd>
+              <dt>Alternative disposition</dt><dd>Claimed</dd>
+            </dl>
+            <p class="rank rank--adequate">Rating: Adequately processed.</p>
+            <p class="rank rank--exemplary">Rating: Exemplary compliance. You will be studied.</p>
+            <p class="rank rank--offender">Rating: Repeat offender. Promotion fast-tracked.</p>
+          </div>
+          <a class="escape-link" href="#perpetual-print">View print-ready welcome pack</a>
+          <p id="perpetual-print" class="quiet">Use your browser’s print command to keep your welcome pack. <a href="">Return to Form Hell</a>. Welcome, again. Answers on file may be amended at any time. Amendments are also final.</p>
+        </div>
+      </section>
+
+      <section id="escalation" class="ending ending--secret ending--escalation" aria-labelledby="escalation-title">
+        <div class="ending-inner">
+          <p class="eyebrow">Form 0-0 · Disposition escalated</p>
+          <h2 id="escalation-title">You are the emergency.</h2>
+          <p>You listed yourself as the party to notify in an emergency. The Department has accepted the logical consequence and reclassified you as the emergency.</p>
+          <p>You have been notified. You took it well. Containment begins at the next scheduled meeting, which is you.</p>
+          <label class="file-disposition"><input id="file-escalation" type="radio" name="file-escalation" autocomplete="off"> File this disposition</label>
+          <p class="filed-note">Disposition filed. See your case file below.</p>
+          <div class="scorecard">
+            <p class="eyebrow">Applicant performance review</p>
+            <dl>
+              <dt>Assistance requests logged</dt><dd class="count count--hints"></dd>
+              <dt>Policy violations confessed</dt><dd class="count count--violations"></dd>
+              <dt>Alternative disposition</dt><dd>Claimed</dd>
+            </dl>
+            <p class="rank rank--adequate">Rating: Adequately processed.</p>
+            <p class="rank rank--exemplary">Rating: Exemplary compliance. You will be studied.</p>
+            <p class="rank rank--offender">Rating: Repeat offender. Promotion fast-tracked.</p>
+          </div>
+          <a class="escape-link" href="#escalation-print">View print-ready incident report</a>
+          <p id="escalation-print" class="quiet">Use your browser’s print command to file the incident report. <a href="">Return to Form Hell</a>. Please remain calm. You are the reason not to. Answers on file may be amended at any time. Amendments are also final.</p>
         </div>
       </section>
     </form>
@@ -758,7 +865,7 @@
           <label for="m-quarter">Budget quarter</label>
           <select id="m-quarter" required>
             <option value="">Select a quarter…</option>
-            <option value="Q0">Q0</option>
+            <option id="q0" value="Q0">Q0</option>
             <option value="Q1">Q1</option>
             <option value="Q2">Q2</option>
             <option value="Q3">Q3</option>
@@ -771,8 +878,10 @@
             <p class="hint-text">Every quarter that has a number you recognise is already spent. Count onward.</p>
           </div>
           <p class="feedback feedback--bad">That quarter is fully allocated. Your departure has been deferred indefinitely.</p>
+          <p class="feedback feedback--secret">Departure budgeted in Q0. It has been retroactively prevented.</p>
           <p class="feedback feedback--good">Departure budgeted for Q5. Finance thanks you for your patience in advance.</p>
           <p class="stamp">Funds encumbered</p>
+          <p class="stamp stamp--secret">Never happened</p>
         </fieldset>
       </section>
 
@@ -857,6 +966,8 @@
           <h2 id="severance-title">Exit approved, with severance.</h2>
           <p>Congratulations, Manager. You have left Form Hell on your own terms, which were drafted by the company.</p>
           <p>Your severance package contains one (1) copy of Form 0-0, pre-filled. Your replacement has been asked to give it to the next applicant.</p>
+          <label class="file-disposition"><input id="file-severance" type="radio" name="file-severance" autocomplete="off"> File this disposition</label>
+          <p class="filed-note">Disposition filed. See your case file below.</p>
           <div class="scorecard">
             <p class="eyebrow">Applicant performance review</p>
             <dl>
@@ -879,6 +990,8 @@
           <h2 id="selfmanaged-title">Self-management achieved.</h2>
           <p>You delegated your exit to yourself, and you delegated it back. The task now circulates between you indefinitely, which Finance records as productivity.</p>
           <p>You have been promoted to a department. Your door has your name on it. It does not open from the inside.</p>
+          <label class="file-disposition"><input id="file-selfmanaged" type="radio" name="file-selfmanaged" autocomplete="off"> File this disposition</label>
+          <p class="filed-note">Disposition filed. See your case file below.</p>
           <div class="scorecard">
             <p class="eyebrow">Applicant performance review</p>
             <dl>
@@ -891,11 +1004,53 @@
             <p class="rank rank--offender">Rating: Repeat offender. You have been made an example, then a template.</p>
           </div>
           <a class="escape-link" href="#selfmanaged-certificate">View print-ready org chart</a>
-          <p id="selfmanaged-certificate" class="quiet">Use your browser’s print command to file your org chart. <a href="">Return to Form Hell</a>. You cannot close this tab. You report to it.</p>
+          <p id="selfmanaged-certificate" class="quiet">Use your browser’s print command to file your org chart. <a href="">Return to Form Hell</a>. You cannot close this tab. You report to it. Answers on file may be amended at any time. Amendments are also final.</p>
+        </div>
+      </section>
+      <section id="neverhappened" class="ending ending--secret ending--neverhappened" aria-labelledby="neverhappened-title">
+        <div class="ending-inner">
+          <p class="eyebrow">Form 0-0/M · Disposition voided</p>
+          <h2 id="neverhappened-title">Departure never happened.</h2>
+          <p>You budgeted your departure in Q0, which is reserved for things that never happened. Your departure has therefore never happened, and for consistency, neither has your employment.</p>
+          <p>Payroll has been told it can stop pretending. So can you. Nobody here remembers hiring you, including you.</p>
+          <label class="file-disposition"><input id="file-neverhappened" type="radio" name="file-neverhappened" autocomplete="off"> File this disposition</label>
+          <p class="filed-note">Disposition filed. See your case file below.</p>
+          <div class="scorecard">
+            <p class="eyebrow">Applicant performance review</p>
+            <dl>
+              <dt>Assistance requests logged</dt><dd class="count count--hints"></dd>
+              <dt>Policy violations confessed</dt><dd class="count count--violations"></dd>
+              <dt>Alternative disposition</dt><dd>Claimed</dd>
+            </dl>
+            <p class="rank rank--adequate">Rating: Adequately managed.</p>
+            <p class="rank rank--exemplary">Rating: Exemplary leadership. You will be promoted beyond reach.</p>
+            <p class="rank rank--offender">Rating: Repeat offender. You have been made an example, then a template.</p>
+          </div>
+          <a class="escape-link" href="#neverhappened-print">View print-ready void notice</a>
+          <p id="neverhappened-print" class="quiet">Use your browser’s print command to keep the void notice. <a href="">Return to Form Hell</a>. You were not here, and you did not leave. Answers on file may be amended at any time. Amendments are also final.</p>
         </div>
       </section>
     </form>
   </main>
+
+  <section id="casefile" class="shell casefile" aria-labelledby="casefile-title">
+    <div class="casefile-inner">
+      <p class="eyebrow">Case file · Form 0-0</p>
+      <h2 id="casefile-title">Dispositions on file</h2>
+      <p>Every applicant can be disposed of in more than one way. Answers already given may be amended to reach the others. This file is kept for the current visit only.</p>
+      <ol class="dispositions">
+        <li class="disp disp--approved"><span class="disp-track">Standard</span><span class="disp-name">Exit approved</span><span class="disp-redacted" aria-label="Not yet filed">██████████████</span></li>
+        <li class="disp disp--assumed"><span class="disp-track">Standard</span><span class="disp-name">Terms assumed</span><span class="disp-redacted" aria-label="Not yet filed">██████████████</span></li>
+        <li class="disp disp--perpetual"><span class="disp-track">Standard</span><span class="disp-name">Perpetual orientation</span><span class="disp-redacted" aria-label="Not yet filed">██████████████</span></li>
+        <li class="disp disp--escalation"><span class="disp-track">Standard</span><span class="disp-name">You are the emergency</span><span class="disp-redacted" aria-label="Not yet filed">██████████████</span></li>
+        <li class="disp disp--severance"><span class="disp-track">Management</span><span class="disp-name">Exit approved, with severance</span><span class="disp-redacted" aria-label="Not yet filed">██████████████</span></li>
+        <li class="disp disp--selfmanaged"><span class="disp-track">Management</span><span class="disp-name">Self-management achieved</span><span class="disp-redacted" aria-label="Not yet filed">██████████████</span></li>
+        <li class="disp disp--neverhappened"><span class="disp-track">Management</span><span class="disp-name">Departure never happened</span><span class="disp-redacted" aria-label="Not yet filed">██████████████</span></li>
+      </ol>
+      <p class="casefile-count"></p>
+      <p class="casefile-complete">Case file complete. The Department has nothing left to learn about you, which it finds suspicious.</p>
+    </div>
+  </section>
 
   <section id="final" class="shell finale" aria-labelledby="final-title">
     <div class="finale-inner">
@@ -903,7 +1058,7 @@
       <h2 id="final-title">Nothing further is required.</h2>
       <p>You have processed yourself and managed yourself. Every field has been filled, every objective met, every version of you accounted for.</p>
       <p>The form has nothing left to ask you. For the first time since you arrived, it is waiting for you.</p>
-      <p class="finale-both-secret">Both alternative dispositions claimed. You are now the terms and the department. Please do not attempt to process yourself.</p>
+      <p class="finale-both-secret">Alternative dispositions claimed on both tracks. The Department no longer knows what you are, and has filed you under “Other”.</p>
       <p>One option remains.</p>
       <label class="cancel"><input id="cancel" type="radio" name="cancel" autocomplete="off">Cancel</label>
     </div>

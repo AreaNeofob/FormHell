@@ -39,7 +39,7 @@ Never done systematically:
 - Keyboard-only play.
 
 ### Keep the CSS conditions manageable
-Each solution condition (S1–S5, S4x, M1–M5, M3x) is written out in full wherever it's used. The longest selectors repeat ten or more `:has()` clauses, and the final disposition repeats them all. Options:
+Each solution condition (S1–S5, S2x, S3x, S4x, M1–M5, M2x, M3x) is written out in full wherever it's used. The longest selectors repeat ten or more `:has()` clauses, and the final disposition repeats them all. Options:
 
 - A small build script that expands named conditions from a template into the shipped `index.html`. The output stays a single file; only the source changes.
 - At minimum, a check (part of the tests) that every gate, rail and finale selector uses the same condition text as the condition table in the CSS comments.
@@ -59,7 +59,7 @@ A CSS-only timer on the scorecard, for example "Time in system: 12:41":
 - Gives speedrunners something to compete on, and fits the bureaucratic tone ("Your processing time has been noted").
 
 ### Third track
-Possible themes, each with five rooms and its own secret ending, violations and hints:
+Possible themes, each with five rooms and its own alternative dispositions, violations and hints:
 
 - **Intern track (tutorial):** easier, with heavy hints, aimed at first-time players. The punchline is that interns are not headcount.
 - **Legal track:** contracts, clauses, indemnities. Answers come from reading fine print literally.
@@ -70,7 +70,7 @@ The final disposition would then need all three tracks, or a separate ending for
 ### More hidden content
 - Easter-egg answers with their own feedback. For example, typing `CANCEL` in Room 1 could get "Cancellation is not a name. Yet." (a second `pattern`-matched input state).
 - A fourth hidden violation per track, or one that only appears after another has been confessed.
-- An "achievements" list in the final disposition: every violation, both secret endings, every hint avoided. It only lasts for the current visit, since no data is saved.
+- Extend the case file with achievements beyond endings: every violation confessed, finishing with no assistance, both tracks under par time. Like the case file, it would only last for the current visit.
 
 ### Personalized certificate
 Fold the scorecard rating and the player's answers into the printable ending, so the printout differs between runs.
@@ -78,7 +78,23 @@ Fold the scorecard rating and the player's answers into the printable ending, so
 ### Swedish edition
 *Formulärhelvetet*: a translated `sv/index.html` with its own patterns, since answers are language-specific. The masthead could link between the two.
 
-## 3. Sharing
+## 3. Replayability
+
+The case file and alternative dispositions are built (see the build plan). The processing-time clock and a third track (above) also add replay value. Further ideas:
+
+### Form revisions
+"Form 0-0, Rev. A / B / C": each revision swaps the clue documents and answers (a different birth date, headcount or quarter rule) while keeping the rooms and jokes, so solving one revision doesn't solve the others. Two ways to pick one without JavaScript:
+
+- **CSS "slot machine":** stack the revision labels and cycle them with a fast `steps()` animation. Whichever label is on top when the player clicks Begin gets selected, so the pick is effectively random.
+- **Daily form:** a scheduled GitHub Action republishes the site each day with that day's revision. The randomness happens at build time, and the game stays JS-free.
+
+### Departmental objectives
+List challenge goals on the opening screen so players know what to replay for: finish with no assistance, confess every violation, file all seven dispositions, finish both tracks under par time. The scorecards and case file already detect most of these.
+
+### New Game+ ("Reapply")
+After Cancel, a "Reapply" link opens a second version where the form recognises the player ("Welcome back, UNASSIGNED") and twists old answers (Room 1 now wants `PREVIOUSLY UNASSIGNED`). It needs a second HTML file, which bends the one-file rule.
+
+## 4. Sharing
 
 - **Link previews:** add Open Graph and Twitter meta tags with a title and description. A preview image needs a separate PNG, a small exception to the single-file rule (the game itself doesn't need it).
 - **Repo page:** add a screenshot or GIF of a room and an ending to the README.
