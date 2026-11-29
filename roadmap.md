@@ -39,9 +39,6 @@ The automated tests run Chromium, Firefox and WebKit headless on Linux. That cov
 ### Personalized certificate
 Fold the scorecard rating and the player's answers into the printable ending, so the printout differs between runs.
 
-### Swedish edition
-*Formulärhelvetet*: a translated `sv/index.html` with its own patterns, since answers are language-specific. The masthead could link between the two.
-
 ## 3. Replayability
 
 The case file, the alternative dispositions and the processing-time clock are built (see the build plan). Further ideas:
