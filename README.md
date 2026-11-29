@@ -61,4 +61,4 @@ FormHell/
 
 ## Development
 
-`index.html` is intentionally self-contained. Keep it free of JavaScript and external dependencies. If the game design changes, update `build-plan.md` alongside the implementation. Ideas that are not yet built go in `roadmap.md`.
+`index.html` is intentionally self-contained. Keep it free of JavaScript and external dependencies. If the game design changes, update `build-plan.md` alongside the implementation. Every change to `index.html` also bumps the version number (see "Version number" in the build plan). Ideas that are not yet built go in `roadmap.md`.
