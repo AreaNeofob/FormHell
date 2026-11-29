@@ -424,6 +424,14 @@ Implementation notes:
 - Cancel is a lone radio button, so it cannot be undone. `body:has(#cancel:checked) > :not(.withdrawn)` hides everything else, including the red-alert overlay.
 - The finale also has the `.shell` class, so its margin must keep `auto` on the sides (`margin: 0 auto 4rem`); otherwise it loses the centring.
 
+## Version number
+
+The top-right corner of the opening screen shows `Control No. DEA-0-0-0001` in small, muted monospace. To players it's one more piece of bureaucratic decoration, like the control numbers printed on real government forms. The last group is actually the game's version number, so the owner can check which version GitHub Pages is serving.
+
+- **Bump it by one in every pull request that changes `index.html`** (`0001` → `0002` …), keeping four digits. Docs-only changes don't bump it.
+- The number lives in one place: `<p class="control-no">` in the masthead.
+- Version history: `0001` is the release after the processing-time clock (PR #13).
+
 ## Favicon
 
 An inline SVG data URI in `<link rel="icon">`, so the game stays a single file: a cream checkbox on the dark ink background with a red-and-amber flame burning out of it. The palette is the game's own (`--ink`, `--paper`, `--red`, `--amber`). `<meta name="theme-color">` tints the browser UI to match.

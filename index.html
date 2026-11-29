@@ -40,6 +40,7 @@
     .shell { width: min(calc(100% - 2rem), var(--panel)); margin: 0 auto; }
 
     .masthead {
+      position: relative;
       min-height: 100svh;
       display: grid;
       align-content: center;
@@ -302,6 +303,8 @@
     .violation[open] summary { color: var(--red); }
     .violation p, .violation label { margin: .45rem 0 0; color: #5a3a35; }
     .masthead .violation summary { color: #4d5a63; }
+    /* Version number, disguised as a form control number. The last group is the version: bump it in every change to the game. */
+    .control-no { position: absolute; top: 1rem; right: 0; margin: 0; color: #56636c; font: .66rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .08em; }
     .masthead .violation p, .masthead .violation label { color: #c6c5bb; }
     .violation-note { display: none; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--red) !important; font-weight: 700; }
     .violation:has(input:checked) .violation-note { display: block; animation: alarm .18s linear; }
@@ -564,6 +567,7 @@
 </head>
 <body>
   <header class="shell masthead">
+    <p class="control-no">Control No. DEA-0-0-0001</p>
     <p class="eyebrow">Department of Existential Administration · Form 0-0</p>
     <h1>FORM<br>HELL</h1>
     <p class="tagline">There is no cancel button.</p>
