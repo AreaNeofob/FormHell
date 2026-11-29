@@ -74,6 +74,7 @@ test.describe('case file', () => {
   });
 
   test('is complete when all ten are filed', async ({ page }) => {
+    test.slow(); // plays through every ending
     const order = ['perpetual', 'escalation', 'assumed', 'approved', 'neverhappened', 'selfmanaged', 'severance', 'selfgoverning', 'clauseten', 'executed'];
     for (const id of order) {
       await reach(page, id);

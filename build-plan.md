@@ -543,6 +543,8 @@ What the suite covers:
 | `tracks.spec.js` | Track switching, kept answers, red-alert replay, control number. |
 | `print.spec.js` | Printing shows only the unlocked ending. |
 
+Tests that play through many endings call `test.slow()` (triple timeout), because WebKit on GitHub's runners is noticeably slower than the other browsers.
+
 `tests/helpers.js` has shared helpers. `ENDINGS` lists every ending with the steps to reach it, so a new ending added there is automatically covered by the ending, finale and case-file tests.
 
 Counter values live in `::before` content, which browsers don't expose as numbers. Tests therefore count the elements whose computed `counter-increment` uses the counter (`countIncrements`). The clock is read from the `--clock-m`/`--clock-s` custom properties and its animations' `playState`. A play-state change takes effect asynchronously, so wait for `clockSettled` (every clock animation's `ready` promise) before reading a frozen value. Otherwise the clock can tick once more on a fast machine.
