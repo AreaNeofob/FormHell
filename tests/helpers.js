@@ -69,10 +69,18 @@ function clockValue(page) {
   });
 }
 
+// A play-state change is applied asynchronously: until each animation's `ready` promise resolves,
+// the clock can still tick once. Wait for that before reading a frozen or resumed value.
+function clockSettled(page) {
+  return page.evaluate(() => Promise.all(document.body.getAnimations()
+    .filter((a) => a.animationName && a.animationName.startsWith('clock'))
+    .map((a) => a.ready)));
+}
+
 function clockStates(page) {
   return page.evaluate(() => document.body.getAnimations()
     .filter((a) => a.animationName && a.animationName.startsWith('clock'))
     .map((a) => a.playState));
 }
 
-module.exports = { GAME_URL, open, selectTrack, std, mgt, ENDINGS, MAIN, reach, countIncrements, clockValue, clockStates };
+module.exports = { GAME_URL, open, selectTrack, std, mgt, ENDINGS, MAIN, reach, countIncrements, clockValue, clockSettled, clockStates };

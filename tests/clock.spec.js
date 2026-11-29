@@ -1,6 +1,6 @@
 // The processing-time clock.
 const { test, expect } = require('@playwright/test');
-const { open, selectTrack, std, reach, clockValue, clockStates } = require('./helpers');
+const { open, selectTrack, std, reach, clockValue, clockSettled, clockStates } = require('./helpers');
 
 const seconds = (c) => c.m * 60 + c.s;
 
@@ -15,6 +15,7 @@ test('freezes on an ending and resumes when answers are amended', async ({ page 
   await open(page);
   await reach(page, 'perpetual');
   expect(await clockStates(page)).toEqual(['paused', 'paused']);
+  await clockSettled(page);
   const frozen = seconds(await clockValue(page));
   await page.waitForTimeout(1500);
   expect(seconds(await clockValue(page))).toBe(frozen);
