@@ -516,6 +516,24 @@
     .casefile-complete { display: none; margin: .6rem 0 0; color: #7d201b; font-weight: 700; }
     body:has(#file-approved:checked):has(#file-assumed:checked):has(#file-perpetual:checked):has(#file-escalation:checked):has(#file-severance:checked):has(#file-selfmanaged:checked):has(#file-neverhappened:checked) .casefile-complete { display: block; }
 
+    /*
+      Processing-time clock: two registered integer properties animated on <body> since page load.
+      They inherit, so any .clock element can display them with counters. The clock pauses while
+      the selected track shows any of its endings, and resumes if the player amends answers or
+      switches to the other track, so the time is cumulative for the visit.
+    */
+    @property --clock-m { syntax: "<integer>"; inherits: true; initial-value: 0; }
+    @property --clock-s { syntax: "<integer>"; inherits: true; initial-value: 0; }
+    @keyframes clock-s { from { --clock-s: 0; } to { --clock-s: 60; } }
+    @keyframes clock-m { from { --clock-m: 0; } to { --clock-m: 99; } }
+    body { animation: clock-s 60s steps(60, end) infinite, clock-m 5940s steps(99, end) forwards; }
+    body:has(#mode-standard:checked):is(:has(#identity:valid):has(#temporal-before:checked):has(#contact-emergency:checked):has(#terms:checked):has(#nonbinding:checked):not(:has(#read:checked, #understand:checked, #agree:checked, #waive:checked)):has(#final-name:valid):has(#final-began:valid):has(#final-authorize:valid):has(#final-notify:valid):has(#final-am:valid), :has(#identity:valid):has(#temporal-before:checked):has(#contact-emergency:checked):has(#read:checked):has(#understand:checked):has(#agree:checked):has(#terms:checked):has(#waive:checked):has(#nonbinding:checked), :has(#identity:valid):has(#temporal-immediately:checked), :has(#identity:valid):has(#temporal-before:checked):has(#contact-myself:checked)),
+    body:has(#mode-management:checked):is(:has(#m-headcount:valid):has(#q5:checked):has(#m-delegate-replacement:checked):has(#m-effective:valid):has(#m-code:valid), :has(#m-headcount:valid):has(#q5:checked):has(#m-delegate-self:checked), :has(#m-headcount:valid):has(#q0:checked)) { animation-play-state: paused; }
+    .clock::before { counter-reset: clock-m var(--clock-m) clock-s var(--clock-s); content: counter(clock-m, decimal-leading-zero) ":" counter(clock-s, decimal-leading-zero); }
+    .progress-clock { margin: 0; color: var(--muted); font: 700 .72rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .08em; }
+    .finale-time { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .finale-time .clock { color: var(--amber); font-weight: 800; }
+
     /* The cancel button that the tagline said does not exist */
     .cancel { display: inline-block; margin-top: 1.4rem; border: 2px solid var(--red); padding: .85rem 1.3rem; color: var(--red); background: transparent; font: 800 .95rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .14em; text-transform: uppercase; cursor: pointer; }
     .cancel:hover { color: #080b0f; background: var(--red); }
@@ -532,6 +550,7 @@
 
     @media (max-width: 520px) { .progress { padding-inline: .2rem; } .progress-label { font-size: .58rem; } }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+    @media (prefers-reduced-motion: reduce) { body { animation-duration: 60s, 5940s !important; } }
     @media print {
       /* Hide the rooms, not the form: the endings live inside the form and keep their own gates. */
       body { color: #000; background: #fff; }
@@ -570,6 +589,7 @@
       <p class="progress-label progress-label--standard">Compliance events resolved</p>
       <p class="progress-label progress-label--secret">You are the compliance events</p>
       <div class="progress-meter">
+        <p class="progress-clock clock" aria-label="Time in system"></p>
         <div class="steps" aria-label="Five compliance events">
           <span class="step" aria-hidden="true"></span><span class="step" aria-hidden="true"></span><span class="step" aria-hidden="true"></span><span class="step" aria-hidden="true"></span><span class="step" aria-hidden="true"></span>
         </div>
@@ -728,6 +748,7 @@
             <dl>
               <dt>Assistance requests logged</dt><dd class="count count--hints"></dd>
               <dt>Policy violations confessed</dt><dd class="count count--violations"></dd>
+              <dt>Time in system</dt><dd class="clock"></dd>
               <dt>Alternative disposition</dt><dd>Unclaimed</dd>
             </dl>
             <p class="rank rank--adequate">Rating: Adequately processed.</p>
@@ -753,6 +774,7 @@
             <dl>
               <dt>Assistance requests logged</dt><dd class="count count--hints"></dd>
               <dt>Policy violations confessed</dt><dd class="count count--violations"></dd>
+              <dt>Time in system</dt><dd class="clock"></dd>
               <dt>Alternative disposition</dt><dd>Claimed</dd>
             </dl>
             <p class="rank rank--adequate">Rating: Adequately processed.</p>
@@ -776,6 +798,7 @@
             <dl>
               <dt>Assistance requests logged</dt><dd class="count count--hints"></dd>
               <dt>Policy violations confessed</dt><dd class="count count--violations"></dd>
+              <dt>Time in system</dt><dd class="clock"></dd>
               <dt>Alternative disposition</dt><dd>Claimed</dd>
             </dl>
             <p class="rank rank--adequate">Rating: Adequately processed.</p>
@@ -800,6 +823,7 @@
             <dl>
               <dt>Assistance requests logged</dt><dd class="count count--hints"></dd>
               <dt>Policy violations confessed</dt><dd class="count count--violations"></dd>
+              <dt>Time in system</dt><dd class="clock"></dd>
               <dt>Alternative disposition</dt><dd>Claimed</dd>
             </dl>
             <p class="rank rank--adequate">Rating: Adequately processed.</p>
@@ -818,6 +842,7 @@
       <p class="progress-label progress-label--standard">Management objectives met</p>
       <p class="progress-label progress-label--secret">You are the management objectives</p>
       <div class="progress-meter">
+        <p class="progress-clock clock" aria-label="Time in system"></p>
         <div class="steps" aria-label="Five management objectives">
           <span class="step" aria-hidden="true"></span><span class="step" aria-hidden="true"></span><span class="step" aria-hidden="true"></span><span class="step" aria-hidden="true"></span><span class="step" aria-hidden="true"></span>
         </div>
@@ -973,6 +998,7 @@
             <dl>
               <dt>Assistance requests logged</dt><dd class="count count--hints"></dd>
               <dt>Policy violations confessed</dt><dd class="count count--violations"></dd>
+              <dt>Time in system</dt><dd class="clock"></dd>
               <dt>Alternative disposition</dt><dd>Unclaimed</dd>
             </dl>
             <p class="rank rank--adequate">Rating: Adequately managed.</p>
@@ -997,6 +1023,7 @@
             <dl>
               <dt>Assistance requests logged</dt><dd class="count count--hints"></dd>
               <dt>Policy violations confessed</dt><dd class="count count--violations"></dd>
+              <dt>Time in system</dt><dd class="clock"></dd>
               <dt>Alternative disposition</dt><dd>Claimed</dd>
             </dl>
             <p class="rank rank--adequate">Rating: Adequately managed.</p>
@@ -1020,6 +1047,7 @@
             <dl>
               <dt>Assistance requests logged</dt><dd class="count count--hints"></dd>
               <dt>Policy violations confessed</dt><dd class="count count--violations"></dd>
+              <dt>Time in system</dt><dd class="clock"></dd>
               <dt>Alternative disposition</dt><dd>Claimed</dd>
             </dl>
             <p class="rank rank--adequate">Rating: Adequately managed.</p>
@@ -1059,6 +1087,7 @@
       <p>You have processed yourself and managed yourself. Every field has been filled, every objective met, every version of you accounted for.</p>
       <p>The form has nothing left to ask you. For the first time since you arrived, it is waiting for you.</p>
       <p class="finale-both-secret">Alternative dispositions claimed on both tracks. The Department no longer knows what you are, and has filed you under “Other”.</p>
+      <p class="finale-time">Total time in system: <span class="clock"></span>. Your processing time has been noted.</p>
       <p>One option remains.</p>
       <label class="cancel"><input id="cancel" type="radio" name="cancel" autocomplete="off">Cancel</label>
     </div>

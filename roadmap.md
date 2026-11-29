@@ -51,13 +51,6 @@ Each solution condition (S1–S5, S2x, S3x, S4x, M1–M5, M2x, M3x) is written o
 
 ## 2. New content
 
-### Processing-time clock
-A CSS-only timer on the scorecard, for example "Time in system: 12:41":
-
-- Animate a registered `@property` integer from 0 upwards over a long duration, and display it with `counter()`.
-- `body:has(<ending>) .clock { animation-play-state: paused; }` freezes it when an ending is reached.
-- Gives speedrunners something to compete on, and fits the bureaucratic tone ("Your processing time has been noted").
-
 ### Third track
 Possible themes, each with five rooms and its own alternative dispositions, violations and hints:
 
@@ -80,7 +73,10 @@ Fold the scorecard rating and the player's answers into the printable ending, so
 
 ## 3. Replayability
 
-The case file and alternative dispositions are built (see the build plan). The processing-time clock and a third track (above) also add replay value. Further ideas:
+The case file, the alternative dispositions and the processing-time clock are built (see the build plan). A third track (above) would also add replay value. Further ideas:
+
+### Par times
+Reward fast runs on top of the clock: "Processed within regulation time" on the scorecard when a track is finished under, say, 5 minutes. CSS can't compare numbers in a selector, but container style queries can test a custom property's value. `@container style(--clock-m: 0)` through `style(--clock-m: 4)` would cover "under 5 minutes" with equality checks only. Browser support for style queries on custom properties needs checking first (Firefox especially). The clock's `--clock-m`/`--clock-s` properties already inherit, so any element can be the query container.
 
 ### Form revisions
 "Form 0-0, Rev. A / B / C": each revision swaps the clue documents and answers (a different birth date, headcount or quarter rule) while keeping the rooms and jokes, so solving one revision doesn't solve the others. Two ways to pick one without JavaScript:
@@ -103,7 +99,7 @@ Rejected alternatives:
 - **`localStorage`:** needs JavaScript.
 
 ### Departmental objectives
-List challenge goals on the opening screen so players know what to replay for: finish with no assistance, confess every violation, file all seven dispositions, finish both tracks under par time. The scorecards and case file already detect most of these.
+List challenge goals on the opening screen so players know what to replay for: finish with no assistance, confess every violation, file all seven dispositions, finish both tracks under par time. The scorecards and case file already detect most of these (par time needs the "Par times" idea above).
 
 ### New Game+ ("Reapply")
 After Cancel, a "Reapply" link opens a second version where the form recognises the player ("Welcome back, UNASSIGNED") and twists old answers (Room 1 now wants `PREVIOUSLY UNASSIGNED`). It needs a second HTML file, which bends the one-file rule.

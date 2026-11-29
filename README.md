@@ -30,7 +30,7 @@ There is more on the page than the main route:
 - **Alternative dispositions:** five answers across the two tracks are wrong in exactly the right way, and each leads to its own ending. Amend your answers to find the others.
 - **A case file** collects every ending you file during your visit: seven in total, redacted until found.
 
-Every ending shows a performance review with your assistance requests, confessed violations and a rating.
+Every ending shows a performance review with your assistance requests, confessed violations, time in system and a rating. The clock runs from the moment you open the form and stops whenever you reach an ending, so it's there for anyone who wants to speedrun.
 
 Finish both tracks, and the form will finally have nothing left to ask you.
 
@@ -45,6 +45,7 @@ Every ending has a print-ready version. Use the browser’s normal print command
 - `<details>` elements hold policy documents and hidden violations. Hints are radio buttons, so once requested they stay logged.
 - CSS counters show "n / 5" progress, tally hints and violations for the scorecard, and count filed dispositions in the case file.
 - Filing an ending is a lone radio button, so it stays filed for the rest of the visit.
+- The clock is two registered `@property` integers animated on `<body>` and shown with counters. It pauses on endings with `animation-play-state`.
 - `@media print` prints whichever ending is unlocked.
 - The favicon is an inline SVG, so the game stays a single file.
 
