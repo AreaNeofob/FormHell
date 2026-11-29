@@ -120,7 +120,7 @@
 
     form { padding-top: 2.5rem; }
     .room, .ending { display: none; }
-    .room--identity, .room--headcount { display: block; }
+    .room--identity, .room--headcount, .room--definitions { display: block; }
     /* Hidden visually but read by screen readers */
     .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     /* "Proceed" links in completion messages, for keyboard and screen-reader users */
@@ -337,11 +337,15 @@
     body:not(:has(#compliance .hint input:checked, #compliance .violation input:checked, #v-clause:checked)) #compliance .rank--adequate,
     body:has(#v-clause:checked):has(#v-redacted:checked):has(#v-footnote:checked) #compliance .rank--adequate,
     body:not(:has(#management .hint input:checked, #management .violation input:checked, #v-clause:checked)) #management .rank--adequate,
-    body:has(#v-clause:checked):has(#v-interns:checked):has(#v-record:checked) #management .rank--adequate { display: none; }
+    body:has(#v-clause:checked):has(#v-interns:checked):has(#v-record:checked) #management .rank--adequate,
+    body:not(:has(#legal .hint input:checked, #legal .violation input:checked, #v-clause:checked)) #legal .rank--adequate,
+    body:has(#v-clause:checked):has(#v-definition:checked):has(#v-dagger:checked) #legal .rank--adequate { display: none; }
     body:not(:has(#compliance .hint input:checked, #compliance .violation input:checked, #v-clause:checked)) #compliance .rank--exemplary,
     body:has(#v-clause:checked):has(#v-redacted:checked):has(#v-footnote:checked) #compliance .rank--offender,
     body:not(:has(#management .hint input:checked, #management .violation input:checked, #v-clause:checked)) #management .rank--exemplary,
-    body:has(#v-clause:checked):has(#v-interns:checked):has(#v-record:checked) #management .rank--offender { display: block; }
+    body:has(#v-clause:checked):has(#v-interns:checked):has(#v-record:checked) #management .rank--offender,
+    body:not(:has(#legal .hint input:checked, #legal .violation input:checked, #v-clause:checked)) #legal .rank--exemplary,
+    body:has(#v-clause:checked):has(#v-definition:checked):has(#v-dagger:checked) #legal .rank--offender { display: block; }
 
     .choice-set { margin: 1rem 0; }
     .choice-set label { padding: .22rem .3rem; }
@@ -370,7 +374,7 @@
     .quiet a { color: inherit; }
 
     /* Track selection: one radio pair in the masthead decides which <main> is shown. */
-    .tracks { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .8rem; max-width: 46rem; margin: 0; border: 0; padding: 0; color: inherit; background: none; box-shadow: none; }
+    .tracks { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .8rem; max-width: 62rem; margin: 0; border: 0; padding: 0; color: inherit; background: none; box-shadow: none; }
     .tracks legend { margin-bottom: .6rem; }
     .track-option { display: block; width: auto; margin: 0; border: 1px solid var(--line); padding: .8rem .9rem; color: #c6c5bb; background: rgb(255 255 255 / .03); }
     .track-option strong { display: block; color: var(--paper); font-size: 1.02rem; }
@@ -378,12 +382,16 @@
     .track-option input { margin-right: .4rem; accent-color: var(--amber); }
     .track-option:has(input:checked) { border-color: var(--amber); background: rgb(245 181 71 / .1); }
     .track-option:has(input:focus-visible) { outline: 3px solid #fff; outline-offset: 3px; }
-    .button--management { display: none; }
-    #management { display: none; }
+    .button--management, .button--legal { display: none; }
+    #management, #legal { display: none; }
     body:has(#mode-management:checked) #compliance,
-    body:has(#mode-management:checked) .button--standard { display: none; }
+    body:has(#mode-management:checked) .button--standard,
+    body:has(#mode-legal:checked) #compliance,
+    body:has(#mode-legal:checked) .button--standard { display: none; }
     body:has(#mode-management:checked) #management,
-    body:has(#mode-management:checked) .button--management { display: block; }
+    body:has(#mode-management:checked) .button--management,
+    body:has(#mode-legal:checked) #legal,
+    body:has(#mode-legal:checked) .button--legal { display: block; }
 
     /* Management Track inputs */
     select {
@@ -449,8 +457,65 @@
     .ending--management h2 { color: #7a5410; }
 
 
+    /* Legal track: room-local feedback here; gates use the LEG_ conditions from src/conditions.js. */
+    #l-signature { width: min(100%, 20rem); }
+    select:has(#lq-form:checked) { border-color: #4e8a45; box-shadow: inset 0 0 0 1px #4e8a45; }
+    select:has(option:not(#lq-form):not(#lq-none):not(#q5):not(#q0):not([value=""]):checked) { border-color: var(--red); }
+    .room--definitions:has(#l-applicant:checked) .feedback--applicant,
+    .room--definitions:has(#l-both:checked) .feedback--both,
+    .room--definitions:has(#l-nobody:checked) .feedback--nobody,
+    .room--signature:has(.answer:invalid:not(:placeholder-shown)) .feedback--bad,
+    .room--law:has(#l-law option:not(#lq-form):not(#lq-none):not([value=""]):checked) .feedback--bad,
+    .room--survival:has(#l-c7:checked) .feedback--bad,
+    .room--survival:has(#l-you:checked):not(:has(#l-c3:checked):has(#l-c5:checked):has(#l-c9:checked)) .feedback--bad,
+    .room--execution:has(input:invalid:not(:placeholder-shown)) .feedback--bad { display: block; animation: alarm .18s linear; }
+    .room--definitions:has(#l-applicant:checked) fieldset { animation: jitter-1 .42s ease-out; }
+    .room--definitions:has(#l-both:checked) fieldset { animation: jitter-2 .42s ease-out; }
+    .room--definitions:has(#l-nobody:checked) fieldset,
+    .room--law:has(#l-law option:not(#lq-form):not(#lq-none):not([value=""]):checked) fieldset,
+    .room--survival:has(#l-c7:checked) fieldset,
+    .room--survival:has(#l-you:checked):not(:has(#l-c3:checked):has(#l-c5:checked):has(#l-c9:checked)) fieldset { animation: jitter-3 .42s ease-out; }
+
+    .room--definitions:has(#l-company:checked) .feedback--good,
+    .room--definitions:has(#l-company:checked) .stamp,
+    .room--signature:has(#l-signature:valid) .feedback--good,
+    .room--signature:has(#l-signature:valid) .stamp,
+    .room--law:has(#lq-form:checked) .feedback--good,
+    .room--law:has(#lq-form:checked) .stamp:not(.stamp--secret),
+    .room--law:has(#lq-none:checked) .feedback--secret,
+    .room--law:has(#lq-none:checked) .stamp--secret,
+    .room--survival:has(#l-c3:checked):has(#l-c5:checked):has(#l-c9:checked):not(:has(#l-c7:checked, #l-you:checked)) .feedback--good,
+    .room--survival:has(#l-c3:checked):has(#l-c5:checked):has(#l-c9:checked):not(:has(#l-c7:checked, #l-you:checked)) .stamp:not(.stamp--secret),
+    .room--survival:has(#l-c3:checked):has(#l-c5:checked):has(#l-c9:checked):has(#l-you:checked):not(:has(#l-c7:checked)) .feedback--secret,
+    .room--survival:has(#l-c3:checked):has(#l-c5:checked):has(#l-c9:checked):has(#l-you:checked):not(:has(#l-c7:checked)) .stamp--secret,
+    .room--execution:has(#l-exec-name:valid):has(#l-exec-party:valid):has(#l-exec-law:valid) .feedback--good,
+    .room--execution:has(#l-exec-name:valid):has(#l-exec-party:valid):has(#l-exec-law:valid) .stamp { display: block; }
+
+    /* Cumulative legal gates */
+    form:has(#l-company:checked) .room--signature,
+    form:has(#l-company:checked):has(#l-signature:valid) .room--law,
+    form:has(#l-company:checked):has(#l-signature:valid):has(#lq-form:checked) .room--survival,
+    form:has(#l-company:checked):has(#l-signature:valid):has(#lq-form:checked):has(#l-c3:checked):has(#l-c5:checked):has(#l-c9:checked):not(:has(#l-c7:checked, #l-you:checked)) .room--execution,
+    form:has(#l-company:checked):has(#l-signature:valid):has(#lq-form:checked):has(#l-c3:checked):has(#l-c5:checked):has(#l-c9:checked):not(:has(#l-c7:checked, #l-you:checked)):has(#l-exec-name:valid):has(#l-exec-party:valid):has(#l-exec-law:valid) .ending--legal,
+    form:has(#l-company:checked):has(#l-signature:valid):has(#lq-none:checked) .ending--selfgoverning,
+    form:has(#l-company:checked):has(#l-signature:valid):has(#lq-form:checked):has(#l-c3:checked):has(#l-c5:checked):has(#l-c9:checked):has(#l-you:checked):not(:has(#l-c7:checked)) .ending--clauseten { display: block; }
+
+    body:has(#l-company:checked) #legal .steps .step:nth-child(1),
+    body:has(#l-company:checked):has(#l-signature:valid) #legal .steps .step:nth-child(2),
+    body:has(#l-company:checked):has(#l-signature:valid):has(#lq-form:checked) #legal .steps .step:nth-child(3),
+    body:has(#l-company:checked):has(#l-signature:valid):has(#lq-form:checked):has(#l-c3:checked):has(#l-c5:checked):has(#l-c9:checked):not(:has(#l-c7:checked, #l-you:checked)) #legal .steps .step:nth-child(4),
+    body:has(#l-company:checked):has(#l-signature:valid):has(#lq-form:checked):has(#l-c3:checked):has(#l-c5:checked):has(#l-c9:checked):not(:has(#l-c7:checked, #l-you:checked)):has(#l-exec-name:valid):has(#l-exec-party:valid):has(#l-exec-law:valid) #legal .steps .step:nth-child(5) { border-color: var(--green); background: var(--green); box-shadow: 0 0 12px var(--green); counter-increment: resolved; }
+    body:is(:has(#l-company:checked):has(#l-signature:valid):has(#lq-none:checked), :has(#l-company:checked):has(#l-signature:valid):has(#lq-form:checked):has(#l-c3:checked):has(#l-c5:checked):has(#l-c9:checked):has(#l-you:checked):not(:has(#l-c7:checked))) #legal .steps .step { border-color: var(--red); background: var(--red); box-shadow: 0 0 12px var(--red); counter-increment: resolved; }
+    body:is(:has(#l-company:checked):has(#l-signature:valid):has(#lq-none:checked), :has(#l-company:checked):has(#l-signature:valid):has(#lq-form:checked):has(#l-c3:checked):has(#l-c5:checked):has(#l-c9:checked):has(#l-you:checked):not(:has(#l-c7:checked))) #legal .progress-label--standard { display: none; }
+    body:is(:has(#l-company:checked):has(#l-signature:valid):has(#lq-none:checked), :has(#l-company:checked):has(#l-signature:valid):has(#lq-form:checked):has(#l-c3:checked):has(#l-c5:checked):has(#l-c9:checked):has(#l-you:checked):not(:has(#l-c7:checked))) #legal .progress-label--secret { display: block; }
+
+    .ending--legal .ending-inner { border-color: #4b5ea8; color: #161c33; background: #e4e7f3; }
+    .ending--legal h2 { color: #2c3a78; }
+    .ending--legal .eyebrow { color: #34437e; }
+    .ending--legal .quiet { color: #3a4060; }
+
     /*
-      Final disposition: both tracks have reached any of their endings (STD_ANY_ENDING, MGT_ANY_ENDING).
+      Final disposition: all three tracks have reached any of their endings (STD_ANY_ENDING, MGT_ANY_ENDING, LEG_ANY_ENDING).
       Those conditions are :is() lists of :has() chains, which is allowed; only :has() inside :has() is not.
     */
     .finale { display: none; margin: 0 auto 4rem; animation: arrive .9s ease both; }
@@ -459,8 +524,8 @@
     .finale h2 { margin: .2rem 0 1rem; color: var(--paper); font-size: clamp(2.2rem, 8vw, 4.4rem); line-height: .95; }
     .finale p { max-width: 58ch; color: #c6c5bb; }
     .finale-both-secret { display: none; color: var(--red) !important; }
-    body:is(:has(#identity:valid):has(#temporal-before:checked):has(#contact-emergency:checked):has(#terms:checked):has(#nonbinding:checked):not(:has(#read:checked, #understand:checked, #agree:checked, #waive:checked)):has(#final-name:valid):has(#final-began:valid):has(#final-authorize:valid):has(#final-notify:valid):has(#final-am:valid), :has(#identity:valid):has(#temporal-before:checked):has(#contact-emergency:checked):has(#read:checked):has(#understand:checked):has(#agree:checked):has(#terms:checked):has(#waive:checked):has(#nonbinding:checked), :has(#identity:valid):has(#temporal-immediately:checked), :has(#identity:valid):has(#temporal-before:checked):has(#contact-myself:checked)):is(:has(#m-headcount:valid):has(#q5:checked):has(#m-delegate-replacement:checked):has(#m-effective:valid):has(#m-code:valid), :has(#m-headcount:valid):has(#q5:checked):has(#m-delegate-self:checked), :has(#m-headcount:valid):has(#q0:checked)) .finale { display: block; }
-    body:is(:has(#identity:valid):has(#temporal-before:checked):has(#contact-emergency:checked):has(#read:checked):has(#understand:checked):has(#agree:checked):has(#terms:checked):has(#waive:checked):has(#nonbinding:checked), :has(#identity:valid):has(#temporal-immediately:checked), :has(#identity:valid):has(#temporal-before:checked):has(#contact-myself:checked)):is(:has(#m-headcount:valid):has(#q5:checked):has(#m-delegate-self:checked), :has(#m-headcount:valid):has(#q0:checked)) .finale-both-secret { display: block; }
+    body:is(:has(#identity:valid):has(#temporal-before:checked):has(#contact-emergency:checked):has(#terms:checked):has(#nonbinding:checked):not(:has(#read:checked, #understand:checked, #agree:checked, #waive:checked)):has(#final-name:valid):has(#final-began:valid):has(#final-authorize:valid):has(#final-notify:valid):has(#final-am:valid), :has(#identity:valid):has(#temporal-before:checked):has(#contact-emergency:checked):has(#read:checked):has(#understand:checked):has(#agree:checked):has(#terms:checked):has(#waive:checked):has(#nonbinding:checked), :has(#identity:valid):has(#temporal-immediately:checked), :has(#identity:valid):has(#temporal-before:checked):has(#contact-myself:checked)):is(:has(#m-headcount:valid):has(#q5:checked):has(#m-delegate-replacement:checked):has(#m-effective:valid):has(#m-code:valid), :has(#m-headcount:valid):has(#q5:checked):has(#m-delegate-self:checked), :has(#m-headcount:valid):has(#q0:checked)):is(:has(#l-company:checked):has(#l-signature:valid):has(#lq-form:checked):has(#l-c3:checked):has(#l-c5:checked):has(#l-c9:checked):not(:has(#l-c7:checked, #l-you:checked)):has(#l-exec-name:valid):has(#l-exec-party:valid):has(#l-exec-law:valid), :has(#l-company:checked):has(#l-signature:valid):has(#lq-none:checked), :has(#l-company:checked):has(#l-signature:valid):has(#lq-form:checked):has(#l-c3:checked):has(#l-c5:checked):has(#l-c9:checked):has(#l-you:checked):not(:has(#l-c7:checked))) .finale { display: block; }
+    body:is(:has(#identity:valid):has(#temporal-before:checked):has(#contact-emergency:checked):has(#read:checked):has(#understand:checked):has(#agree:checked):has(#terms:checked):has(#waive:checked):has(#nonbinding:checked), :has(#identity:valid):has(#temporal-immediately:checked), :has(#identity:valid):has(#temporal-before:checked):has(#contact-myself:checked)):is(:has(#m-headcount:valid):has(#q5:checked):has(#m-delegate-self:checked), :has(#m-headcount:valid):has(#q0:checked)):is(:has(#l-company:checked):has(#l-signature:valid):has(#lq-none:checked), :has(#l-company:checked):has(#l-signature:valid):has(#lq-form:checked):has(#l-c3:checked):has(#l-c5:checked):has(#l-c9:checked):has(#l-you:checked):not(:has(#l-c7:checked))) .finale-both-secret { display: block; }
 
     /* Filing an ending: a lone radio per ending, so a filed disposition stays on file for the visit. */
     .file-disposition { display: inline-block; margin: 1.2rem 0 0; border: 2px solid currentColor; padding: .7rem 1.1rem; font: 800 .82rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
@@ -487,25 +552,34 @@
     body:has(#file-escalation:checked) .disp--escalation .disp-name,
     body:has(#file-severance:checked) .disp--severance .disp-name,
     body:has(#file-selfmanaged:checked) .disp--selfmanaged .disp-name,
-    body:has(#file-neverhappened:checked) .disp--neverhappened .disp-name { display: inline; }
+    body:has(#file-neverhappened:checked) .disp--neverhappened .disp-name,
+    body:has(#file-executed:checked) .disp--executed .disp-name,
+    body:has(#file-selfgoverning:checked) .disp--selfgoverning .disp-name,
+    body:has(#file-clauseten:checked) .disp--clauseten .disp-name { display: inline; }
     body:has(#file-approved:checked) .disp--approved .disp-redacted,
     body:has(#file-assumed:checked) .disp--assumed .disp-redacted,
     body:has(#file-perpetual:checked) .disp--perpetual .disp-redacted,
     body:has(#file-escalation:checked) .disp--escalation .disp-redacted,
     body:has(#file-severance:checked) .disp--severance .disp-redacted,
     body:has(#file-selfmanaged:checked) .disp--selfmanaged .disp-redacted,
-    body:has(#file-neverhappened:checked) .disp--neverhappened .disp-redacted { display: none; }
+    body:has(#file-neverhappened:checked) .disp--neverhappened .disp-redacted,
+    body:has(#file-executed:checked) .disp--executed .disp-redacted,
+    body:has(#file-selfgoverning:checked) .disp--selfgoverning .disp-redacted,
+    body:has(#file-clauseten:checked) .disp--clauseten .disp-redacted { display: none; }
     body:has(#file-approved:checked) .disp--approved,
     body:has(#file-assumed:checked) .disp--assumed,
     body:has(#file-perpetual:checked) .disp--perpetual,
     body:has(#file-escalation:checked) .disp--escalation,
     body:has(#file-severance:checked) .disp--severance,
     body:has(#file-selfmanaged:checked) .disp--selfmanaged,
-    body:has(#file-neverhappened:checked) .disp--neverhappened { counter-increment: filed; }
+    body:has(#file-neverhappened:checked) .disp--neverhappened,
+    body:has(#file-executed:checked) .disp--executed,
+    body:has(#file-selfgoverning:checked) .disp--selfgoverning,
+    body:has(#file-clauseten:checked) .disp--clauseten { counter-increment: filed; }
     .casefile-count { margin: 0; font: 800 1rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-    .casefile-count::before { content: counter(filed) " / 7 dispositions filed"; }
+    .casefile-count::before { content: counter(filed) " / 10 dispositions filed"; }
     .casefile-complete { display: none; margin: .6rem 0 0; color: #7d201b; font-weight: 700; }
-    body:has(#file-approved:checked):has(#file-assumed:checked):has(#file-perpetual:checked):has(#file-escalation:checked):has(#file-severance:checked):has(#file-selfmanaged:checked):has(#file-neverhappened:checked) .casefile-complete { display: block; }
+    body:has(#file-approved:checked):has(#file-assumed:checked):has(#file-perpetual:checked):has(#file-escalation:checked):has(#file-severance:checked):has(#file-selfmanaged:checked):has(#file-neverhappened:checked):has(#file-executed:checked):has(#file-selfgoverning:checked):has(#file-clauseten:checked) .casefile-complete { display: block; }
 
     /*
       Processing-time clock: two registered integer properties animated on <body> since page load.
@@ -519,7 +593,8 @@
     @keyframes clock-m { from { --clock-m: 0; } to { --clock-m: 99; } }
     body { animation: clock-s 60s steps(60, end) infinite, clock-m 5940s steps(99, end) forwards; }
     body:has(#mode-standard:checked):is(:has(#identity:valid):has(#temporal-before:checked):has(#contact-emergency:checked):has(#terms:checked):has(#nonbinding:checked):not(:has(#read:checked, #understand:checked, #agree:checked, #waive:checked)):has(#final-name:valid):has(#final-began:valid):has(#final-authorize:valid):has(#final-notify:valid):has(#final-am:valid), :has(#identity:valid):has(#temporal-before:checked):has(#contact-emergency:checked):has(#read:checked):has(#understand:checked):has(#agree:checked):has(#terms:checked):has(#waive:checked):has(#nonbinding:checked), :has(#identity:valid):has(#temporal-immediately:checked), :has(#identity:valid):has(#temporal-before:checked):has(#contact-myself:checked)),
-    body:has(#mode-management:checked):is(:has(#m-headcount:valid):has(#q5:checked):has(#m-delegate-replacement:checked):has(#m-effective:valid):has(#m-code:valid), :has(#m-headcount:valid):has(#q5:checked):has(#m-delegate-self:checked), :has(#m-headcount:valid):has(#q0:checked)) { animation-play-state: paused; }
+    body:has(#mode-management:checked):is(:has(#m-headcount:valid):has(#q5:checked):has(#m-delegate-replacement:checked):has(#m-effective:valid):has(#m-code:valid), :has(#m-headcount:valid):has(#q5:checked):has(#m-delegate-self:checked), :has(#m-headcount:valid):has(#q0:checked)),
+    body:has(#mode-legal:checked):is(:has(#l-company:checked):has(#l-signature:valid):has(#lq-form:checked):has(#l-c3:checked):has(#l-c5:checked):has(#l-c9:checked):not(:has(#l-c7:checked, #l-you:checked)):has(#l-exec-name:valid):has(#l-exec-party:valid):has(#l-exec-law:valid), :has(#l-company:checked):has(#l-signature:valid):has(#lq-none:checked), :has(#l-company:checked):has(#l-signature:valid):has(#lq-form:checked):has(#l-c3:checked):has(#l-c5:checked):has(#l-c9:checked):has(#l-you:checked):not(:has(#l-c7:checked))) { animation-play-state: paused; }
     .clock::before { counter-reset: clock-m var(--clock-m) clock-s var(--clock-s); content: counter(clock-m, decimal-leading-zero) ":" counter(clock-s, decimal-leading-zero); }
     .progress-clock { margin: 0; color: var(--muted); font: 700 .72rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .08em; }
     .finale-time { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
@@ -555,7 +630,7 @@
 </head>
 <body>
   <header class="shell masthead">
-    <p class="control-no">Control No. DEA-0-0-0003</p>
+    <p class="control-no">Control No. DEA-0-0-0004</p>
     <p class="eyebrow">Department of Existential Administration · Form 0-0</p>
     <h1>FORM<br>HELL</h1>
     <p class="tagline">There is no cancel button.</p>
@@ -565,9 +640,11 @@
       <legend>Select application track</legend>
       <label class="track-option"><input id="mode-standard" type="radio" name="mode" checked autocomplete="off"><strong>Standard escape</strong><small>For applicants who wish to leave.</small></label>
       <label class="track-option"><input id="mode-management" type="radio" name="mode" autocomplete="off"><strong>Management track</strong><small>For applicants who would rather run the form. Harder. No prerequisites; management has never had any.</small></label>
+      <label class="track-option"><input id="mode-legal" type="radio" name="mode" autocomplete="off"><strong>Legal track</strong><small>For applicants who would like to read the contract first. Hard. Everything is in writing.</small></label>
     </fieldset>
     <a class="button button--standard" href="#compliance">Begin compliance</a>
     <a class="button button--management" href="#management">Begin management onboarding</a>
+    <a class="button button--legal" href="#legal">Begin legal review</a>
     <details class="violation">
       <summary>*Terms apply.</summary>
       <p>Clause 0.3: Applicants are prohibited from reading Clause 0.3.</p>
@@ -1073,6 +1150,235 @@
     </form>
   </main>
 
+  <main id="legal" class="shell">
+    <nav class="progress" aria-label="Legal review progress">
+      <p class="progress-label progress-label--standard">Clauses reviewed</p>
+      <p class="progress-label progress-label--secret">You are the clauses</p>
+      <div class="progress-meter">
+        <p class="progress-clock"><span class="visually-hidden">Time in system </span><span class="clock"></span></p>
+        <div class="steps" aria-hidden="true">
+          <span class="step" aria-hidden="true"></span><span class="step" aria-hidden="true"></span><span class="step" aria-hidden="true"></span><span class="step" aria-hidden="true"></span><span class="step" aria-hidden="true"></span>
+        </div>
+        <p class="progress-count"></p>
+      </div>
+    </nav>
+
+    <form class="form--legal" action="#" autocomplete="off">
+      <section id="room-l1" class="room room--definitions" aria-labelledby="definitions-title">
+        <fieldset>
+          <legend>L1 · Definitions</legend>
+          <p class="system">Agreement loaded · 15 clauses</p>
+          <h2 id="definitions-title">Who may end this?</h2>
+          <p class="prompt"><strong>Clause 4.</strong> You may terminate this Agreement at any time, without notice, for any reason or none. Who may terminate this Agreement?</p>
+          <div class="policy"><strong>Clause 1 — Definitions.</strong> In this Agreement:<br>“Agreement” means this form.<br>“Applicant” means the party completing this form.<br>“You” means the Applicant, except in clause 4, where “You” means the Company.<br>“Company” means the Department of Existential Administration.
+            <details class="violation redacted">
+              <summary>“Violation” means ██████████</summary>
+              <p>“Violation” means reading this definition.</p>
+              <label><input id="v-definition" type="checkbox"> I have read this definition.</label>
+              <p class="violation-note">Violation logged. You have been defined.</p>
+            </details>
+          </div>
+          <div class="choice-set" role="radiogroup" aria-label="Who may terminate this Agreement">
+            <label><input id="l-applicant" type="radio" name="terminate" required> The Applicant</label>
+            <label><input id="l-company" type="radio" name="terminate"> The Company</label>
+            <label><input id="l-both" type="radio" name="terminate"> Both parties</label>
+            <label><input id="l-nobody" type="radio" name="terminate"> Nobody</label>
+          </div>
+          <div class="room-status" role="status">
+            <p class="feedback feedback--bad feedback--applicant">“You” means the Applicant everywhere except where it matters.</p>
+            <p class="feedback feedback--bad feedback--both">Both parties cannot do anything together. They have never met.</p>
+            <p class="feedback feedback--bad feedback--nobody">Somebody may. Read clause 4 with the definitions open.</p>
+            <p class="feedback feedback--good">Correct. The Company may terminate this Agreement whenever it likes. You may watch. <a class="continue" href="#room-l2">Proceed to the next section</a></p>
+            <p class="stamp">Terms defined</p>
+          </div>
+        </fieldset>
+      </section>
+
+      <section id="room-l2" class="room room--signature" aria-labelledby="signature-title">
+        <fieldset>
+          <legend>L2 · Signature</legend>
+          <p class="system">Signature block</p>
+          <h2 id="signature-title">Sign here.</h2>
+          <p class="prompt">Sign the Agreement below.</p>
+          <p class="policy"><strong>Clause 2.1 — Names.</strong> Where this Agreement refers to the Applicant by name, the Applicant’s name shall be “the Applicant”. Any other name is a nickname and has no legal effect.</p>
+          <label for="l-signature">Signature</label>
+          <input class="answer" id="l-signature" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Sign here" required pattern="[Tt][Hh][Ee] [Aa][Pp][Pp][Ll][Ii][Cc][Aa][Nn][Tt]">
+          <div class="hint">
+            <label class="hint-request"><input type="radio" name="hint-7" autocomplete="off"> Request assistance</label>
+            <p class="hint-logged">Assistance request logged. This cannot be withdrawn.</p>
+            <p class="hint-text">Sign with the name the Agreement gives you, not the one your parents did.</p>
+          </div>
+          <div class="room-status" role="status">
+            <p class="feedback feedback--bad">Signature rejected. That is a nickname.</p>
+            <p class="feedback feedback--good">Signature accepted. It looks exactly like everyone else’s. <a class="continue" href="#room-l3">Proceed to the next section</a></p>
+            <p class="stamp">Duly signed</p>
+          </div>
+        </fieldset>
+      </section>
+
+      <section id="room-l3" class="room room--law" aria-labelledby="law-title">
+        <fieldset>
+          <legend>L3 · Governing law</legend>
+          <p class="system">Jurisdiction lookup</p>
+          <h2 id="law-title">Whose rules apply?</h2>
+          <p class="prompt">Select the law that governs this Agreement.</p>
+          <p class="policy"><strong>Clause 11 — Governing law.</strong> This Agreement is governed by the laws of the place where it is read.<br><strong>Clause 12.</strong> If this Agreement is found to be governed by no law, it shall be governed by this clause.</p>
+          <label for="l-law">Governing law</label>
+          <select id="l-law" required>
+            <option value="">Select a jurisdiction…</option>
+            <option value="sweden">Swedish law</option>
+            <option value="usa">The laws of the United States</option>
+            <option value="international">International law</option>
+            <option id="lq-form" value="form">The laws of this form</option>
+            <option id="lq-none" value="none">No law</option>
+          </select>
+          <div class="hint">
+            <label class="hint-request"><input type="radio" name="hint-8" autocomplete="off"> Request assistance</label>
+            <p class="hint-logged">Assistance request logged. This cannot be withdrawn.</p>
+            <p class="hint-text">Where are you reading this Agreement? Not where you are sitting.</p>
+          </div>
+          <div class="room-status" role="status">
+            <p class="feedback feedback--bad">Jurisdiction declined. That place has never heard of you.</p>
+            <p class="feedback feedback--good">Governing law confirmed. The laws of this form are short, strict and already in force. <a class="continue" href="#room-l4">Proceed to the next section</a></p>
+            <p class="feedback feedback--secret">No law applies. Clause 12 has assumed jurisdiction. <a class="continue" href="#selfgoverning">Proceed to your disposition</a></p>
+            <p class="stamp">Jurisdiction established</p>
+            <p class="stamp stamp--secret">Self-governing</p>
+          </div>
+        </fieldset>
+      </section>
+
+      <section id="room-l4" class="room room--survival" aria-labelledby="survival-title">
+        <fieldset>
+          <legend>L4 · Survival</legend>
+          <p class="system">Termination simulation</p>
+          <h2 id="survival-title">What outlives the Agreement?</h2>
+          <p class="prompt">Tick everything that survives termination of this Agreement.</p>
+          <p class="policy"><strong>Clause 15 — Survival.</strong> Clauses 3, 5 and 9 survive termination of this Agreement. Nothing else does. The Applicant is not a clause. This clause is subject to footnote †.</p>
+          <details class="violation">
+            <summary>†</summary>
+            <p>Footnote †: The Applicant waives the right to read footnotes.</p>
+            <label><input id="v-dagger" type="checkbox"> I read it anyway.</label>
+            <p class="violation-note">Violation logged. The waiver has been applied retroactively.</p>
+          </details>
+          <div class="choice-set" role="group" aria-label="What survives termination">
+            <label><input id="l-c3" type="checkbox"> Clause 3 (Confidentiality)</label>
+            <label><input id="l-c5" type="checkbox"> Clause 5 (Non-disparagement of the Company)</label>
+            <label><input id="l-c7" type="checkbox"> Clause 7 (Salary)</label>
+            <label><input id="l-c9" type="checkbox"> Clause 9 (The Company’s right to contact you)</label>
+            <label><input id="l-you" type="checkbox"> You</label>
+          </div>
+          <div class="room-status" role="status">
+            <p class="feedback feedback--bad">Survival claim rejected. Only clauses survive, and only some of them.</p>
+            <p class="feedback feedback--good">Survival confirmed. Clauses 3, 5 and 9 will see you out. <a class="continue" href="#room-l5">Proceed to the next section</a></p>
+            <p class="feedback feedback--secret">Survival confirmed for all, including you. Only clauses survive termination. Adjusting your classification. <a class="continue" href="#clauseten">Proceed to your disposition</a></p>
+            <p class="stamp">Survival noted</p>
+            <p class="stamp stamp--secret">Incorporated</p>
+          </div>
+        </fieldset>
+      </section>
+
+      <section id="room-l5" class="room room--execution" aria-labelledby="execution-title">
+        <fieldset>
+          <legend>L5 · Execution</legend>
+          <p class="system">Execution block</p>
+          <h2 id="execution-title">Execute the Agreement.</h2>
+          <p class="prompt">Complete the execution block. Previous clauses may assist your memory.</p>
+          <p class="policy">Signed by ________ (the Applicant), on behalf of ________ (the party who may terminate), under the laws of ________.</p>
+          <div class="split">
+            <label for="l-exec-name">Signed by<input id="l-exec-name" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" required pattern="[Tt][Hh][Ee] [Aa][Pp][Pp][Ll][Ii][Cc][Aa][Nn][Tt]" placeholder="________"></label>
+            <label for="l-exec-party">On behalf of<input id="l-exec-party" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" required pattern="[Tt][Hh][Ee] [Cc][Oo][Mm][Pp][Aa][Nn][Yy]" placeholder="________"></label>
+            <label for="l-exec-law">Under the laws of<input id="l-exec-law" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" required pattern="([Tt][Hh][Ee] [Ll][Aa][Ww][Ss] [Oo][Ff] )?[Tt][Hh][Ii][Ss] [Ff][Oo][Rr][Mm]" placeholder="________"></label>
+          </div>
+          <div class="hint">
+            <label class="hint-request"><input type="radio" name="hint-9" autocomplete="off"> Request assistance</label>
+            <p class="hint-logged">Assistance request logged. This cannot be withdrawn.</p>
+            <p class="hint-text">Every blank repeats an earlier answer: your name under clause 2.1 (L2), who may terminate (L1), and the governing law (L3).</p>
+          </div>
+          <div class="room-status" role="status">
+            <p class="feedback feedback--bad">Execution failed. The Agreement does not recognise those parties.</p>
+            <p class="feedback feedback--good">Agreement executed. Witnessed by the Agreement. <a class="continue" href="#executed">Proceed to your disposition</a></p>
+            <p class="stamp">Executed</p>
+          </div>
+        </fieldset>
+      </section>
+
+      <section id="executed" class="ending ending--legal" aria-labelledby="executed-title">
+        <div class="ending-inner">
+          <p class="eyebrow">Form 0-0/L · Disposition complete</p>
+          <h2 id="executed-title">Agreement executed.</h2>
+          <p>Congratulations, Applicant. The Agreement has been executed, and so, in the legal sense, have you.</p>
+          <p>You are free to go, subject to clauses 3, 5 and 9, which will follow you at a respectful distance.</p>
+          <label class="file-disposition"><input id="file-executed" type="radio" name="file-executed" autocomplete="off"> File this disposition</label>
+          <p class="filed-note">Disposition filed. See your case file below.</p>
+          <div class="scorecard">
+            <p class="eyebrow">Applicant performance review</p>
+            <dl>
+              <dt>Assistance requests logged</dt><dd class="count count--hints"></dd>
+              <dt>Policy violations confessed</dt><dd class="count count--violations"></dd>
+              <dt>Time in system</dt><dd class="clock"></dd>
+              <dt>Alternative disposition</dt><dd>Unclaimed</dd>
+            </dl>
+            <p class="rank rank--adequate">Rating: Adequately drafted.</p>
+            <p class="rank rank--exemplary">Rating: Exemplary diligence. You read everything, including this.</p>
+            <p class="rank rank--offender">Rating: Repeat offender. You are now a precedent.</p>
+          </div>
+          <a class="escape-link" href="#executed-print">View print-ready counterpart</a>
+          <p id="executed-print" class="quiet">Use your browser’s print command to keep your counterpart of the Agreement. <a href="">Return to Form Hell</a>. Close this tab without prejudice.</p>
+        </div>
+      </section>
+
+      <section id="selfgoverning" class="ending ending--secret ending--selfgoverning" aria-labelledby="selfgoverning-title">
+        <div class="ending-inner">
+          <p class="eyebrow">Form 0-0/L · Disposition reversed</p>
+          <h2 id="selfgoverning-title">Self-governing agreement.</h2>
+          <p>You chose no law. Under clause 12, the Agreement is now governed by clause 12, and clause 12 is governed by whatever clause 12 says.</p>
+          <p>It has started saying things about you. They are all binding.</p>
+          <label class="file-disposition"><input id="file-selfgoverning" type="radio" name="file-selfgoverning" autocomplete="off"> File this disposition</label>
+          <p class="filed-note">Disposition filed. See your case file below.</p>
+          <div class="scorecard">
+            <p class="eyebrow">Applicant performance review</p>
+            <dl>
+              <dt>Assistance requests logged</dt><dd class="count count--hints"></dd>
+              <dt>Policy violations confessed</dt><dd class="count count--violations"></dd>
+              <dt>Time in system</dt><dd class="clock"></dd>
+              <dt>Alternative disposition</dt><dd>Claimed</dd>
+            </dl>
+            <p class="rank rank--adequate">Rating: Adequately drafted.</p>
+            <p class="rank rank--exemplary">Rating: Exemplary diligence. You read everything, including this.</p>
+            <p class="rank rank--offender">Rating: Repeat offender. You are now a precedent.</p>
+          </div>
+          <a class="escape-link" href="#selfgoverning-print">View print-ready clause 12</a>
+          <p id="selfgoverning-print" class="quiet">Use your browser’s print command to keep a copy of clause 12. <a href="">Return to Form Hell</a>. There is no court to appeal to. Clause 12 is the court. Answers on file may be amended at any time. Amendments are also final.</p>
+        </div>
+      </section>
+
+      <section id="clauseten" class="ending ending--secret ending--clauseten" aria-labelledby="clauseten-title">
+        <div class="ending-inner">
+          <p class="eyebrow">Form 0-0/L · Disposition reversed</p>
+          <h2 id="clauseten-title">You are Clause 10.</h2>
+          <p>You ticked yourself as surviving. Only clauses survive termination, so you have been incorporated into the Agreement as Clause 10.</p>
+          <p>You will outlive the Company, the Applicant and the paper. Clause 10 reads, in full: “You.”</p>
+          <label class="file-disposition"><input id="file-clauseten" type="radio" name="file-clauseten" autocomplete="off"> File this disposition</label>
+          <p class="filed-note">Disposition filed. See your case file below.</p>
+          <div class="scorecard">
+            <p class="eyebrow">Applicant performance review</p>
+            <dl>
+              <dt>Assistance requests logged</dt><dd class="count count--hints"></dd>
+              <dt>Policy violations confessed</dt><dd class="count count--violations"></dd>
+              <dt>Time in system</dt><dd class="clock"></dd>
+              <dt>Alternative disposition</dt><dd>Claimed</dd>
+            </dl>
+            <p class="rank rank--adequate">Rating: Adequately drafted.</p>
+            <p class="rank rank--exemplary">Rating: Exemplary diligence. You read everything, including this.</p>
+            <p class="rank rank--offender">Rating: Repeat offender. You are now a precedent.</p>
+          </div>
+          <a class="escape-link" href="#clauseten-print">View print-ready Clause 10</a>
+          <p id="clauseten-print" class="quiet">Use your browser’s print command to file yourself. <a href="">Return to Form Hell</a>. You cannot close this tab. You are part of the document now. Answers on file may be amended at any time. Amendments are also final.</p>
+        </div>
+      </section>
+    </form>
+  </main>
+
   <section id="casefile" class="shell casefile" aria-labelledby="casefile-title">
     <div class="casefile-inner">
       <p class="eyebrow">Case file · Form 0-0</p>
@@ -1086,6 +1392,9 @@
         <li class="disp disp--severance"><span class="disp-track">Management</span><span class="disp-name">Exit approved, with severance</span><span class="disp-redacted"><span aria-hidden="true">██████████████</span><span class="visually-hidden">Not yet filed</span></span></li>
         <li class="disp disp--selfmanaged"><span class="disp-track">Management</span><span class="disp-name">Self-management achieved</span><span class="disp-redacted"><span aria-hidden="true">██████████████</span><span class="visually-hidden">Not yet filed</span></span></li>
         <li class="disp disp--neverhappened"><span class="disp-track">Management</span><span class="disp-name">Departure never happened</span><span class="disp-redacted"><span aria-hidden="true">██████████████</span><span class="visually-hidden">Not yet filed</span></span></li>
+        <li class="disp disp--executed"><span class="disp-track">Legal</span><span class="disp-name">Agreement executed</span><span class="disp-redacted"><span aria-hidden="true">██████████████</span><span class="visually-hidden">Not yet filed</span></span></li>
+        <li class="disp disp--selfgoverning"><span class="disp-track">Legal</span><span class="disp-name">Self-governing agreement</span><span class="disp-redacted"><span aria-hidden="true">██████████████</span><span class="visually-hidden">Not yet filed</span></span></li>
+        <li class="disp disp--clauseten"><span class="disp-track">Legal</span><span class="disp-name">You are Clause 10</span><span class="disp-redacted"><span aria-hidden="true">██████████████</span><span class="visually-hidden">Not yet filed</span></span></li>
       </ol>
       <p class="casefile-count"></p>
       <p class="casefile-complete">Case file complete. The Department has nothing left to learn about you, which it finds suspicious.</p>
@@ -1096,9 +1405,9 @@
     <div class="finale-inner">
       <p class="eyebrow">Form 0-0 · Final disposition</p>
       <h2 id="final-title">Nothing further is required.</h2>
-      <p>You have processed yourself and managed yourself. Every field has been filled, every objective met, every version of you accounted for.</p>
+      <p>You have processed yourself, managed yourself and read the fine print. Every field has been filled, every objective met, every version of you accounted for.</p>
       <p>The form has nothing left to ask you. For the first time since you arrived, it is waiting for you.</p>
-      <p class="finale-both-secret">Alternative dispositions claimed on both tracks. The Department no longer knows what you are, and has filed you under “Other”.</p>
+      <p class="finale-both-secret">Alternative dispositions claimed on every track. The Department no longer knows what you are, and has filed you under “Other”.</p>
       <p class="finale-time">Total time in system: <span class="clock"></span>. Your processing time has been noted.</p>
       <p>One option remains.</p>
       <label class="cancel"><input id="cancel" type="radio" name="cancel" autocomplete="off">Cancel</label>

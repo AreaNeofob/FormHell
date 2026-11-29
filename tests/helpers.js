@@ -35,6 +35,17 @@ const mgt = {
   m5: (p) => p.fill('#m-code', '3-Q5-1996-REPLACEMENT'),
 };
 
+// ---- Legal track ----
+const leg = {
+  l1: (p) => p.check('#l-company'),
+  l2: (p) => p.fill('#l-signature', 'the applicant'),
+  l3: (p) => p.selectOption('#l-law', 'form'),
+  l4: async (p) => { for (const id of ['l-c3', 'l-c5', 'l-c9']) await p.check(`#${id}`); },
+  l5: async (p) => {
+    for (const [id, v] of [['l-exec-name', 'The Applicant'], ['l-exec-party', 'the company'], ['l-exec-law', 'this form']]) await p.fill(`#${id}`, v);
+  },
+};
+
 // Every ending, with the steps that reach it. Steps for the management track assume it is selected.
 const ENDINGS = {
   approved: { track: 'standard', alternative: false, reach: async (p) => { await std.r1(p); await std.r2(p); await std.r3(p); await std.r4(p); await std.r5(p); } },
@@ -44,8 +55,11 @@ const ENDINGS = {
   severance: { track: 'management', alternative: false, reach: async (p) => { await mgt.m1(p); await mgt.m2(p); await mgt.m3(p); await mgt.m4(p); await mgt.m5(p); } },
   selfmanaged: { track: 'management', alternative: true, reach: async (p) => { await mgt.m1(p); await mgt.m2(p); await p.check('#m-delegate-self'); } },
   neverhappened: { track: 'management', alternative: true, reach: async (p) => { await mgt.m1(p); await p.selectOption('#m-quarter', 'Q0'); } },
+  executed: { track: 'legal', alternative: false, reach: async (p) => { await leg.l1(p); await leg.l2(p); await leg.l3(p); await leg.l4(p); await leg.l5(p); } },
+  selfgoverning: { track: 'legal', alternative: true, reach: async (p) => { await leg.l1(p); await leg.l2(p); await p.selectOption('#l-law', 'none'); } },
+  clauseten: { track: 'legal', alternative: true, reach: async (p) => { await leg.l1(p); await leg.l2(p); await leg.l3(p); await leg.l4(p); await p.check('#l-you'); } },
 };
-const MAIN = { standard: '#compliance', management: '#management' };
+const MAIN = { standard: '#compliance', management: '#management', legal: '#legal' };
 
 async function reach(page, ending) {
   const e = ENDINGS[ending];
@@ -83,4 +97,4 @@ function clockStates(page) {
     .map((a) => a.playState));
 }
 
-module.exports = { GAME_URL, open, selectTrack, std, mgt, ENDINGS, MAIN, reach, countIncrements, clockValue, clockSettled, clockStates };
+module.exports = { GAME_URL, open, selectTrack, std, mgt, leg, ENDINGS, MAIN, reach, countIncrements, clockValue, clockSettled, clockStates };

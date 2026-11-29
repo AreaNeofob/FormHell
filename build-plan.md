@@ -43,7 +43,7 @@ Escape / ending
 
 Every room appears only when *all* earlier rooms are solved, so un-solving an earlier room hides everything after it. It is still one document; it unfolds vertically as the player succeeds.
 
-The page holds two tracks (Standard and Management, see below) and a final disposition for finishing both.
+The page holds three tracks (Standard, Management and Legal, see below) and a final disposition for finishing all three.
 
 ## Visual direction
 
@@ -317,6 +317,52 @@ Both have a scorecard with Management-specific ratings: `Adequately managed`, `E
 - **Violations:** the masthead `#v-clause` (shared with the standard track), the M1 intern wellbeing report `#v-interns`, and the M4 disciplinary record `#v-record`.
 - **Hints:** in M2, M4 and M5.
 
+## Legal Track
+
+A third route, chosen on the opening screen ("For applicants who would like to read the contract first. Hard. Everything is in writing."). Every answer comes from reading the Agreement's fine print literally. It reuses all the shared components and has its own ink-blue ending style. IDs start with `l-`, conditions with `LEG_`, and the rooms are `#room-l1` … `#room-l5`.
+
+### L1 — Definitions
+
+> Clause 4. You may terminate this Agreement at any time… Who may terminate this Agreement?
+
+The definitions say “You” means the Applicant, *except in clause 4, where “You” means the Company*. **Answer: The Company** (radio `#l-company`). The Applicant, Both parties and Nobody each have their own wrong-answer message. A redacted definition hides the violation `#v-definition` (“Violation” means reading this definition).
+
+### L2 — Signature
+
+> Sign the Agreement below.
+
+Clause 2.1: where the Agreement refers to the Applicant by name, the Applicant's name shall be “the Applicant”; any other name is a nickname. **Answer: `THE APPLICANT`** (text, case-insensitive). Hint: sign with the name the Agreement gives you.
+
+### L3 — Governing law
+
+> Select the law that governs this Agreement.
+
+Clause 11: governed by the laws of the place where it is read. **Answer: The laws of this form** (`<select>`, option `#lq-form`). Swedish, US and international law are wrong. Hint: where are you reading the Agreement?
+
+**Alternative disposition — Self-governing agreement:** clause 12 says that if no law governs the Agreement, clause 12 does. Choosing **No law** (`#lq-none`) hands the Agreement, and you, to clause 12.
+
+### L4 — Survival
+
+> Tick everything that survives termination of this Agreement.
+
+Clause 15: clauses 3, 5 and 9 survive; nothing else does; the Applicant is not a clause. **Answer: clauses 3, 5 and 9 only** (checkboxes). Clause 7 (Salary) is a distractor, and ticking "You" without all three clauses is rejected. The footnote marker `†` hides the violation `#v-dagger` (the Applicant waives the right to read footnotes).
+
+**Alternative disposition — You are Clause 10:** ticking clauses 3, 5 and 9 *and* "You" is consistent: only clauses survive, so if you survive, you must be a clause.
+
+### L5 — Execution
+
+> Signed by ________ (the Applicant), on behalf of ________ (the party who may terminate), under the laws of ________.
+
+**Answers: `THE APPLICANT` / `THE COMPANY` / `THIS FORM`** (`THE LAWS OF THIS FORM` is also accepted). Hint: every blank repeats an earlier answer.
+
+### Endings, ratings, violations and hints
+
+- **Agreement executed:** the normal ending (ink blue). Clauses 3, 5 and 9 "will follow you at a respectful distance".
+- **Self-governing agreement** (L3) and **You are Clause 10** (L4): red alternative endings.
+- **Ratings:** `Adequately drafted`, `Exemplary diligence` and `Repeat offender. You are now a precedent.`
+- **Violations:** the masthead `#v-clause` (shared), `#v-definition` (L1) and `#v-dagger` (L4).
+- **Hints:** in L2, L3 and L5 (`hint-7` … `hint-9`).
+
 ## File structure
 
 ```text
@@ -357,7 +403,7 @@ These rules came out of feasibility review and later bug fixes. Keep to them whe
 - Scorecard numbers use CSS counters: `counter-reset: hints violations` on `body`, `counter-increment` on `.hint:has(input:checked)` and on `.violation:has(input:checked)`, displayed with `counter()` in `::before`. The scorecard is later in document order than every counted element, so it shows final totals. 
 - Ratings are mutually exclusive `:has()` conditions on `body`: no hint or violation checked (`.rank--exemplary`), or all three of the track's violation IDs checked (`.rank--offender`). `.rank--adequate` is the default.
 - Print styles hide `.room` elements, not `form`, because both endings live inside the form. Printing shows whichever ending is currently unlocked.
-- Each track's ratings are scoped to its own `<main>` (`#compliance …` / `#management …`) and its own violation IDs. The masthead violation `#v-clause` counts for both. Counters need no scoping, because `counter-increment` ignores elements inside the hidden track.
+- Each track's ratings are scoped to its own `<main>` (`#compliance …` / `#management …` / `#legal …`) and its own violation IDs. The masthead violation `#v-clause` counts for all three. Counters need no scoping, because `counter-increment` ignores elements inside the hidden track.
 - The standard track's progress rail and secret-rail rules are scoped to `#compliance`, and the Management ones to `#management`.
 - A `<select>` gate tests the specific `<option>` with `:checked`; its wrong-answer state is `option:not(#q5):not(#q0):not([value=""]):checked`, because Q0 is an alternative disposition rather than a wrong answer. Never nest `:has()` inside `:has()`: an invalid selector drops the *whole* selector list it is in.
 - **Wrong-answer messages:** each wrong radio in Rooms 2–3 has its own message, gated by that radio's ID. Room 4 shows "over-consent" when any forbidden box is checked, unless all six are (the secret path). Room 5 and M5 show a message while any field is invalid and non-empty, like Room 1.
@@ -380,6 +426,8 @@ Some answers are wrong but philosophically consistent. Choosing one ends the tra
 | Standard | 4 | All six statements | **Terms assumed.** You are the terms and have agreed to yourself. |
 | Management | M2 | Q0 | **Departure never happened.** Q0 holds things that never happened, so neither did your departure or your employment. |
 | Management | M3 | Yourself | **Self-management achieved.** The task circulates between you forever. |
+| Legal | L3 | No law | **Self-governing agreement.** Clause 12 governs the Agreement if no law does, and now governs you. |
+| Legal | L4 | Clauses 3, 5, 9 and You | **You are Clause 10.** Only clauses survive termination, so you've been written into the Agreement. |
 
 Every alternative ending:
 
@@ -389,17 +437,17 @@ Every alternative ending:
 
 ### Case file
 
-Every ending, normal or alternative, has a **File this disposition** button. Pressing it stamps the ending "Disposition filed" and adds it to the **case file**, a panel below both tracks that appears once anything has been filed:
+Every ending, normal or alternative, has a **File this disposition** button. Pressing it stamps the ending "Disposition filed" and adds it to the **case file**, a panel below the tracks that appears once anything has been filed:
 
-- It lists all seven dispositions. Unfiled ones are redacted (`██████████████`), so players can see how many remain without learning what they are.
-- It counts "n / 7 dispositions filed". When all seven are filed, it adds "Case file complete. The Department has nothing left to learn about you, which it finds suspicious."
+- It lists all ten dispositions. Unfiled ones are redacted (`██████████████`), so players can see how many remain without learning what they are.
+- It counts "n / 10 dispositions filed". When all ten are filed, it adds "Case file complete. The Department has nothing left to learn about you, which it finds suspicious."
 - It says it's kept for the current visit only, which is true: a reload clears it, because no data is saved.
 
 Implementation notes:
 
 - Each File button is a lone radio button (`#file-approved`, `#file-assumed`, `#file-perpetual`, `#file-escalation`, `#file-severance`, `#file-selfmanaged`, `#file-neverhappened`). A filed ending stays filed when the player amends answers and the ending itself is hidden again, which is what lets the case file collect endings from different runs within one visit.
 - The case file's list items are always displayed, so they can carry `counter-increment: filed` when `body:has(#file-…:checked)`. Don't put the counter on the File radios themselves: they sit inside endings that may be `display: none`, and hidden elements don't increment counters.
-- The secret rails, the finale gate and the "both alternatives" line use the `STD_ALT`/`MGT_ALT` and `STD_ANY_ENDING`/`MGT_ANY_ENDING` conditions (see Build step). These are `:is()` lists of the individual endings' conditions.
+- The secret rails, the finale gate and the "both alternatives" line use the `…_ALT` and `…_ANY_ENDING` conditions of each track (see Build step). These are `:is()` lists of the individual endings' conditions.
 - Print hides the case file and the File button, so a printout shows only the ending.
 
 ## Processing-time clock
@@ -410,7 +458,7 @@ A clock counts the player's time in the form ("Time in system", `MM:SS`). It sho
 - as a "Time in system" row on every scorecard;
 - in the final disposition, as "Total time in system: 12:41. Your processing time has been noted."
 
-It starts at page load and freezes while the selected track shows any of its endings. It resumes when the player amends an answer or switches to the other track, so the time adds up across the whole visit, and the final disposition shows the total for both tracks. It stops at 99 minutes.
+It starts at page load and freezes while the selected track shows any of its endings. It resumes when the player amends an answer or switches to another track, so the time adds up across the whole visit, and the final disposition shows the total for all three tracks. It stops at 99 minutes.
 
 Implementation notes:
 
@@ -422,14 +470,14 @@ Implementation notes:
 
 ## Final disposition
 
-When both tracks have reached an ending, any of the four standard-track endings combined with any of the three Management endings, a final section appears below the current track: **"Nothing further is required."** The form has nothing left to ask. If an alternative disposition is showing on both tracks, an extra red line reads "Alternative dispositions claimed on both tracks. The Department no longer knows what you are, and has filed you under “Other”."
+When all three tracks have reached an ending, in any combination of their endings, a final section appears below the current track: **"Nothing further is required."** The form has nothing left to ask. If an alternative disposition is showing on every track, an extra red line reads "Alternative dispositions claimed on every track. The Department no longer knows what you are, and has filed you under “Other”."
 
 The section offers the one thing the tagline promised did not exist: a **Cancel** button. Pressing it hides the entire page and leaves a black screen reading "Application withdrawn. You were never here." with a "Begin again" link, which reloads the page.
 
 Implementation notes:
 
-- The gate is `body:is(<any standard ending>):is(<any management ending>)`, using the same flat ID conditions as the track gates. `:has()` may sit inside `:is()`; only `:has()` inside `:has()` is forbidden.
-- The section sits outside both `<main>` elements, so it shows whichever track is selected, and it hides again if either track is un-solved.
+- The gate is `body{{STD_ANY_ENDING}}{{MGT_ANY_ENDING}}{{LEG_ANY_ENDING}}` (each an `:is()` list of that track's endings), using the same flat ID conditions as the track gates. `:has()` may sit inside `:is()`; only `:has()` inside `:has()` is forbidden.
+- The section sits outside the three `<main>` elements, so it shows whichever track is selected, and it hides again if either track is un-solved.
 - Cancel is a lone radio button, so it cannot be undone. `body:has(#cancel:checked) > :not(.withdrawn)` hides everything else, including the red-alert overlay.
 - The finale also has the `.shell` class, so its margin must keep `auto` on the sides (`margin: 0 auto 4rem`); otherwise it loses the centring.
 
@@ -439,7 +487,7 @@ The top-right corner of the opening screen shows `Control No. DEA-0-0-0001` in s
 
 - **Bump it by one in every pull request that changes the game** (`0001` → `0002` …), keeping four digits. Docs-only and test-only changes don't bump it.
 - The number lives in one place: `<p class="control-no">` in the masthead of `src/index.html`.
-- Version history: `0001` is the release after the processing-time clock (PR #13). `0002` introduced the build step. `0003` is the accessibility pass.
+- Version history: `0001` is the release after the processing-time clock (PR #13). `0002` introduced the build step. `0003` is the accessibility pass. `0004` adds the Legal track.
 
 ## Build step
 
@@ -452,7 +500,7 @@ body{{STD_ANY_ENDING}}{{MGT_ANY_ENDING}} .finale { display: block; }
 ```
 
 - **Commands:** `npm run build` writes `index.html`; `npm run check` fails if it's out of date. The check runs in CI, and `tests/build.spec.js` checks the same thing.
-- **Naming:** `STD_`/`MGT_` for the track, and the digits for the solved rooms (`STD_123` = Rooms 1–3 solved). `STD_DONE`/`MGT_DONE` is the normal ending. `STD_ALT`/`MGT_ALT` is any alternative ending. `STD_ANY_ENDING`/`MGT_ANY_ENDING` is any ending at all. Each alternative also has its own name (`STD_PERPETUAL`, `MGT_NEVERHAPPENED` …).
+- **Naming:** `STD_`/`MGT_`/`LEG_` for the track, and the digits for the solved rooms (`STD_123` = Rooms 1–3 solved). `STD_DONE`/`MGT_DONE` is the normal ending. `STD_ALT`/`MGT_ALT` is any alternative ending. `STD_ANY_ENDING`/`MGT_ANY_ENDING` is any ending at all. Each alternative also has its own name (`STD_PERPETUAL`, `MGT_NEVERHAPPENED` …).
 - **Conditions can use other conditions,** so cumulative ones are built from shorter ones (`STD_123` = `STD_12` + Room 3).
 - **The build refuses** unknown names, circular definitions, unused definitions, and leftover `{{`/`}}` in the output. Comments in `src/index.html` therefore can't contain double braces.
 - **Short room-local conditions stay inline** (for example `.room--budget:has(#q5:checked)`), where a name would add nothing.
@@ -462,7 +510,7 @@ body{{STD_ANY_ENDING}}{{MGT_ANY_ENDING}} .finale { display: block; }
 ## Accessibility
 
 - **Announcements:** each room's feedback messages and stamps sit together in one `<div class="room-status" role="status">`, a polite live region. Screen readers therefore announce the result of an answer, whether wrong-answer message, completion, alternative disposition or stamp, when it appears.
-- **Proceed links:** every completion message ends with a "Proceed to the next section ↓" link to the next room. Alternative answers link to their ending ("Proceed to your disposition"), and the last room links to the track's ending. Rooms have ids for this (`#room-1` … `#room-5`, `#room-m1` … `#room-m5`). Keyboard and screen-reader users can jump straight to newly revealed content.
+- **Proceed links:** every completion message ends with a "Proceed to the next section ↓" link to the next room. Alternative answers link to their ending ("Proceed to your disposition"), and the last room links to the track's ending. Rooms have ids for this (`#room-1` … `#room-5`, `#room-m1` … `#room-m5`, `#room-l1` … `#room-l5`). Keyboard and screen-reader users can jump straight to newly revealed content.
 - **Sibling selectors:** because feedback now sits inside the status region, feedback rules test the room with `:has()` (`.room--identity:has(.identity-input:valid) .feedback--good`) instead of using `~` from the input.
 - **Hidden text:** decorative or visual-only text has a screen-reader equivalent. The progress dots are `aria-hidden` (the "n / 5" count carries the information), the clock has a visually hidden "Time in system" label, and redacted case-file entries read as "Not yet filed" instead of a row of block characters. `.visually-hidden` hides text visually while keeping it readable.
 - **Labels:** `aria-label` only goes on elements with a role (landmarks, groups, radio groups, inputs). The Room 4 checkboxes are a `role="group"`.
@@ -487,7 +535,8 @@ What the suite covers:
 | `static.spec.js` | Ground rules checked in the source: no JavaScript, no network loads, no `:has()` inside `:has()`, no `min`/`max`/`step` or number/date inputs, autocorrect off on text answers, the control number, unique one-way radios. |
 | `standard.spec.js` | Standard route, every wrong answer, letter case, un-solving, red alert. |
 | `management.spec.js` | Management route, every wrong answer, M4 date formats, arrow keys, un-solving. |
-| `dispositions.spec.js` | All seven endings (rail, scorecard), alternative answers, amending, the case file. |
+| `dispositions.spec.js` | All ten endings (rail, scorecard), alternative answers, amending, the case file. |
+| `legal.spec.js` | Legal route, every wrong answer, accepted spellings, un-solving, the clock on a legal ending. |
 | `scoring.spec.js` | Hints (click and keyboard), violations, ratings per track, hidden-track counting. |
 | `finale.spec.js` | Final disposition for all 12 ending combinations, the both-alternatives line, un-solving, Cancel. |
 | `clock.spec.js` | Clock runs, freezes, resumes on amend and track switch, `MM:SS`, reduced motion. |

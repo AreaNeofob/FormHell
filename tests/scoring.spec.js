@@ -66,6 +66,21 @@ test('management ratings use the management violations', async ({ page }) => {
   await expect(page.locator('#approved .rank--adequate')).toBeVisible();
 });
 
+test('legal ratings use the legal violations', async ({ page }) => {
+  await reach(page, 'executed');
+  const rank = (r) => page.locator(`#executed .rank--${r}`);
+  await expect(rank('exemplary')).toBeVisible();
+  await page.locator('#room-l5 .hint-request').click();
+  await expect(rank('adequate')).toBeVisible();
+  await confess(page, '#room-l1', 'v-definition');
+  await confess(page, '#room-l4', 'v-dagger');
+  await expect(rank('adequate')).toBeVisible();
+  await selectTrack(page, 'standard');
+  await confess(page, '.masthead', 'v-clause');
+  await selectTrack(page, 'legal');
+  await expect(rank('offender')).toBeVisible();
+});
+
 test('hints in the hidden track are not counted', async ({ page }) => {
   await std.r1(page);
   await page.locator('.room--temporal .hint-request').click();

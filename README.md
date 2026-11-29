@@ -18,6 +18,7 @@ The game unfolds down a single page. Each cleared room reveals the next one. Cho
 
 - **Standard escape:** Identity Verification, Temporal Compliance, Emergency Contact, Consent to Be Processed and the Exit Interview.
 - **Management track:** a harder route with headcount planning, budget allocation, delegation, a backdated termination and sign-off.
+- **Legal track:** read the contract first. Definitions, a signature, governing law, a survival clause and execution, all decided by the fine print.
 
 Each track has its own endings, hints and hidden violations.
 
@@ -27,12 +28,12 @@ There is more on the page than the main route:
 
 - **Assistance** is available in some rooms. It is logged.
 - **Three policy violations** per track are hidden in places a careful applicant would not look.
-- **Alternative dispositions:** five answers across the two tracks are wrong in exactly the right way, and each leads to its own ending. Amend your answers to find the others.
-- **A case file** collects every ending you file during your visit: seven in total, redacted until found.
+- **Alternative dispositions:** seven answers across the three tracks are wrong in exactly the right way, and each leads to its own ending. Amend your answers to find the others.
+- **A case file** collects every ending you file during your visit: ten in total, redacted until found.
 
 Every ending shows a performance review with your assistance requests, confessed violations, time in system and a rating. The clock runs from the moment you open the form and stops whenever you reach an ending, so it's there for anyone who wants to speedrun.
 
-Finish both tracks, and the form will finally have nothing left to ask you.
+Finish all three tracks, and the form will finally have nothing left to ask you.
 
 Every ending has a print-ready version. Use the browser’s normal print command to print it; plain HTML cannot open the print dialog by itself.
 
@@ -40,7 +41,7 @@ Every ending has a print-ready version. Use the browser’s normal print command
 
 - Native form validation (`required` and exact, case-insensitive `pattern`s) checks typed answers.
 - Radio buttons, checkboxes and a `<select>` hold choice answers.
-- A masthead radio pair switches between the Standard and Management tracks.
+- Masthead radio buttons switch between the Standard, Management and Legal tracks.
 - CSS `:valid`, `:checked` and `:has()` control the progression, feedback, endings and progress rail.
 - `<details>` elements hold policy documents and hidden violations. Hints are radio buttons, so once requested they stay logged.
 - CSS counters show "n / 5" progress, tally hints and violations for the scorecard, and count filed dispositions in the case file.
