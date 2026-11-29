@@ -30,6 +30,17 @@ The automated tests run Chromium, Firefox and WebKit headless on Linux. That cov
 
 ## 2. New content
 
+### More tracks
+The Legal track was built (see the build plan). Two more themes from the original list, each with five rooms, its own alternative dispositions, violations, hints and endings:
+
+- **Intern track (favourite):** an easier tutorial track with heavy hints, aimed at first-time players. It could be the recommended starting point on the opening screen, teaching how rooms, policies, hints, violations and alternative answers work before the harder tracks. The punchline is that interns are not headcount (see M1).
+- **HR track:** processing *other* applicants, with the player's own earlier answers coming back as someone else's file. It works best for players who have finished the Standard track.
+
+Open questions:
+- **Final disposition:** should it still require every track? With an easy Intern track, requiring it costs little. With five tracks, "all tracks" may be too much, and "the three main tracks" or "any three" could work instead.
+- **Opening screen:** the track cards need to stay readable with four or five options.
+- **Adding a track:** follow the Legal track as the pattern. Conditions go in `src/conditions.js`, endings in `ENDINGS` in `tests/helpers.js`, and the case-file count, finale gate, clock pause and ratings each need the new track.
+
 ### More hidden content
 - Easter-egg answers with their own feedback. For example, typing `CANCEL` in Room 1 could get "Cancellation is not a name. Yet." (a second `pattern`-matched input state).
 - A fourth hidden violation per track, or one that only appears after another has been confessed.
