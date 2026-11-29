@@ -29,12 +29,6 @@ The automated tests run Chromium, Firefox and WebKit headless on Linux. That cov
 - Printing all seven endings on paper or to PDF.
 - Screen readers and keyboard-only play (see Accessibility pass).
 
-### Keep the CSS conditions manageable
-Each solution condition (S1–S5, S2x, S3x, S4x, M1–M5, M2x, M3x) is written out in full wherever it's used. The longest selectors repeat ten or more `:has()` clauses, and the final disposition repeats them all. Options:
-
-- A small build script that expands named conditions from a template into the shipped `index.html`. The output stays a single file; only the source changes.
-- At minimum, a check (part of the tests) that every gate, rail and finale selector uses the same condition text as the condition table in the CSS comments.
-
 ### Accessibility pass
 - Newly revealed rooms aren't announced to screen readers. Try `role="status"` or `aria-live` on completion messages, and test with VoiceOver and NVDA.
 - Add a visible "Continue to the next room" anchor after each completion, so keyboard and screen-reader users can jump straight to the new room.

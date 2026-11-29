@@ -1,0 +1,43 @@
+// Named CSS conditions for Form Hell.
+//
+// Each condition is a compound-selector fragment (a chain of :has() / :not() / :is()) that is
+// appended to an element, e.g. `form{{STD_12}} .room--emergency` or `body{{STD_ANY_ENDING}}`.
+// src/index.html refers to them as {{NAME}}; scripts/build.js expands them into index.html.
+// A condition may use other conditions. Never put one inside :has(): :has() cannot be nested.
+//
+// Naming: STD_ = Standard track, MGT_ = Management track. The digits list the rooms that are
+// solved, so STD_123 means "Rooms 1, 2 and 3 are solved".
+
+module.exports = {
+  // ---- Standard track: single rooms ----
+  STD_1: ':has(#identity:valid)',
+  STD_CONSENT_OK: ':has(#terms:checked):has(#nonbinding:checked):not(:has(#read:checked, #understand:checked, #agree:checked, #waive:checked))',
+  STD_CONSENT_ALL: ':has(#read:checked):has(#understand:checked):has(#agree:checked):has(#terms:checked):has(#waive:checked):has(#nonbinding:checked)',
+  STD_EXIT_OK: ':has(#final-name:valid):has(#final-began:valid):has(#final-authorize:valid):has(#final-notify:valid):has(#final-am:valid)',
+
+  // ---- Standard track: cumulative progress ----
+  STD_12: '{{STD_1}}:has(#temporal-before:checked)',
+  STD_123: '{{STD_12}}:has(#contact-emergency:checked)',
+  STD_1234: '{{STD_123}}{{STD_CONSENT_OK}}',
+  STD_DONE: '{{STD_1234}}{{STD_EXIT_OK}}',
+
+  // ---- Standard track: alternative dispositions ----
+  STD_ASSUMED: '{{STD_123}}{{STD_CONSENT_ALL}}', // Room 4, all six statements
+  STD_PERPETUAL: '{{STD_1}}:has(#temporal-immediately:checked)', // Room 2, "Immediately"
+  STD_ESCALATION: '{{STD_12}}:has(#contact-myself:checked)', // Room 3, "Myself"
+  STD_ALT: ':is({{STD_ASSUMED}}, {{STD_PERPETUAL}}, {{STD_ESCALATION}})',
+  STD_ANY_ENDING: ':is({{STD_DONE}}, {{STD_ASSUMED}}, {{STD_PERPETUAL}}, {{STD_ESCALATION}})',
+
+  // ---- Management track: cumulative progress ----
+  MGT_1: ':has(#m-headcount:valid)',
+  MGT_12: '{{MGT_1}}:has(#q5:checked)',
+  MGT_123: '{{MGT_12}}:has(#m-delegate-replacement:checked)',
+  MGT_1234: '{{MGT_123}}:has(#m-effective:valid)',
+  MGT_DONE: '{{MGT_1234}}:has(#m-code:valid)',
+
+  // ---- Management track: alternative dispositions ----
+  MGT_SELFMANAGED: '{{MGT_12}}:has(#m-delegate-self:checked)', // M3, "Yourself"
+  MGT_NEVERHAPPENED: '{{MGT_1}}:has(#q0:checked)', // M2, "Q0"
+  MGT_ALT: ':is({{MGT_SELFMANAGED}}, {{MGT_NEVERHAPPENED}})',
+  MGT_ANY_ENDING: ':is({{MGT_DONE}}, {{MGT_SELFMANAGED}}, {{MGT_NEVERHAPPENED}})',
+};
