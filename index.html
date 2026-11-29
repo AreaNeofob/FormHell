@@ -121,6 +121,11 @@
     form { padding-top: 2.5rem; }
     .room, .ending { display: none; }
     .room--identity, .room--headcount { display: block; }
+    /* Hidden visually but read by screen readers */
+    .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    /* "Proceed" links in completion messages, for keyboard and screen-reader users */
+    .continue { display: block; width: fit-content; margin-top: .45rem; color: inherit; font: 700 .76rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .08em; text-transform: uppercase; }
+    .continue::after { content: " ↓"; }
 
     .room {
       position: relative;
@@ -202,8 +207,8 @@
     .feedback { display: none; margin: 1rem 0 0; padding: .65rem .8rem; font-weight: 700; }
     .feedback--bad { border-left: 4px solid var(--red); color: #a7332d; background: #f8d8ce; }
     .feedback--good { border-left: 4px solid #4e8a45; color: #255d2d; background: #dff0cf; }
-    .identity-input:invalid:not(:placeholder-shown) ~ .feedback--bad { display: block; animation: alarm .18s linear; }
-    .identity-input:valid ~ .feedback--good { display: block; }
+    .room--identity:has(.identity-input:invalid:not(:placeholder-shown)) .feedback--bad { display: block; animation: alarm .18s linear; }
+    .room--identity:has(.identity-input:valid) .feedback--good { display: block; }
     .stamp {
       display: none;
       width: fit-content;
@@ -220,7 +225,7 @@
     .room--emergency:has(#contact-authorities:checked) .feedback--authorities,
     .room--consent:has(#read:checked, #understand:checked, #agree:checked, #waive:checked):not(:has(#read:checked):has(#understand:checked):has(#agree:checked):has(#terms:checked):has(#waive:checked):has(#nonbinding:checked)) .feedback--bad,
     .room--exit:has(input:invalid:not(:placeholder-shown)) .feedback--bad,
-    .room--code .answer:invalid:not(:placeholder-shown) ~ .feedback--bad { display: block; animation: alarm .18s linear; }
+    .room--code:has(.answer:invalid:not(:placeholder-shown)) .feedback--bad { display: block; animation: alarm .18s linear; }
 
     /* Panel jitter on wrong choices. Text fields are left alone so they don't shake while being typed in. */
     .room--temporal:has(#temporal-birth:checked) fieldset,
@@ -398,8 +403,8 @@
     #m-effective { width: min(100%, 16rem); }
 
     /* Management track: room-local feedback here; gates use the MGT_ conditions from src/conditions.js. */
-    .room--headcount .answer:invalid:not(:placeholder-shown) ~ .feedback--bad,
-    .room--effective .answer:invalid:not(:placeholder-shown) ~ .feedback--bad { display: block; animation: alarm .18s linear; }
+    .room--headcount:has(.answer:invalid:not(:placeholder-shown)) .feedback--bad,
+    .room--effective:has(.answer:invalid:not(:placeholder-shown)) .feedback--bad { display: block; animation: alarm .18s linear; }
     .room--budget:has(#m-quarter option:not(#q5):not(#q0):not([value=""]):checked) .feedback--bad,
     .room--delegation:has(#m-delegate-hr:checked, #m-delegate-manager:checked) .feedback--bad { display: block; animation: alarm .18s linear; }
 
@@ -530,7 +535,7 @@
     body:has(#cancel:checked)::after { display: none; }
     body:has(#cancel:checked) { background: #000; }
     body:has(#cancel:checked) .withdrawn { display: grid; place-content: center; min-height: 100vh; padding: 2rem; text-align: center; animation: arrive 2.4s ease both; }
-    .withdrawn h2 { margin: 0 0 1rem; color: var(--paper); font-size: clamp(2rem, 7vw, 3.6rem); }
+    .withdrawn h1 { margin: 0 0 1rem; color: var(--paper); font-size: clamp(2rem, 7vw, 3.6rem); }
     .withdrawn p { max-width: 46ch; margin: .4rem auto; color: #8f948c; }
     .withdrawn a { color: var(--muted); }
 
@@ -550,7 +555,7 @@
 </head>
 <body>
   <header class="shell masthead">
-    <p class="control-no">Control No. DEA-0-0-0002</p>
+    <p class="control-no">Control No. DEA-0-0-0003</p>
     <p class="eyebrow">Department of Existential Administration · Form 0-0</p>
     <h1>FORM<br>HELL</h1>
     <p class="tagline">There is no cancel button.</p>
@@ -576,8 +581,8 @@
       <p class="progress-label progress-label--standard">Compliance events resolved</p>
       <p class="progress-label progress-label--secret">You are the compliance events</p>
       <div class="progress-meter">
-        <p class="progress-clock clock" aria-label="Time in system"></p>
-        <div class="steps" aria-label="Five compliance events">
+        <p class="progress-clock"><span class="visually-hidden">Time in system </span><span class="clock"></span></p>
+        <div class="steps" aria-hidden="true">
           <span class="step" aria-hidden="true"></span><span class="step" aria-hidden="true"></span><span class="step" aria-hidden="true"></span><span class="step" aria-hidden="true"></span><span class="step" aria-hidden="true"></span>
         </div>
         <p class="progress-count"></p>
@@ -585,7 +590,7 @@
     </nav>
 
     <form action="#" autocomplete="off">
-      <section class="room room--identity" aria-labelledby="identity-title">
+      <section id="room-1" class="room room--identity" aria-labelledby="identity-title">
         <fieldset>
           <legend>01 · Identity verification</legend>
           <p class="system">Secure channel established</p>
@@ -597,13 +602,15 @@
           </details>
           <label for="identity">Pre-birth legal name</label>
           <input class="identity-input" id="identity" name="identity" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="TYPE HERE" required pattern="[Uu][Nn][Aa][Ss][Ss][Ii][Gg][Nn][Ee][Dd]" aria-describedby="identity-message">
-          <p id="identity-message" class="feedback feedback--bad">No living identity found in our records.</p>
-          <p class="feedback feedback--good">Identity temporarily accepted. Please do not become attached to it.</p>
-          <p class="stamp">Existence acknowledged</p>
+          <div class="room-status" role="status">
+            <p id="identity-message" class="feedback feedback--bad">No living identity found in our records.</p>
+            <p class="feedback feedback--good">Identity temporarily accepted. Please do not become attached to it. <a class="continue" href="#room-2">Proceed to the next section</a></p>
+            <p class="stamp">Existence acknowledged</p>
+          </div>
         </fieldset>
       </section>
 
-      <section class="room room--temporal" aria-labelledby="temporal-title">
+      <section id="room-2" class="room room--temporal" aria-labelledby="temporal-title">
         <fieldset>
           <legend>02 · Temporal compliance</legend>
           <p class="system">Chronology reconciliation required</p>
@@ -627,15 +634,17 @@
             <p class="hint-logged">Assistance request logged. This cannot be withdrawn.</p>
             <p class="hint-text">You were asked when you began. Only one line of the profile is an answer to that question rather than to a different one.</p>
           </div>
-          <p class="feedback feedback--bad feedback--birth">That is the date you began existing. Employment began earlier.</p>
-          <p class="feedback feedback--secret">Commencement confirmed as immediate. Orientation will therefore never end.</p>
-          <p class="feedback feedback--good">Thank you. Seniority has been adjusted retroactively.</p>
-          <p class="stamp">Temporal status aligned</p>
-          <p class="stamp stamp--secret">Perpetually onboarding</p>
+          <div class="room-status" role="status">
+            <p class="feedback feedback--bad feedback--birth">That is the date you began existing. Employment began earlier.</p>
+            <p class="feedback feedback--secret">Commencement confirmed as immediate. Orientation will therefore never end. <a class="continue" href="#perpetual">Proceed to your disposition</a></p>
+            <p class="feedback feedback--good">Thank you. Seniority has been adjusted retroactively. <a class="continue" href="#room-3">Proceed to the next section</a></p>
+            <p class="stamp">Temporal status aligned</p>
+            <p class="stamp stamp--secret">Perpetually onboarding</p>
+          </div>
         </fieldset>
       </section>
 
-      <section class="room room--emergency" aria-labelledby="emergency-title">
+      <section id="room-3" class="room room--emergency" aria-labelledby="emergency-title">
         <fieldset>
           <legend>03 · Emergency contact</legend>
           <p class="system">Incident protocol active</p>
@@ -657,16 +666,18 @@
             <label><input id="contact-myself" type="radio" name="emergency"> Myself</label>
             <label><input id="contact-emergency" type="radio" name="emergency"> The emergency</label>
           </div>
-          <p class="feedback feedback--bad feedback--family">Your family has been notified that they are not an emergency. They took it well.</p>
-          <p class="feedback feedback--bad feedback--authorities">Local authorities have no jurisdiction here. Nobody does.</p>
-          <p class="feedback feedback--secret">Contact registered. You will be notified of yourself.</p>
-          <p class="feedback feedback--good">Emergency notified. It appreciates the courtesy.</p>
-          <p class="stamp">Incident escalated</p>
-          <p class="stamp stamp--secret">Self-escalated</p>
+          <div class="room-status" role="status">
+            <p class="feedback feedback--bad feedback--family">Your family has been notified that they are not an emergency. They took it well.</p>
+            <p class="feedback feedback--bad feedback--authorities">Local authorities have no jurisdiction here. Nobody does.</p>
+            <p class="feedback feedback--secret">Contact registered. You will be notified of yourself. <a class="continue" href="#escalation">Proceed to your disposition</a></p>
+            <p class="feedback feedback--good">Emergency notified. It appreciates the courtesy. <a class="continue" href="#room-4">Proceed to the next section</a></p>
+            <p class="stamp">Incident escalated</p>
+            <p class="stamp stamp--secret">Self-escalated</p>
+          </div>
         </fieldset>
       </section>
 
-      <section class="room room--consent" aria-labelledby="consent-title">
+      <section id="room-4" class="room room--consent" aria-labelledby="consent-title">
         <fieldset>
           <legend>04 · Consent to be processed</legend>
           <p class="system">Consent extraction interface</p>
@@ -676,7 +687,7 @@
             <summary>Read the legal clarification</summary>
             <p>Understanding is not required. Agreement cannot be verified. The company recognizes only documents, not people.</p>
           </details>
-          <div class="choice-set" aria-label="Consent statements">
+          <div class="choice-set" role="group" aria-label="Consent statements">
             <label><input id="read" type="checkbox"> I have read the terms.</label>
             <label><input id="understand" type="checkbox"> I understand the terms.</label>
             <label><input id="agree" type="checkbox"> I have agreed to the terms.</label>
@@ -689,15 +700,17 @@
             <p class="hint-logged">Assistance request logged. This cannot be withdrawn.</p>
             <p class="hint-text">Only statements that a document could truthfully make about itself are true. Exactly two qualify.</p>
           </div>
-          <p class="feedback feedback--bad">Over-consent detected. Some of these statements can only be made by a person, and the company does not recognize those.</p>
-          <p class="feedback feedback--good">Consent has been extracted. Thank you for volunteering it.</p>
-          <p class="feedback feedback--secret">All statements confirmed. The terms have read, understood and agreed to themselves.</p>
-          <p class="stamp">Personhood archived</p>
-          <p class="stamp stamp--secret">Terms assumed</p>
+          <div class="room-status" role="status">
+            <p class="feedback feedback--bad">Over-consent detected. Some of these statements can only be made by a person, and the company does not recognize those.</p>
+            <p class="feedback feedback--good">Consent has been extracted. Thank you for volunteering it. <a class="continue" href="#room-5">Proceed to the next section</a></p>
+            <p class="feedback feedback--secret">All statements confirmed. The terms have read, understood and agreed to themselves. <a class="continue" href="#assumed">Proceed to your disposition</a></p>
+            <p class="stamp">Personhood archived</p>
+            <p class="stamp stamp--secret">Terms assumed</p>
+          </div>
         </fieldset>
       </section>
 
-      <section class="room room--exit" aria-labelledby="exit-title">
+      <section id="room-5" class="room room--exit" aria-labelledby="exit-title">
         <fieldset>
           <legend>05 · Exit interview</legend>
           <p class="system">Departure authorization pending</p>
@@ -716,9 +729,11 @@
             <p class="hint-logged">Assistance request logged. This cannot be withdrawn.</p>
             <p class="hint-text">Every blank was answered earlier: your name (Room 1), when you began (Room 2), what you are (Room 4), whom we notify (Room 3), and how binding you are (Room 4).</p>
           </div>
-          <p class="feedback feedback--bad">Statement does not match our records of you. Your records are correct.</p>
-          <p class="feedback feedback--good">Departure request received. Reviewing your eligibility to have ever been here.</p>
-          <p class="stamp">Departure language accepted</p>
+          <div class="room-status" role="status">
+            <p class="feedback feedback--bad">Statement does not match our records of you. Your records are correct.</p>
+            <p class="feedback feedback--good">Departure request received. Reviewing your eligibility to have ever been here. <a class="continue" href="#approved">Proceed to your disposition</a></p>
+            <p class="stamp">Departure language accepted</p>
+          </div>
         </fieldset>
       </section>
 
@@ -829,8 +844,8 @@
       <p class="progress-label progress-label--standard">Management objectives met</p>
       <p class="progress-label progress-label--secret">You are the management objectives</p>
       <div class="progress-meter">
-        <p class="progress-clock clock" aria-label="Time in system"></p>
-        <div class="steps" aria-label="Five management objectives">
+        <p class="progress-clock"><span class="visually-hidden">Time in system </span><span class="clock"></span></p>
+        <div class="steps" aria-hidden="true">
           <span class="step" aria-hidden="true"></span><span class="step" aria-hidden="true"></span><span class="step" aria-hidden="true"></span><span class="step" aria-hidden="true"></span><span class="step" aria-hidden="true"></span>
         </div>
         <p class="progress-count"></p>
@@ -838,7 +853,7 @@
     </nav>
 
     <form class="form--management" action="#" autocomplete="off">
-      <section class="room room--headcount" aria-labelledby="headcount-title">
+      <section id="room-m1" class="room room--headcount" aria-labelledby="headcount-title">
         <fieldset>
           <legend>M1 · Headcount planning</legend>
           <p class="system">Organizational chart loading</p>
@@ -858,13 +873,15 @@
           </details>
           <label for="m-headcount">Headcount</label>
           <input class="answer" id="m-headcount" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="numeric" placeholder="0" required pattern="3|[Tt][Hh][Rr][Ee][Ee]">
-          <p class="feedback feedback--bad">Headcount rejected. Finance has counted differently and is never wrong.</p>
-          <p class="feedback feedback--good">Headcount confirmed. All three of you have been notified.</p>
-          <p class="stamp">Span of control verified</p>
+          <div class="room-status" role="status">
+            <p class="feedback feedback--bad">Headcount rejected. Finance has counted differently and is never wrong.</p>
+            <p class="feedback feedback--good">Headcount confirmed. All three of you have been notified. <a class="continue" href="#room-m2">Proceed to the next section</a></p>
+            <p class="stamp">Span of control verified</p>
+          </div>
         </fieldset>
       </section>
 
-      <section class="room room--budget" aria-labelledby="budget-title">
+      <section id="room-m2" class="room room--budget" aria-labelledby="budget-title">
         <fieldset>
           <legend>M2 · Budget allocation</legend>
           <p class="system">Fiscal calendar synchronizing</p>
@@ -889,15 +906,17 @@
             <p class="hint-logged">Assistance request logged. This cannot be withdrawn.</p>
             <p class="hint-text">Every quarter that has a number you recognise is already spent. Count onward.</p>
           </div>
-          <p class="feedback feedback--bad">That quarter is fully allocated. Your departure has been deferred indefinitely.</p>
-          <p class="feedback feedback--secret">Departure budgeted in Q0. It has been retroactively prevented.</p>
-          <p class="feedback feedback--good">Departure budgeted for Q5. Finance thanks you for your patience in advance.</p>
-          <p class="stamp">Funds encumbered</p>
-          <p class="stamp stamp--secret">Never happened</p>
+          <div class="room-status" role="status">
+            <p class="feedback feedback--bad">That quarter is fully allocated. Your departure has been deferred indefinitely.</p>
+            <p class="feedback feedback--secret">Departure budgeted in Q0. It has been retroactively prevented. <a class="continue" href="#neverhappened">Proceed to your disposition</a></p>
+            <p class="feedback feedback--good">Departure budgeted for Q5. Finance thanks you for your patience in advance. <a class="continue" href="#room-m3">Proceed to the next section</a></p>
+            <p class="stamp">Funds encumbered</p>
+            <p class="stamp stamp--secret">Never happened</p>
+          </div>
         </fieldset>
       </section>
 
-      <section class="room room--delegation" aria-labelledby="delegation-title">
+      <section id="room-m3" class="room room--delegation" aria-labelledby="delegation-title">
         <fieldset>
           <legend>M3 · Delegation</legend>
           <p class="system">Responsibility transfer protocol</p>
@@ -913,15 +932,17 @@
             <label><input id="m-delegate-self" type="radio" name="delegate"> Yourself</label>
             <label><input id="m-delegate-replacement" type="radio" name="delegate"> Your replacement</label>
           </div>
-          <p class="feedback feedback--bad">Delegation upward detected. Upward delegation is called “asking for help” and is not supported.</p>
-          <p class="feedback feedback--good">Delegated. Your replacement has accepted the task of removing you.</p>
-          <p class="feedback feedback--secret">Delegation accepted. You have been assigned to yourself.</p>
-          <p class="stamp">Responsibility transferred</p>
-          <p class="stamp stamp--secret">Fully self-managed</p>
+          <div class="room-status" role="status">
+            <p class="feedback feedback--bad">Delegation upward detected. Upward delegation is called “asking for help” and is not supported.</p>
+            <p class="feedback feedback--good">Delegated. Your replacement has accepted the task of removing you. <a class="continue" href="#room-m4">Proceed to the next section</a></p>
+            <p class="feedback feedback--secret">Delegation accepted. You have been assigned to yourself. <a class="continue" href="#selfmanaged">Proceed to your disposition</a></p>
+            <p class="stamp">Responsibility transferred</p>
+            <p class="stamp stamp--secret">Fully self-managed</p>
+          </div>
         </fieldset>
       </section>
 
-      <section class="room room--effective" aria-labelledby="effective-title">
+      <section id="room-m4" class="room room--effective" aria-labelledby="effective-title">
         <fieldset>
           <legend>M4 · Termination effective date</legend>
           <p class="system">Personnel file retrieved</p>
@@ -946,13 +967,15 @@
             <p class="hint-logged">Assistance request logged. This cannot be withdrawn.</p>
             <p class="hint-text">“Before” and “Pending” are not dates. Only one line is.</p>
           </div>
-          <p class="feedback feedback--bad">Date rejected. That day is still in use.</p>
-          <p class="feedback feedback--good">Termination backdated. You were never technically employed, which simplifies severance.</p>
-          <p class="stamp">Retroactively effective</p>
+          <div class="room-status" role="status">
+            <p class="feedback feedback--bad">Date rejected. That day is still in use.</p>
+            <p class="feedback feedback--good">Termination backdated. You were never technically employed, which simplifies severance. <a class="continue" href="#room-m5">Proceed to the next section</a></p>
+            <p class="stamp">Retroactively effective</p>
+          </div>
         </fieldset>
       </section>
 
-      <section class="room room--code" aria-labelledby="code-title">
+      <section id="room-m5" class="room room--code" aria-labelledby="code-title">
         <fieldset>
           <legend>M5 · Sign-off</legend>
           <p class="system">Authorization code required</p>
@@ -966,9 +989,11 @@
             <p class="hint-logged">Assistance request logged. This cannot be withdrawn.</p>
             <p class="hint-text">Every part of the code is an answer you have already given on this track, in the order the format names them.</p>
           </div>
-          <p class="feedback feedback--bad">Code rejected. Please reauthorize your authorization.</p>
-          <p class="feedback feedback--good">Code accepted. You have authorized yourself to stop authorizing things.</p>
-          <p class="stamp">Signed off</p>
+          <div class="room-status" role="status">
+            <p class="feedback feedback--bad">Code rejected. Please reauthorize your authorization.</p>
+            <p class="feedback feedback--good">Code accepted. You have authorized yourself to stop authorizing things. <a class="continue" href="#severance">Proceed to your disposition</a></p>
+            <p class="stamp">Signed off</p>
+          </div>
         </fieldset>
       </section>
 
@@ -1054,13 +1079,13 @@
       <h2 id="casefile-title">Dispositions on file</h2>
       <p>Every applicant can be disposed of in more than one way. Answers already given may be amended to reach the others. This file is kept for the current visit only.</p>
       <ol class="dispositions">
-        <li class="disp disp--approved"><span class="disp-track">Standard</span><span class="disp-name">Exit approved</span><span class="disp-redacted" aria-label="Not yet filed">██████████████</span></li>
-        <li class="disp disp--assumed"><span class="disp-track">Standard</span><span class="disp-name">Terms assumed</span><span class="disp-redacted" aria-label="Not yet filed">██████████████</span></li>
-        <li class="disp disp--perpetual"><span class="disp-track">Standard</span><span class="disp-name">Perpetual orientation</span><span class="disp-redacted" aria-label="Not yet filed">██████████████</span></li>
-        <li class="disp disp--escalation"><span class="disp-track">Standard</span><span class="disp-name">You are the emergency</span><span class="disp-redacted" aria-label="Not yet filed">██████████████</span></li>
-        <li class="disp disp--severance"><span class="disp-track">Management</span><span class="disp-name">Exit approved, with severance</span><span class="disp-redacted" aria-label="Not yet filed">██████████████</span></li>
-        <li class="disp disp--selfmanaged"><span class="disp-track">Management</span><span class="disp-name">Self-management achieved</span><span class="disp-redacted" aria-label="Not yet filed">██████████████</span></li>
-        <li class="disp disp--neverhappened"><span class="disp-track">Management</span><span class="disp-name">Departure never happened</span><span class="disp-redacted" aria-label="Not yet filed">██████████████</span></li>
+        <li class="disp disp--approved"><span class="disp-track">Standard</span><span class="disp-name">Exit approved</span><span class="disp-redacted"><span aria-hidden="true">██████████████</span><span class="visually-hidden">Not yet filed</span></span></li>
+        <li class="disp disp--assumed"><span class="disp-track">Standard</span><span class="disp-name">Terms assumed</span><span class="disp-redacted"><span aria-hidden="true">██████████████</span><span class="visually-hidden">Not yet filed</span></span></li>
+        <li class="disp disp--perpetual"><span class="disp-track">Standard</span><span class="disp-name">Perpetual orientation</span><span class="disp-redacted"><span aria-hidden="true">██████████████</span><span class="visually-hidden">Not yet filed</span></span></li>
+        <li class="disp disp--escalation"><span class="disp-track">Standard</span><span class="disp-name">You are the emergency</span><span class="disp-redacted"><span aria-hidden="true">██████████████</span><span class="visually-hidden">Not yet filed</span></span></li>
+        <li class="disp disp--severance"><span class="disp-track">Management</span><span class="disp-name">Exit approved, with severance</span><span class="disp-redacted"><span aria-hidden="true">██████████████</span><span class="visually-hidden">Not yet filed</span></span></li>
+        <li class="disp disp--selfmanaged"><span class="disp-track">Management</span><span class="disp-name">Self-management achieved</span><span class="disp-redacted"><span aria-hidden="true">██████████████</span><span class="visually-hidden">Not yet filed</span></span></li>
+        <li class="disp disp--neverhappened"><span class="disp-track">Management</span><span class="disp-name">Departure never happened</span><span class="disp-redacted"><span aria-hidden="true">██████████████</span><span class="visually-hidden">Not yet filed</span></span></li>
       </ol>
       <p class="casefile-count"></p>
       <p class="casefile-complete">Case file complete. The Department has nothing left to learn about you, which it finds suspicious.</p>
@@ -1080,13 +1105,13 @@
     </div>
   </section>
 
-  <section class="withdrawn" aria-labelledby="withdrawn-title">
+  <main class="withdrawn" aria-labelledby="withdrawn-title">
     <div>
-      <h2 id="withdrawn-title">Application withdrawn.</h2>
+      <h1 id="withdrawn-title">Application withdrawn.</h1>
       <p>Your exit request, your replacement and your file have been withdrawn with it.</p>
       <p>You were never here. Nobody will ask you to confirm this.</p>
       <p><a href="">Begin again</a></p>
     </div>
-  </section>
+  </main>
 </body>
 </html>

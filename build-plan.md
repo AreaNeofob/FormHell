@@ -439,7 +439,7 @@ The top-right corner of the opening screen shows `Control No. DEA-0-0-0001` in s
 
 - **Bump it by one in every pull request that changes the game** (`0001` → `0002` …), keeping four digits. Docs-only and test-only changes don't bump it.
 - The number lives in one place: `<p class="control-no">` in the masthead of `src/index.html`.
-- Version history: `0001` is the release after the processing-time clock (PR #13). `0002` introduced the build step.
+- Version history: `0001` is the release after the processing-time clock (PR #13). `0002` introduced the build step. `0003` is the accessibility pass.
 
 ## Build step
 
@@ -459,6 +459,19 @@ body{{STD_ANY_ENDING}}{{MGT_ANY_ENDING}} .finale { display: block; }
 - **Adding a room or ending:** define its condition in `src/conditions.js`, use the name in the gates and rails, add it to the relevant `…_ANY_ENDING`/`…_ALT` lists, and add it to `ENDINGS` in `tests/helpers.js`.
 - The generated file starts with a comment saying it's generated.
 
+## Accessibility
+
+- **Announcements:** each room's feedback messages and stamps sit together in one `<div class="room-status" role="status">`, a polite live region. Screen readers therefore announce the result of an answer, whether wrong-answer message, completion, alternative disposition or stamp, when it appears.
+- **Proceed links:** every completion message ends with a "Proceed to the next section ↓" link to the next room. Alternative answers link to their ending ("Proceed to your disposition"), and the last room links to the track's ending. Rooms have ids for this (`#room-1` … `#room-5`, `#room-m1` … `#room-m5`). Keyboard and screen-reader users can jump straight to newly revealed content.
+- **Sibling selectors:** because feedback now sits inside the status region, feedback rules test the room with `:has()` (`.room--identity:has(.identity-input:valid) .feedback--good`) instead of using `~` from the input.
+- **Hidden text:** decorative or visual-only text has a screen-reader equivalent. The progress dots are `aria-hidden` (the "n / 5" count carries the information), the clock has a visually hidden "Time in system" label, and redacted case-file entries read as "Not yet filed" instead of a row of block characters. `.visually-hidden` hides text visually while keeping it readable.
+- **Labels:** `aria-label` only goes on elements with a role (landmarks, groups, radio groups, inputs). The Room 4 checkboxes are a `role="group"`.
+- **Withdrawn screen:** it's a `<main>` with an `<h1>`, because it is the whole page once everything else is hidden.
+- **Red alert flash:** two brightness peaks within 1.6 s, so at most two flashes in any second. That's within WCAG 2.3.1 (no more than three flashes per second). With reduced motion it is effectively off. A test checks the keyframes stay within the limit.
+- **Deliberate exception:** the hidden violations are designed to be easy to overlook visually, but they're ordinary `<details>` elements, so keyboard and screen-reader users can reach them like anything else.
+- **Automated checks:** `tests/accessibility.spec.js` runs axe (`@axe-core/playwright`) on the opening screen, mid-game, a normal and an alternative ending with the case file, the final disposition, and the withdrawn screen, in all three browsers. It runs with reduced motion, so text isn't measured mid-fade.
+- **Not yet done:** testing with real screen readers (VoiceOver, NVDA). See the roadmap.
+
 ## Testing
 
 An automated Playwright test suite in `tests/` plays the game in real browsers. GitHub Actions (`.github/workflows/tests.yml`) runs it in Chromium, Firefox and WebKit (Safari's engine) on every pull request and every push to `main`. A failing run uploads an HTML report as an artifact.
@@ -469,6 +482,7 @@ What the suite covers:
 
 | File | Covers |
 |---|---|
+| `accessibility.spec.js` | axe scans of key states, status regions in every room, proceed links and their targets, readable text for the clock and case file, the red-flash limit. |
 | `build.spec.js` | `index.html` is up to date with `src/`, plus the build script's expansion and error handling. |
 | `static.spec.js` | Ground rules checked in the source: no JavaScript, no network loads, no `:has()` inside `:has()`, no `min`/`max`/`step` or number/date inputs, autocorrect off on text answers, the control number, unique one-way radios. |
 | `standard.spec.js` | Standard route, every wrong answer, letter case, un-solving, red alert. |

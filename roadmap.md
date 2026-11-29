@@ -27,12 +27,7 @@ The automated tests run Chromium, Firefox and WebKit headless on Linux. That cov
 - Safari on iPhone and macOS, and Firefox on Android.
 - Phone keyboards with long answers (`3-Q5-1996-REPLACEMENT`, `non-binding`).
 - Printing all seven endings on paper or to PDF.
-- Screen readers and keyboard-only play (see Accessibility pass).
-
-### Accessibility pass
-- Newly revealed rooms aren't announced to screen readers. Try `role="status"` or `aria-live` on completion messages, and test with VoiceOver and NVDA.
-- Add a visible "Continue to the next room" anchor after each completion, so keyboard and screen-reader users can jump straight to the new room.
-- Check that the red-alert flash stays under photosensitivity limits. It currently peaks twice in 1.6 s.
+- Screen readers: play both tracks with VoiceOver (macOS/iOS) and NVDA (Windows), checking that results are announced and the "Proceed" links land on the new room. The accessibility pass (see the build plan) was only checked with automated tools.
 
 ## 2. New content
 

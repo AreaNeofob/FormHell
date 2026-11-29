@@ -48,6 +48,7 @@ Every ending has a print-ready version. Use the browser’s normal print command
 - The clock is two registered `@property` integers animated on `<body>` and shown with counters. It pauses on endings with `animation-play-state`.
 - `@media print` prints whichever ending is unlocked.
 - The favicon is an inline SVG, so the game stays a single file.
+- Room results are announced to screen readers through live regions, and each completion message has a "Proceed" link to the next room. Automated accessibility checks (axe) run with the tests.
 
 ## Files
 
