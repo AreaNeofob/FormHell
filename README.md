@@ -52,9 +52,10 @@ Every ending has a print-ready version. Use the browser’s normal print command
 FormHell/
 ├── index.html      # The complete playable game, including its CSS and favicon
 ├── build-plan.md   # Design plan and implementation decisions
+├── roadmap.md      # Plans and ideas for future development
 └── README.md       # This file
 ```
 
 ## Development
 
-`index.html` is intentionally self-contained. Keep it free of JavaScript and external dependencies. If the game design changes, update `build-plan.md` alongside the implementation.
+`index.html` is intentionally self-contained. Keep it free of JavaScript and external dependencies. If the game design changes, update `build-plan.md` alongside the implementation. Ideas that are not yet built go in `roadmap.md`.

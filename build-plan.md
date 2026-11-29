@@ -318,6 +318,7 @@ Both have a scorecard with Management-specific ratings: `Adequately managed`, `E
 FormHell/
 ├── index.html      # The whole game: markup, embedded CSS and the inline SVG favicon
 ├── build-plan.md   # This document — the source of truth for design and implementation
+├── roadmap.md      # Plans and ideas not yet built; move an item here once it's implemented
 └── README.md       # Player-facing overview
 ```
 
