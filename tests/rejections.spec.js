@@ -4,12 +4,12 @@ const { open, selectTrack, std, mgt, int, reach, countIncrements } = require('./
 
 const ROOMS = [
   // track, room, steps to reach it, wrong options, correct answer, alternative answer, its ending
-  { track: 'standard', room: '#room-2', before: [std.r1], wrong: ['temporal-birth'], correct: 'temporal-before', alt: 'temporal-immediately', ending: 'perpetual', next: '#room-3' },
-  { track: 'standard', room: '#room-3', before: [std.r1, std.r2], wrong: ['contact-family', 'contact-authorities'], correct: 'contact-emergency', alt: 'contact-myself', ending: 'escalation', next: '#room-4' },
+  { track: 'standard', room: '#room-2', before: [std.r1], wrong: ['temporal-birth', 'temporal-fiscal', 'temporal-tomorrow'], correct: 'temporal-before', alt: 'temporal-immediately', ending: 'perpetual', next: '#room-3' },
+  { track: 'standard', room: '#room-3', before: [std.r1, std.r2], wrong: ['contact-family', 'contact-authorities', 'contact-manager', 'contact-hr'], correct: 'contact-emergency', alt: 'contact-myself', ending: 'escalation', next: '#room-4' },
   { track: 'management', room: '#room-m2', before: [mgt.m1], wrong: ['q1', 'q2', 'q3', 'q4'], correct: 'q5', alt: 'q0', ending: 'neverhappened', next: '#room-m3' },
-  { track: 'management', room: '#room-m3', before: [mgt.m1, mgt.m2], wrong: ['m-delegate-hr', 'm-delegate-manager'], correct: 'm-delegate-replacement', alt: 'm-delegate-self', ending: 'selfmanaged', next: '#room-m4' },
-  { track: 'intern', room: '#room-i2', before: [int.i1], wrong: ['i-manager', 'i-self', 'i-interns'], correct: 'i-machine', alt: null, next: '#room-i3' },
-  { track: 'intern', room: '#room-i4', before: [int.i1, int.i2, int.i3], wrong: ['i-yes'], correct: 'i-notyet', alt: 'i-stopped', ending: 'hired', next: '#room-i5' },
+  { track: 'management', room: '#room-m3', before: [mgt.m1, mgt.m2], wrong: ['m-delegate-hr', 'm-delegate-manager', 'm-delegate-legal', 'm-delegate-previous'], correct: 'm-delegate-replacement', alt: 'm-delegate-self', ending: 'selfmanaged', next: '#room-m4' },
+  { track: 'intern', room: '#room-i2', before: [int.i1], wrong: ['i-manager', 'i-self', 'i-interns', 'i-newest', 'i-hr'], correct: 'i-machine', alt: null, next: '#room-i3' },
+  { track: 'intern', room: '#room-i4', before: [int.i1, int.i2, int.i3], wrong: ['i-yes', 'i-dayone', 'i-never'], correct: 'i-notyet', alt: 'i-stopped', ending: 'hired', next: '#room-i5' },
 ];
 const MAIN = { standard: '#compliance', management: '#management', intern: '#intern' };
 
@@ -57,6 +57,26 @@ for (const r of ROOMS) {
     expect(await rejected(page)).toBe(0);
   });
 }
+
+test('every option in a single-answer room looks the same, so the alternative does not stand out', async ({ page }) => {
+  const looks = await page.evaluate(() => [...document.querySelectorAll('.choice-set--single input')].map((i) => {
+    const c = getComputedStyle(i);
+    return [c.appearance, c.width, c.height, c.borderRadius].join(' ');
+  }));
+  expect(looks.length).toBeGreaterThan(40);
+  expect(new Set(looks).size).toBe(1);
+});
+
+test('single-answer rooms have at least five options, and the answer is not always last', async ({ page }) => {
+  const rooms = await page.evaluate(() => [...document.querySelectorAll('.choice-set--single')].map((set) => {
+    const inputs = [...set.querySelectorAll('input')];
+    const last = inputs[inputs.length - 1];
+    return { n: inputs.length, lastIsAnswer: !last.closest('.rejectable') && last.type === 'radio' };
+  }));
+  expect(rooms.length).toBe(8);
+  for (const r of rooms) expect(r.n).toBeGreaterThanOrEqual(5);
+  expect(rooms.filter((r) => r.lastIsAnswer)).toEqual([]);
+});
 
 test('a rejection costs the standard Exemplary rating', async ({ page }) => {
   await std.r1(page);

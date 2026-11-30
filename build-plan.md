@@ -526,7 +526,7 @@ The top-right corner of the opening screen shows `Control No. DEA-0-0-0001` in s
 
 - **Bump it by one in every pull request that changes the game** (`0001` → `0002` …), keeping four digits. Docs-only and test-only changes don't bump it.
 - The number lives in one place: `<p class="control-no">` in the masthead of `src/index.html`.
-- Version history: `0001` is the release after the processing-time clock (PR #13). `0002` introduced the build step. `0003` is the accessibility pass. `0004` adds the Legal track. `0005` removes printing from the endings. `0006` fixes the layout on iPhone Safari. `0007` makes the Legal track harder (Agreement panel, Schedules and amendments). `0008` adds rejected submissions to Legal L1 and L3. `0009` rolls them out to Rooms 2–3 and M2–M3. `0010` adds the Intern track.
+- Version history: `0001` is the release after the processing-time clock (PR #13). `0002` introduced the build step. `0003` is the accessibility pass. `0004` adds the Legal track. `0005` removes printing from the endings. `0006` fixes the layout on iPhone Safari. `0007` makes the Legal track harder (Agreement panel, Schedules and amendments). `0008` adds rejected submissions to Legal L1 and L3. `0009` rolls them out to Rooms 2–3 and M2–M3. `0010` adds the Intern track. `0011` gives every single-answer room five or six options with identical markers.
 
 ## Rejected submissions
 
@@ -534,14 +534,14 @@ The top-right corner of the opening screen shows `Control No. DEA-0-0-0001` in s
 
 | Room | Wrong options (rejectable) | Answer | Alternative (amendable checkbox) |
 |---|---|---|---|
-| Room 2 | 21 August 1996 | Before | Immediately |
-| Room 3 | My family, Local authorities | The emergency | Myself |
+| Room 2 | 21 August 1996, The first day of the fiscal year, Tomorrow | Before | Immediately |
+| Room 3 | My family, Local authorities, My manager, Human Resources | The emergency | Myself |
 | M2 | Q1, Q2, Q3, Q4 | Q5 | Q0 |
-| M3 | Human Resources, Your manager | Your replacement | Yourself |
-| L1 | The Company, Both parties, Nobody | The Applicant | — |
-| L3 | Swedish law, the laws of the Department, the laws of this form | The laws of Schedule A | No law |
-| I2 | Your manager, Yourself, The other interns | The coffee machine | — |
-| I4 | Yes | Not yet | I have stopped asking |
+| M3 | Human Resources, Your manager, Legal, The previous applicant | Your replacement | Yourself |
+| L1 | The Company, Both parties, Nobody, Whoever signs first, The Schedules | The Applicant | — |
+| L3 | Swedish law, the laws of the Department, the laws of this form, International law | The laws of Schedule A | No law |
+| I2 | Your manager, Yourself, The other interns, The newest employee, Human Resources | The coffee machine | — |
+| I4 | Yes, It ended on day one, It never started | Not yet | I have stopped asking |
 
 - **One-way:** each wrong option and each correct answer is its own **lone radio button** with a unique `name`, so once chosen it can never be unchosen, by click or keyboard.
 - **Wrong options** are `.rejectable` labels. Once chosen, they're stamped **REJECTED**: struck through, red, `pointer-events: none`. They stay on file after the room is solved.
@@ -549,6 +549,11 @@ The top-right corner of the opening screen shows `Control No. DEA-0-0-0001` in s
 - **Scoring:** each rejection increments the `rejected` counter (`.rejectable:has(input:checked)`; rejections in the hidden tracks don't count). Every scorecard shows "Rejected submissions: n", and Exemplary requires zero on that track.
 - **Alternative dispositions are never submissions,** so exploring for endings isn't punished. Each is a **checkbox** that can be ticked and unticked freely, even after the correct answer. While ticked, it overrides the answer: the conditions for the normal route require it to be unticked (`STD_12`, `STD_123`, `MGT_12`, `MGT_123`, `LEG_123` in `src/conditions.js`), and the room-local stamps and messages do the same.
 - **Dropdowns became lists** (M2, L3), because a dropdown option can't be made permanent. The game has no `<select>` any more.
+- **Nothing about an option gives it away:**
+  - **Same markers:** these rooms' lists have the class `choice-set--single`, and every input in them (one-way radios and the amendable alternative checkbox alike) is drawn with the same round marker (`appearance: none`). The shape doesn't reveal which option is the alternative.
+  - **At least five options:** every single-answer room has five or six options.
+  - **Mixed order:** the correct answer is never the last option.
+  - **Tests:** `rejections.spec.js` checks all three rules.
 - **Not covered:** the multi-checkbox puzzles (Room 4, L4) and the text rooms. See the roadmap.
 
 ## Build step

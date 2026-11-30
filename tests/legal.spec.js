@@ -27,7 +27,7 @@ test('the Agreement and its Schedules are shown before L1', async ({ page }) => 
 
 // Each room's naive answer (the one before Schedule C's amendments) must now be wrong.
 test('L1: the Company was struck out of clause 4 by amendment C1', async ({ page }) => {
-  for (const id of ['company', 'both', 'nobody']) {
+  for (const id of ['company', 'both', 'nobody', 'signsfirst', 'schedules']) {
     await page.check(`#l-${id}`);
     await expect(page.locator(`.feedback--${id}`)).toBeVisible();
     await expect(page.locator('#room-l2')).toBeHidden();
@@ -49,7 +49,7 @@ test('L2: only the amended name is accepted', async ({ page }) => {
 
 test('L3: "this form" and other jurisdictions are wrong', async ({ page }) => {
   await leg.l1(page); await leg.l2(page);
-  for (const v of ['form', 'sweden', 'department']) {
+  for (const v of ['form', 'sweden', 'department', 'international']) {
     await page.check(`#lq-${v}`);
     await expect(page.locator('#room-l3 .feedback--bad')).toBeVisible();
     await expect(page.locator('#room-l4')).toBeHidden();

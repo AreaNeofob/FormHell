@@ -223,8 +223,12 @@
     }
     /* Wrong-answer messages for choice rooms */
     .room--temporal:not(:has(#temporal-before:checked, #temporal-immediately:checked)):has(#temporal-birth:checked) .feedback--birth,
+    .room--temporal:not(:has(#temporal-before:checked, #temporal-immediately:checked)):has(#temporal-fiscal:checked) .feedback--fiscal,
+    .room--temporal:not(:has(#temporal-before:checked, #temporal-immediately:checked)):has(#temporal-tomorrow:checked) .feedback--tomorrow,
     .room--emergency:not(:has(#contact-emergency:checked, #contact-myself:checked)):has(#contact-family:checked) .feedback--family,
     .room--emergency:not(:has(#contact-emergency:checked, #contact-myself:checked)):has(#contact-authorities:checked) .feedback--authorities,
+    .room--emergency:not(:has(#contact-emergency:checked, #contact-myself:checked)):has(#contact-manager:checked) .feedback--manager,
+    .room--emergency:not(:has(#contact-emergency:checked, #contact-myself:checked)):has(#contact-hr:checked) .feedback--hr,
     .room--consent:has(#read:checked, #understand:checked, #agree:checked, #waive:checked):not(:has(#read:checked):has(#understand:checked):has(#agree:checked):has(#terms:checked):has(#waive:checked):has(#nonbinding:checked)) .feedback--bad,
     .room--exit:has(input:invalid:not(:placeholder-shown)) .feedback--bad,
     .room--code:has(.answer:invalid:not(:placeholder-shown)) .feedback--bad { display: block; animation: alarm .18s linear; }
@@ -236,7 +240,11 @@
     .room--emergency:has(#contact-authorities:checked) fieldset,
     .room--delegation:has(#m-delegate-manager:checked) fieldset { animation: jitter-2 .42s ease-out; }
     .room--consent:has(#read:checked, #understand:checked, #agree:checked, #waive:checked):not(:has(#read:checked):has(#understand:checked):has(#agree:checked):has(#terms:checked):has(#waive:checked):has(#nonbinding:checked)) fieldset,
-    .room--budget:has(.rejectable input:checked) fieldset { animation: jitter-3 .42s ease-out; }
+    .room--budget:has(.rejectable input:checked) fieldset,
+    .room--temporal:has(#temporal-fiscal:checked, #temporal-tomorrow:checked) fieldset,
+    .room--emergency:has(#contact-manager:checked, #contact-hr:checked) fieldset,
+    .room--delegation:has(#m-delegate-legal:checked, #m-delegate-previous:checked) fieldset,
+    .room--definitions:has(#l-signsfirst:checked, #l-schedules:checked) fieldset { animation: jitter-3 .42s ease-out; }
 
     /* Red alert after Room 3: a full-screen flash that plays once each time the condition starts to hold. */
     body::after { content: ""; position: fixed; z-index: 50; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(circle at 50% 40%, rgb(242 88 75 / .55), rgb(120 12 8 / .9)); }
@@ -466,12 +474,24 @@
     */
     .submissions-note { margin: .2rem 0 .8rem; color: #6b3b35; font: 700 .72rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .08em; text-transform: uppercase; }
     .choice-set .rejectable:has(input:checked) { border-color: var(--red); color: #574c47; background: #efe2dc; text-decoration: line-through; pointer-events: none; }
-    .choice-set .rejectable input:checked { accent-color: var(--red); }
+    /*
+      Single-answer choice rooms mix one-way radios with an amendable checkbox (the alternative answer).
+      Every marker is drawn the same, so the shape doesn't reveal which option is the alternative.
+    */
+    .choice-set--single input { appearance: none; flex: none; width: 1.15rem; height: 1.15rem; margin: 0; border: 2px solid #4a514c; border-radius: 50%; background: #fffef7; display: inline-grid; place-content: center; vertical-align: -.2em; margin-right: .2rem; cursor: pointer; }
+    .choice-set--single input::before { content: ""; width: .55rem; height: .55rem; border-radius: 50%; background: transparent; }
+    .choice-set--single input:checked { border-color: #2f6b3a; }
+    .choice-set--single input:checked::before { background: #2f6b3a; }
+    .choice-set--single input:focus-visible { outline: 3px solid #1975a3; outline-offset: 2px; }
+    .choice-set--single .rejectable input:checked { border-color: var(--red); }
+    .choice-set--single .rejectable input:checked::before { background: var(--red); }
     .choice-set .rejectable:has(input:checked)::after { content: "Rejected"; display: inline-block; margin-left: .6rem; padding: .05rem .4rem; border: 2px solid var(--red); color: #a7332d; font: 800 .66rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .12em; text-decoration: none; text-transform: uppercase; transform: rotate(-3deg); }
     .rejectable:has(input:checked) { counter-increment: rejected; }
     .room--definitions:not(:has(#l-applicant:checked)):has(#l-company:checked) .feedback--company,
     .room--definitions:not(:has(#l-applicant:checked)):has(#l-both:checked) .feedback--both,
     .room--definitions:not(:has(#l-applicant:checked)):has(#l-nobody:checked) .feedback--nobody,
+    .room--definitions:not(:has(#l-applicant:checked)):has(#l-signsfirst:checked) .feedback--signsfirst,
+    .room--definitions:not(:has(#l-applicant:checked)):has(#l-schedules:checked) .feedback--schedules,
     .room--signature:has(.answer:invalid:not(:placeholder-shown)) .feedback--bad,
     .room--law:has(.rejectable input:checked):not(:has(#lq-schedule:checked)):not(:has(#lq-none:checked)) .feedback--bad,
     .room--survival:has(#l-c5:checked, #l-c15:checked) .feedback--bad,
@@ -681,7 +701,7 @@
 </head>
 <body>
   <header class="shell masthead">
-    <p class="control-no">Control No. DEA-0-0-0010</p>
+    <p class="control-no">Control No. DEA-0-0-0011</p>
     <p class="eyebrow">Department of Existential Administration · Form 0-0</p>
     <h1>FORM<br>HELL</h1>
     <p class="tagline">There is no cancel button.</p>
@@ -755,10 +775,12 @@
             </details>
           </div>
           <p class="submissions-note">Submissions are final. Each answer is a separate submission and stays on file.</p>
-          <div class="choice-set" role="group" aria-label="Date you began working here">
+          <div class="choice-set choice-set--single" role="group" aria-label="Date you began working here">
+            <label class="rejectable"><input id="temporal-fiscal" type="radio" name="temporal-fiscal" autocomplete="off"> The first day of the fiscal year</label>
+            <label><input id="temporal-before" type="radio" name="temporal-before" autocomplete="off"> Before</label>
             <label class="rejectable"><input id="temporal-birth" type="radio" name="temporal-birth" autocomplete="off"> 21 August 1996</label>
             <label><input id="temporal-immediately" type="checkbox" autocomplete="off"> Immediately</label>
-            <label><input id="temporal-before" type="radio" name="temporal-before" autocomplete="off"> Before</label>
+            <label class="rejectable"><input id="temporal-tomorrow" type="radio" name="temporal-tomorrow" autocomplete="off"> Tomorrow</label>
           </div>
           <div class="hint">
             <label class="hint-request"><input type="radio" name="hint-1" autocomplete="off"> Request assistance</label>
@@ -767,6 +789,8 @@
           </div>
           <div class="room-status" role="status">
             <p class="feedback feedback--bad feedback--birth">That is the date you began existing. Employment began earlier.</p>
+            <p class="feedback feedback--bad feedback--fiscal">The fiscal year began after you did. Finance has checked.</p>
+            <p class="feedback feedback--bad feedback--tomorrow">Tomorrow has not been approved yet.</p>
             <p class="feedback feedback--secret">Commencement confirmed as immediate. Orientation will therefore never end. <a class="continue" href="#perpetual">Proceed to your disposition</a></p>
             <p class="feedback feedback--good">Thank you. Seniority has been adjusted retroactively. <a class="continue" href="#room-3">Proceed to the next section</a></p>
             <p class="stamp">Temporal status aligned</p>
@@ -792,15 +816,19 @@
             <p>Emergencies are autonomous corporate stakeholders and must be informed of any change to their operational environment.</p>
           </details>
           <p class="submissions-note">Submissions are final. Each answer is a separate submission and stays on file.</p>
-          <div class="choice-set" role="group" aria-label="Emergency contact">
+          <div class="choice-set choice-set--single" role="group" aria-label="Emergency contact">
             <label class="rejectable"><input id="contact-family" type="radio" name="emergency-family" autocomplete="off"> My family</label>
+            <label class="rejectable"><input id="contact-manager" type="radio" name="emergency-manager" autocomplete="off"> My manager</label>
+            <label><input id="contact-emergency" type="radio" name="emergency-emergency" autocomplete="off"> The emergency</label>
             <label class="rejectable"><input id="contact-authorities" type="radio" name="emergency-authorities" autocomplete="off"> Local authorities</label>
             <label><input id="contact-myself" type="checkbox" autocomplete="off"> Myself</label>
-            <label><input id="contact-emergency" type="radio" name="emergency-emergency" autocomplete="off"> The emergency</label>
+            <label class="rejectable"><input id="contact-hr" type="radio" name="emergency-hr" autocomplete="off"> Human Resources</label>
           </div>
           <div class="room-status" role="status">
             <p class="feedback feedback--bad feedback--family">Your family has been notified that they are not an emergency. They took it well.</p>
             <p class="feedback feedback--bad feedback--authorities">Local authorities have no jurisdiction here. Nobody does.</p>
+            <p class="feedback feedback--bad feedback--manager">Your manager has been notified. They have asked not to be notified again.</p>
+            <p class="feedback feedback--bad feedback--hr">Human Resources is not a person. Notifications to it are filed, not read.</p>
             <p class="feedback feedback--secret">Contact registered. You will be notified of yourself. <a class="continue" href="#escalation">Proceed to your disposition</a></p>
             <p class="feedback feedback--good">Emergency notified. It appreciates the courtesy. <a class="continue" href="#room-4">Proceed to the next section</a></p>
             <p class="stamp">Incident escalated</p>
@@ -1024,13 +1052,13 @@
             <p>Quarters 1 through 4 are fully allocated, including retroactively. Unbudgeted departures roll into the next available quarter. Quarter 0 is reserved for things that never happened.</p>
           </details>
           <p class="submissions-note">Submissions are final. Each answer is a separate submission and stays on file.</p>
-          <div class="choice-set" role="group" aria-label="Budget quarter">
+          <div class="choice-set choice-set--single" role="group" aria-label="Budget quarter">
+            <label class="rejectable"><input id="q3" type="radio" name="quarter-q3" autocomplete="off"> Q3</label>
             <label><input id="q0" type="checkbox" autocomplete="off"> Q0</label>
             <label class="rejectable"><input id="q1" type="radio" name="quarter-q1" autocomplete="off"> Q1</label>
-            <label class="rejectable"><input id="q2" type="radio" name="quarter-q2" autocomplete="off"> Q2</label>
-            <label class="rejectable"><input id="q3" type="radio" name="quarter-q3" autocomplete="off"> Q3</label>
-            <label class="rejectable"><input id="q4" type="radio" name="quarter-q4" autocomplete="off"> Q4</label>
             <label><input id="q5" type="radio" name="quarter-q5" autocomplete="off"> Q5</label>
+            <label class="rejectable"><input id="q4" type="radio" name="quarter-q4" autocomplete="off"> Q4</label>
+            <label class="rejectable"><input id="q2" type="radio" name="quarter-q2" autocomplete="off"> Q2</label>
           </div>
           <div class="hint">
             <label class="hint-request"><input type="radio" name="hint-4" autocomplete="off"> Request assistance</label>
@@ -1058,11 +1086,13 @@
             <p>Tasks may be delegated only to a direct report. When several direct reports are eligible, the task goes to the one with the least seniority.</p>
           </details>
           <p class="submissions-note">Submissions are final. Each answer is a separate submission and stays on file.</p>
-          <div class="choice-set" role="group" aria-label="Delegate your departure to">
+          <div class="choice-set choice-set--single" role="group" aria-label="Delegate your departure to">
             <label class="rejectable"><input id="m-delegate-hr" type="radio" name="delegate-hr" autocomplete="off"> Human Resources</label>
-            <label class="rejectable"><input id="m-delegate-manager" type="radio" name="delegate-manager" autocomplete="off"> Your manager</label>
-            <label><input id="m-delegate-self" type="checkbox" autocomplete="off"> Yourself</label>
             <label><input id="m-delegate-replacement" type="radio" name="delegate-replacement" autocomplete="off"> Your replacement</label>
+            <label class="rejectable"><input id="m-delegate-legal" type="radio" name="delegate-legal" autocomplete="off"> Legal</label>
+            <label><input id="m-delegate-self" type="checkbox" autocomplete="off"> Yourself</label>
+            <label class="rejectable"><input id="m-delegate-manager" type="radio" name="delegate-manager" autocomplete="off"> Your manager</label>
+            <label class="rejectable"><input id="m-delegate-previous" type="radio" name="delegate-previous" autocomplete="off"> The previous applicant</label>
           </div>
           <div class="room-status" role="status">
             <p class="feedback feedback--bad">Delegation upward detected. Upward delegation is called “asking for help” and is not supported.</p>
@@ -1255,16 +1285,20 @@
             </details>
           </div>
           <p class="submissions-note">Submissions are final. Each answer is a separate submission and stays on file.</p>
-          <div class="choice-set" role="group" aria-label="Who may terminate this Agreement">
-            <label><input id="l-applicant" type="radio" name="terminate-applicant" autocomplete="off"> The Applicant</label>
+          <div class="choice-set choice-set--single" role="group" aria-label="Who may terminate this Agreement">
             <label class="rejectable"><input id="l-company" type="radio" name="terminate-company" autocomplete="off"> The Company</label>
+            <label class="rejectable"><input id="l-signsfirst" type="radio" name="terminate-signsfirst" autocomplete="off"> Whoever signs first</label>
             <label class="rejectable"><input id="l-both" type="radio" name="terminate-both" autocomplete="off"> Both parties</label>
+            <label><input id="l-applicant" type="radio" name="terminate-applicant" autocomplete="off"> The Applicant</label>
             <label class="rejectable"><input id="l-nobody" type="radio" name="terminate-nobody" autocomplete="off"> Nobody</label>
+            <label class="rejectable"><input id="l-schedules" type="radio" name="terminate-schedules" autocomplete="off"> The Schedules</label>
           </div>
           <div class="room-status" role="status">
             <p class="feedback feedback--bad feedback--company">The Company thanks you for your confidence. It is misplaced.</p>
             <p class="feedback feedback--bad feedback--both">Both parties cannot do anything together. They have never met.</p>
             <p class="feedback feedback--bad feedback--nobody">Somebody may. The Agreement is quite clear, eventually.</p>
+            <p class="feedback feedback--bad feedback--signsfirst">Signing order has no effect on termination. It only affects who is blamed.</p>
+            <p class="feedback feedback--bad feedback--schedules">The Schedules may amend things. They may not leave.</p>
             <p class="feedback feedback--good">Correct. As amended, you may terminate this Agreement at any time. It is the only thing you may do at any time. <a class="continue" href="#room-l2">Proceed to the next section</a></p>
             <p class="stamp">Terms defined</p>
           </div>
@@ -1301,12 +1335,13 @@
           <p class="prompt">Submit the law that governs this Agreement.</p>
           <p class="policy"><strong>Clause 11 — Governing law.</strong> This Agreement is governed by the laws of the place where it is read.<br><strong>Clause 12.</strong> If this Agreement is found to be governed by no law, it shall be governed by this clause.</p>
           <p class="submissions-note">Submissions are final. Each answer is a separate submission and stays on file.</p>
-          <div class="choice-set" role="group" aria-label="Governing law">
-            <label class="rejectable"><input id="lq-sweden" type="radio" name="law-sweden" autocomplete="off"> Swedish law</label>
-            <label class="rejectable"><input id="lq-department" type="radio" name="law-department" autocomplete="off"> The laws of the Department</label>
+          <div class="choice-set choice-set--single" role="group" aria-label="Governing law">
             <label class="rejectable"><input id="lq-form" type="radio" name="law-form" autocomplete="off"> The laws of this form</label>
-            <label><input id="lq-schedule" type="radio" name="law-schedule" autocomplete="off"> The laws of Schedule A</label>
             <label><input id="lq-none" type="checkbox" autocomplete="off"> No law</label>
+            <label class="rejectable"><input id="lq-sweden" type="radio" name="law-sweden" autocomplete="off"> Swedish law</label>
+            <label><input id="lq-schedule" type="radio" name="law-schedule" autocomplete="off"> The laws of Schedule A</label>
+            <label class="rejectable"><input id="lq-department" type="radio" name="law-department" autocomplete="off"> The laws of the Department</label>
+            <label class="rejectable"><input id="lq-international" type="radio" name="law-international" autocomplete="off"> International law</label>
           </div>
           <div class="hint">
             <label class="hint-request"><input type="radio" name="hint-8" autocomplete="off"> Request assistance</label>
@@ -1511,11 +1546,13 @@
           <p class="orientation"><strong>Orientation note.</strong> In choice rooms, submissions are final. A wrong answer is stamped REJECTED and stays on your scorecard, so read before you click.</p>
           <p class="policy"><strong>Handbook, section 4.</strong> Coffee is served in order of seniority, most senior first. The most senior member of staff present is the coffee machine, which has been here since 1987.</p>
           <p class="submissions-note">Submissions are final. Each answer is a separate submission and stays on file.</p>
-          <div class="choice-set" role="group" aria-label="Who gets the first coffee">
+          <div class="choice-set choice-set--single" role="group" aria-label="Who gets the first coffee">
             <label class="rejectable"><input id="i-manager" type="radio" name="coffee-manager" autocomplete="off"> Your manager</label>
+            <label class="rejectable"><input id="i-newest" type="radio" name="coffee-newest" autocomplete="off"> The newest employee</label>
+            <label><input id="i-machine" type="radio" name="coffee-machine" autocomplete="off"> The coffee machine</label>
             <label class="rejectable"><input id="i-self" type="radio" name="coffee-self" autocomplete="off"> Yourself</label>
             <label class="rejectable"><input id="i-interns" type="radio" name="coffee-interns" autocomplete="off"> The other interns</label>
-            <label><input id="i-machine" type="radio" name="coffee-machine" autocomplete="off"> The coffee machine</label>
+            <label class="rejectable"><input id="i-hr" type="radio" name="coffee-hr" autocomplete="off"> Human Resources</label>
           </div>
           <div class="hint">
             <label class="hint-request"><input type="radio" name="hint-11" autocomplete="off"> Request assistance</label>
@@ -1568,10 +1605,12 @@
           <p class="orientation"><strong>Orientation note.</strong> Some answers are not wrong, just unusual. They lead to an alternative disposition, an ending of their own. Those answers are never penalised and can always be taken back. Try both.</p>
           <p class="policy"><strong>Handbook, section 9.</strong> Probation lasts until the intern stops asking whether it has ended. Until then, the answer is “not yet”.</p>
           <p class="submissions-note">Submissions are final. Each answer is a separate submission and stays on file.</p>
-          <div class="choice-set" role="group" aria-label="Status of your probation">
+          <div class="choice-set choice-set--single" role="group" aria-label="Status of your probation">
             <label class="rejectable"><input id="i-yes" type="radio" name="probation-yes" autocomplete="off"> Yes</label>
-            <label><input id="i-notyet" type="radio" name="probation-notyet" autocomplete="off"> Not yet</label>
             <label><input id="i-stopped" type="checkbox" autocomplete="off"> I have stopped asking</label>
+            <label class="rejectable"><input id="i-dayone" type="radio" name="probation-dayone" autocomplete="off"> It ended on day one</label>
+            <label><input id="i-notyet" type="radio" name="probation-notyet" autocomplete="off"> Not yet</label>
+            <label class="rejectable"><input id="i-never" type="radio" name="probation-never" autocomplete="off"> It never started</label>
           </div>
           <div class="room-status" role="status">
             <p class="feedback feedback--bad">Rejected and filed. Asking makes it longer.</p>
