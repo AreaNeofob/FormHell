@@ -481,11 +481,25 @@ Every ending, normal or alternative, has a **File this disposition** button. Pre
 
 Implementation notes:
 
-- Each File button is a lone radio button (`#file-approved`, `#file-assumed`, `#file-perpetual`, `#file-escalation`, `#file-severance`, `#file-selfmanaged`, `#file-neverhappened`). A filed ending stays filed when the player amends answers and the ending itself is hidden again, which is what lets the case file collect endings from different runs within one visit.
+- Each File button is a lone radio button, `#file-<ending>` (`#file-approved`, `#file-oriented` and so on). A filed ending stays filed when the player amends answers and the ending itself is hidden again, which is what lets the case file collect endings from different runs within one visit.
 - The case file's list items are always displayed, so they can carry `counter-increment: filed` when `body:has(#file-…:checked)`. Don't put the counter on the File radios themselves: they sit inside endings that may be `display: none`, and hidden elements don't increment counters.
+- Like the File buttons, every ending has a lone "Claim commendation" radio (`#claim-<ending>`), described under Commendations below.
 - The secret rails, the finale gate and the "both alternatives" line use the `…_ALT` and `…_ANY_ENDING` conditions of each track (see Build step). These are `:is()` lists of the individual endings' conditions.
 
-## Processing-time clock
+### Commendations
+
+A track finished **flawlessly** earns a commendation. Flawless is the same rule as the "Exemplary" rating: no assistance requested, no policy violation confessed (the masthead violation counts against every track) and no rejected submission on that track.
+
+- Each ending has a stamp, "Commended · No assistance · No violations · No rejections", and a one-way **Claim commendation** button. Both show only while the track is flawless.
+- Claiming stamps the ending "Commendation claimed" and makes the case file appear, even if nothing has been filed yet. A claim is permanent for the visit: a later hint or violation doesn't take it back, and the stamp stays on that ending.
+- The case file has a **Commendations** list, one row per track in card order (Intern, Standard, Management, Legal), each "Commended" or "Not commended". It counts "n / 4 tracks commended". Claiming two endings on the same track counts once. When all four are commended, it adds "Commended on every track. You have been made an example of, in the good sense…".
+- Text answers aren't part of the rule. CSS can't tell a typo from a word that's still being typed, and it can't remember that a field was once wrong, so a commendation can't depend on typing.
+
+Implementation notes:
+
+- Each claim is a lone radio, `#claim-<ending>`, inside `.commendation`. The commendation is shown with `body:not(:has(<track's flaws>)) #<track> .commendation` or `.commendation:has(input:checked)`, which keeps a claimed one visible.
+- As with the filed counter, `counter-increment: commended` sits on the always-displayed case-file rows (`.comm--intern` and so on), triggered by `body:has(#claim-…:checked)` for any of that track's endings.
+
 
 A clock counts the player's time in the form ("Time in system", `MM:SS`). It shows in three places:
 
@@ -526,7 +540,7 @@ The top-right corner of the opening screen shows `Control No. DEA-0-0-0001` in s
 
 - **Bump it by one in every pull request that changes the game** (`0001` → `0002` …), keeping four digits. Docs-only and test-only changes don't bump it.
 - The number lives in one place: `<p class="control-no">` in the masthead of `src/index.html`.
-- Version history: `0001` is the release after the processing-time clock (PR #13). `0002` introduced the build step. `0003` is the accessibility pass. `0004` adds the Legal track. `0005` removes printing from the endings. `0006` fixes the layout on iPhone Safari. `0007` makes the Legal track harder (Agreement panel, Schedules and amendments). `0008` adds rejected submissions to Legal L1 and L3. `0009` rolls them out to Rooms 2–3 and M2–M3. `0010` adds the Intern track. `0011` gives every single-answer room five or six options with identical markers. `0012` orders the case file like the track cards.
+- Version history: `0001` is the release after the processing-time clock (PR #13). `0002` introduced the build step. `0003` is the accessibility pass. `0004` adds the Legal track. `0005` removes printing from the endings. `0006` fixes the layout on iPhone Safari. `0007` makes the Legal track harder (Agreement panel, Schedules and amendments). `0008` adds rejected submissions to Legal L1 and L3. `0009` rolls them out to Rooms 2–3 and M2–M3. `0010` adds the Intern track. `0011` gives every single-answer room five or six options with identical markers. `0012` orders the case file like the track cards. `0013` adds commendations for flawless tracks.
 
 ## Rejected submissions
 
@@ -597,17 +611,18 @@ What the suite covers:
 
 | File | Covers |
 |---|---|
-| `accessibility.spec.js` | axe scans of key states, status regions in every room, proceed links and their targets, readable text for the clock and case file, the red-flash limit. |
+| `accessibility.spec.js` | axe scans of key states (including a claimed commendation), status regions in every room, proceed links and their targets, readable text for the clock and case file, the red-flash limit. |
 | `build.spec.js` | `index.html` is up to date with `src/`, plus the build script's expansion and error handling. |
-| `static.spec.js` | Ground rules checked in the source: no JavaScript, no network loads, no `:has()` inside `:has()`, no `min`/`max`/`step` or number/date inputs, autocorrect off on text answers, the control number, unique one-way radios. |
+| `static.spec.js` | Ground rules checked in the source: no JavaScript, no network loads, no `:has()` inside `:has()`, no `min`/`max`/`step` or number/date inputs, autocorrect off on text answers, the control number, unique one-way radios (hints, filing, commendation claims, cancel). |
 | `standard.spec.js` | Standard route, every wrong answer, letter case, un-solving, red alert. |
 | `management.spec.js` | Management route, every wrong answer, M4 date formats, arrow keys, un-solving. |
-| `dispositions.spec.js` | All ten endings (rail, scorecard), alternative answers, amending, the case file. |
+| `dispositions.spec.js` | All twelve endings (rail, scorecard), alternative answers, amending, the case file. |
 | `layout.spec.js` | At iPhone width (390 px): nothing is wider than the screen on the opening screen or on any track and its ending; the case file follows an ending without a large gap; the loading percentage reaches 99. |
 | `rejections.spec.js` | Rejected submissions in Rooms 2–3 and M2–M3: permanent, counted, messages hide once solved; each alternative is free and can be taken back either way; Exemplary lost; hidden tracks not counted. |
 | `intern.spec.js` | Intern route, orientation notes, wrong answers, the alternative ending, ratings. (Its rejected submissions are in `rejections.spec.js`.) |
 | `legal.spec.js` | Legal route, the Agreement, every naive and wrong answer, accepted spellings, un-solving, rejected submissions (permanent, counted, cost Exemplary; "No law" stays free), the clock on a legal ending. |
 | `scoring.spec.js` | Hints (click and keyboard), violations, ratings per track, hidden-track counting. |
+| `commendations.spec.js` | The commendation stamp and claim on a flawless track; a hint, rejection or violation rules it out; claims are permanent, per track, counted once per track, listed in card order, and all four complete the set. |
 | `finale.spec.js` | Final disposition for all 12 ending combinations, the both-alternatives line, un-solving, Cancel. |
 | `clock.spec.js` | Clock runs, freezes, resumes on amend and track switch, `MM:SS`, reduced motion. |
 | `tracks.spec.js` | Track switching, kept answers, red-alert replay, control number. |

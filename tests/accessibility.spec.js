@@ -37,6 +37,13 @@ test.describe('axe finds no violations', () => {
     await expectNoViolations(page);
   });
 
+  test('flawless ending with a claimed commendation', async ({ page }) => {
+    await reach(page, 'oriented');
+    await expectNoViolations(page);
+    await page.locator('#oriented .claim-commendation').click();
+    await expectNoViolations(page);
+  });
+
   test('alternative ending', async ({ page }) => {
     await reach(page, 'perpetual');
     await expectNoViolations(page);

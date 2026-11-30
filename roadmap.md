@@ -53,7 +53,7 @@ Notes for adding a track:
 ### More hidden content
 - Easter-egg answers with their own feedback. For example, typing `CANCEL` in Room 1 could get "Cancellation is not a name. Yet." (a second `pattern`-matched input state).
 - A fourth hidden violation per track, or one that only appears after another has been confessed.
-- Extend the case file with achievements beyond endings: every violation confessed, finishing with no assistance, all tracks under par time. Like the case file, it would only last for the current visit.
+- Extend the case file with more achievements: every violation confessed, all tracks under par time. (Commendations for a flawless track are built.) Like the case file, they would only last for the current visit.
 
 ### Making the Legal track harder still
 The Legal track was reworked around cross-references and amendments (see the build plan). Further ideas, roughly in order:
@@ -91,7 +91,7 @@ Rejected alternatives:
 - **`localStorage`:** needs JavaScript.
 
 ### Departmental objectives
-List challenge goals on the opening screen so players know what to replay for: finish with no assistance, confess every violation, file all twelve dispositions, finish the three main tracks under par time. The scorecards and case file already detect most of these (par time needs the "Par times" idea above).
+List challenge goals on the opening screen so players know what to replay for: confess every violation, file all twelve dispositions, finish the three main tracks under par time. The scorecards and case file already detect most of these (par time needs the "Par times" idea above). Finishing a track flawlessly is already rewarded with a commendation.
 
 ### New Game+ ("Reapply")
 After Cancel, a "Reapply" link opens a second version where the form recognises the player ("Welcome back, UNASSIGNED") and twists old answers (Room 1 now wants `PREVIOUSLY UNASSIGNED`). It needs a second HTML file, which bends the one-file rule.
