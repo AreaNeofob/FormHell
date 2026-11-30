@@ -475,7 +475,7 @@ Every alternative ending:
 
 Every ending, normal or alternative, has a **File this disposition** button. Pressing it stamps the ending "Disposition filed" and adds it to the **case file**, a panel below the tracks that appears once anything has been filed:
 
-- It lists all twelve dispositions. Unfiled ones are redacted (`██████████████`), so players can see how many remain without learning what they are.
+- It lists all twelve dispositions, grouped by track in the same order as the opening screen (Intern, Standard, Management, Legal), normal ending first. A test keeps the two orders in step. Unfiled ones are redacted (`██████████████`), so players can see how many remain without learning what they are.
 - It counts "n / 12 dispositions filed". When all twelve are filed, it adds "Case file complete. The Department has nothing left to learn about you, which it finds suspicious."
 - It says it's kept for the current visit only, which is true: a reload clears it, because no data is saved.
 
@@ -526,7 +526,7 @@ The top-right corner of the opening screen shows `Control No. DEA-0-0-0001` in s
 
 - **Bump it by one in every pull request that changes the game** (`0001` → `0002` …), keeping four digits. Docs-only and test-only changes don't bump it.
 - The number lives in one place: `<p class="control-no">` in the masthead of `src/index.html`.
-- Version history: `0001` is the release after the processing-time clock (PR #13). `0002` introduced the build step. `0003` is the accessibility pass. `0004` adds the Legal track. `0005` removes printing from the endings. `0006` fixes the layout on iPhone Safari. `0007` makes the Legal track harder (Agreement panel, Schedules and amendments). `0008` adds rejected submissions to Legal L1 and L3. `0009` rolls them out to Rooms 2–3 and M2–M3. `0010` adds the Intern track. `0011` gives every single-answer room five or six options with identical markers.
+- Version history: `0001` is the release after the processing-time clock (PR #13). `0002` introduced the build step. `0003` is the accessibility pass. `0004` adds the Legal track. `0005` removes printing from the endings. `0006` fixes the layout on iPhone Safari. `0007` makes the Legal track harder (Agreement panel, Schedules and amendments). `0008` adds rejected submissions to Legal L1 and L3. `0009` rolls them out to Rooms 2–3 and M2–M3. `0010` adds the Intern track. `0011` gives every single-answer room five or six options with identical markers. `0012` orders the case file like the track cards.
 
 ## Rejected submissions
 
