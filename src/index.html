@@ -142,9 +142,7 @@
     @keyframes jitter-2 { 0%, 100% { transform: translateX(0); } 15% { transform: translateX(-7px) rotate(-.4deg); } 35% { transform: translateX(6px) rotate(.3deg); } 55% { transform: translateX(-4px); } 75% { transform: translateX(2px); } }
     @keyframes jitter-3 { 0%, 100% { transform: translateX(0); } 15% { transform: translateX(-7px) rotate(-.4deg); } 35% { transform: translateX(6px) rotate(.3deg); } 55% { transform: translateX(-4px); } 75% { transform: translateX(2px); } }
     @keyframes redalert { 0% { opacity: 0; } 8% { opacity: .42; } 22% { opacity: .08; } 36% { opacity: .34; } 100% { opacity: 0; } }
-    @property --pct { syntax: "<integer>"; inherits: true; initial-value: 0; }
     @keyframes load { from { width: 0; } to { width: 99%; } }
-    @keyframes load-pct { from { --pct: 0; } to { --pct: 99; } }
     @keyframes stall { 50% { opacity: .55; } }
     @keyframes thump { from { opacity: 0; transform: scale(1.15) rotate(-2deg); } to { opacity: 1; transform: scale(1) rotate(-2deg); } }
 
@@ -246,7 +244,7 @@
     /* Almost-complete loading bar */
     .loading { max-width: 30rem; }
     .loading-label { margin: 0 0 .35rem; color: var(--muted); font: .72rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .1em; text-transform: uppercase; }
-    .loading-label::after { content: " … " counter(pct) "%"; counter-reset: pct var(--pct); color: var(--amber); }
+    .loading-label::after { content: " … 99%"; color: var(--amber); } /* fixed: Safari won't repaint an animated counter here */
     .loading-bar { height: .45rem; border: 1px solid var(--line); }
     .loading-bar::after { content: ""; display: block; height: 100%; width: 0; background: var(--amber); animation: load 7s cubic-bezier(.1, .9, .2, 1) forwards, stall 1.4s 7s ease-in-out infinite; }
 
@@ -593,8 +591,7 @@
     @property --clock-s { syntax: "<integer>"; inherits: true; initial-value: 0; }
     @keyframes clock-s { from { --clock-s: 0; } to { --clock-s: 60; } }
     @keyframes clock-m { from { --clock-m: 0; } to { --clock-m: 99; } }
-    /* load-pct (the loading bar's percentage) shares this pattern: Safari only repaints counters for properties animated on <body>. */
-    body { animation: clock-s 60s steps(60, end) infinite, clock-m 5940s steps(99, end) forwards, load-pct 7s cubic-bezier(.1, .9, .2, 1) forwards; }
+    body { animation: clock-s 60s steps(60, end) infinite, clock-m 5940s steps(99, end) forwards; }
     body:has(#mode-standard:checked){{STD_ANY_ENDING}},
     body:has(#mode-management:checked){{MGT_ANY_ENDING}},
     body:has(#mode-legal:checked){{LEG_ANY_ENDING}} { animation-play-state: paused; }
@@ -619,7 +616,7 @@
 
     @media (max-width: 520px) { .progress { padding-inline: .2rem; } .progress-label { font-size: .58rem; } }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
-    @media (prefers-reduced-motion: reduce) { body { animation-duration: 60s, 5940s, .01ms !important; } }
+    @media (prefers-reduced-motion: reduce) { body { animation-duration: 60s, 5940s !important; } }
   </style>
 </head>
 <body>

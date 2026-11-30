@@ -48,11 +48,16 @@ test('the case file follows the ending without a large gap', async ({ page }) =>
   expect(gap).toBeLessThanOrEqual(64);
 });
 
-test('the loading percentage counts up to 99', async ({ page }) => {
-  // The percentage is a counter on an inherited, animated property (as with the clock, which Safari repaints).
-  await page.evaluate(() => document.body.getAnimations().filter((a) => a.animationName === 'load-pct').forEach((a) => a.finish()));
-  // Read it from the label element: its ::after inherits the value, and WebKit doesn't report
-  // inherited custom properties through getComputedStyle(…, '::after').
-  const pct = await page.evaluate(() => getComputedStyle(document.querySelector('.loading-label')).getPropertyValue('--pct').trim());
-  expect(pct).toBe('99');
+test('the loading bar stalls at 99%', async ({ page }) => {
+  // The percentage is fixed text: WebKit never applied an animated counter there (it stayed at 0%).
+  const label = await page.evaluate(() => getComputedStyle(document.querySelector('.loading-label'), '::after').content);
+  expect(label).toContain('99%');
+  await page.evaluate(() => document.querySelector('.loading-bar').getAnimations({ subtree: true })
+    .filter((a) => a.animationName === 'load').forEach((a) => a.finish()));
+  const ratio = await page.evaluate(() => {
+    const bar = document.querySelector('.loading-bar');
+    return parseFloat(getComputedStyle(bar, '::after').width) / bar.clientWidth;
+  });
+  expect(ratio).toBeGreaterThan(0.97);
+  expect(ratio).toBeLessThan(1);
 });
