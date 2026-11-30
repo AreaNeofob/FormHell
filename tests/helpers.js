@@ -47,6 +47,15 @@ const leg = {
   },
 };
 
+// ---- Intern track ----
+const int = {
+  i1: (p) => p.fill('#i-title', 'intern'),
+  i2: (p) => p.check('#i-machine'),
+  i3: async (p) => { await p.check('#i-tag-title'); await p.check('#i-tag-start'); },
+  i4: (p) => p.check('#i-notyet'),
+  i5: async (p) => { await p.fill('#i-out-title', 'Intern'); await p.fill('#i-out-coffee', 'the coffee machine'); },
+};
+
 // Every ending, with the steps that reach it. Steps for the management track assume it is selected.
 const ENDINGS = {
   approved: { track: 'standard', alternative: false, reach: async (p) => { await std.r1(p); await std.r2(p); await std.r3(p); await std.r4(p); await std.r5(p); } },
@@ -58,9 +67,11 @@ const ENDINGS = {
   neverhappened: { track: 'management', alternative: true, reach: async (p) => { await mgt.m1(p); await p.check('#q0'); } },
   executed: { track: 'legal', alternative: false, reach: async (p) => { await leg.l1(p); await leg.l2(p); await leg.l3(p); await leg.l4(p); await leg.l5(p); } },
   selfgoverning: { track: 'legal', alternative: true, reach: async (p) => { await leg.l1(p); await leg.l2(p); await p.check('#lq-none'); } },
+  oriented: { track: 'intern', alternative: false, reach: async (p) => { await int.i1(p); await int.i2(p); await int.i3(p); await int.i4(p); await int.i5(p); } },
+  hired: { track: 'intern', alternative: true, reach: async (p) => { await int.i1(p); await int.i2(p); await int.i3(p); await p.check('#i-stopped'); } },
   clauseten: { track: 'legal', alternative: true, reach: async (p) => { await leg.l1(p); await leg.l2(p); await leg.l3(p); await leg.l4(p); await p.check('#l-you'); } },
 };
-const MAIN = { standard: '#compliance', management: '#management', legal: '#legal' };
+const MAIN = { standard: '#compliance', management: '#management', legal: '#legal', intern: '#intern' };
 
 async function reach(page, ending) {
   const e = ENDINGS[ending];
@@ -98,4 +109,4 @@ function clockStates(page) {
     .map((a) => a.playState));
 }
 
-module.exports = { GAME_URL, open, selectTrack, std, mgt, leg, ENDINGS, MAIN, reach, countIncrements, clockValue, clockSettled, clockStates };
+module.exports = { GAME_URL, open, selectTrack, std, mgt, leg, int, ENDINGS, MAIN, reach, countIncrements, clockValue, clockSettled, clockStates };

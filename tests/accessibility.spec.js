@@ -76,7 +76,7 @@ test.describe('screen readers', () => {
       regions: room.querySelectorAll('[role="status"]').length,
       outside: [...room.querySelectorAll('.feedback, .stamp')].filter((el) => !el.closest('[role="status"]')).length,
     })));
-    expect(rooms.length).toBe(15);
+    expect(rooms.length).toBe(20);
     for (const r of rooms) expect(r, r.id).toEqual({ id: r.id, regions: 1, outside: 0 });
   });
 

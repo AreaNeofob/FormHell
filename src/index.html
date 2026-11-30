@@ -121,7 +121,7 @@
 
     form { padding-top: 2.5rem; }
     .room, .ending { display: none; }
-    .room--identity, .room--headcount, .room--definitions { display: block; }
+    .room--identity, .room--headcount, .room--definitions, .room--orientation { display: block; }
     /* Hidden visually but read by screen readers */
     .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     /* "Proceed" links in completion messages, for keyboard and screen-reader users */
@@ -341,13 +341,17 @@
     body:not(:has(#management .hint input:checked, #management .violation input:checked, #management .rejectable input:checked, #v-clause:checked)) #management .rank--adequate,
     body:has(#v-clause:checked):has(#v-interns:checked):has(#v-record:checked) #management .rank--adequate,
     body:not(:has(#legal .hint input:checked, #legal .violation input:checked, #legal .rejectable input:checked, #v-clause:checked)) #legal .rank--adequate,
-    body:has(#v-clause:checked):has(#v-definition:checked):has(#v-dagger:checked) #legal .rank--adequate { display: none; }
+    body:has(#v-clause:checked):has(#v-definition:checked):has(#v-dagger:checked) #legal .rank--adequate,
+    body:not(:has(#intern .hint input:checked, #intern .violation input:checked, #intern .rejectable input:checked, #v-clause:checked)) #intern .rank--adequate,
+    body:has(#v-clause:checked):has(#v-handbook:checked):has(#v-salary:checked) #intern .rank--adequate { display: none; }
     body:not(:has(#compliance .hint input:checked, #compliance .violation input:checked, #compliance .rejectable input:checked, #v-clause:checked)) #compliance .rank--exemplary,
     body:has(#v-clause:checked):has(#v-redacted:checked):has(#v-footnote:checked) #compliance .rank--offender,
     body:not(:has(#management .hint input:checked, #management .violation input:checked, #management .rejectable input:checked, #v-clause:checked)) #management .rank--exemplary,
     body:has(#v-clause:checked):has(#v-interns:checked):has(#v-record:checked) #management .rank--offender,
     body:not(:has(#legal .hint input:checked, #legal .violation input:checked, #legal .rejectable input:checked, #v-clause:checked)) #legal .rank--exemplary,
-    body:has(#v-clause:checked):has(#v-definition:checked):has(#v-dagger:checked) #legal .rank--offender { display: block; }
+    body:has(#v-clause:checked):has(#v-definition:checked):has(#v-dagger:checked) #legal .rank--offender,
+    body:not(:has(#intern .hint input:checked, #intern .violation input:checked, #intern .rejectable input:checked, #v-clause:checked)) #intern .rank--exemplary,
+    body:has(#v-clause:checked):has(#v-handbook:checked):has(#v-salary:checked) #intern .rank--offender { display: block; }
 
     .choice-set { margin: 1rem 0; }
     .choice-set label { padding: .22rem .3rem; }
@@ -375,7 +379,7 @@
     .quiet a { color: inherit; }
 
     /* Track selection: one radio pair in the masthead decides which <main> is shown. */
-    .tracks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); min-inline-size: 0; gap: .8rem; max-width: 62rem; margin: 0; border: 0; padding: 0; color: inherit; background: none; box-shadow: none; }
+    .tracks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(11.5rem, 100%), 1fr)); min-inline-size: 0; gap: .8rem; max-width: 62rem; margin: 0; border: 0; padding: 0; color: inherit; background: none; box-shadow: none; }
     .tracks legend { margin-bottom: .6rem; }
     .track-option { display: block; width: auto; margin: 0; border: 1px solid var(--line); padding: .8rem .9rem; color: #c6c5bb; background: rgb(255 255 255 / .03); }
     .track-option strong { display: block; color: var(--paper); font-size: 1.02rem; }
@@ -383,16 +387,20 @@
     .track-option input { margin-right: .4rem; accent-color: var(--amber); }
     .track-option:has(input:checked) { border-color: var(--amber); background: rgb(245 181 71 / .1); }
     .track-option:has(input:focus-visible) { outline: 3px solid #fff; outline-offset: 3px; }
-    .button--management, .button--legal { display: none; }
-    #management, #legal { display: none; }
+    .button--management, .button--legal, .button--intern { display: none; }
+    #management, #legal, #intern { display: none; }
     body:has(#mode-management:checked) #compliance,
     body:has(#mode-management:checked) .button--standard,
     body:has(#mode-legal:checked) #compliance,
-    body:has(#mode-legal:checked) .button--standard { display: none; }
+    body:has(#mode-legal:checked) .button--standard,
+    body:has(#mode-intern:checked) #compliance,
+    body:has(#mode-intern:checked) .button--standard { display: none; }
     body:has(#mode-management:checked) #management,
     body:has(#mode-management:checked) .button--management,
     body:has(#mode-legal:checked) #legal,
-    body:has(#mode-legal:checked) .button--legal { display: block; }
+    body:has(#mode-legal:checked) .button--legal,
+    body:has(#mode-intern:checked) #intern,
+    body:has(#mode-intern:checked) .button--intern { display: block; }
 
     /* Management Track inputs */
     #m-headcount { width: min(100%, 10rem); }
@@ -513,6 +521,51 @@
     .ending--legal .eyebrow { color: #34437e; }
     .ending--legal .quiet { color: #3a4060; }
 
+    /* Intern track: a tutorial. Room-local feedback here; gates use the INT_ conditions. */
+    .orientation { margin: .4rem 0 1rem; border: 1px dashed #3f8f8a; padding: .6rem .8rem; color: #1d4744; background: #e3f1ef; font-size: .92rem; }
+    #i-title { width: min(100%, 16rem); }
+    .room--orientation:has(.answer:invalid:not(:placeholder-shown)) .feedback--bad,
+    .room--coffee:not(:has(#i-machine:checked)):has(.rejectable input:checked) .feedback--bad,
+    .room--nametag:has(#i-tag-name:checked, #i-tag-salary:checked) .feedback--bad,
+    .room--probation:not(:has(#i-notyet:checked, #i-stopped:checked)):has(.rejectable input:checked) .feedback--bad,
+    .room--signout:has(input:invalid:not(:placeholder-shown)) .feedback--bad { display: block; animation: alarm .18s linear; }
+    .room--coffee:has(.rejectable input:checked) fieldset,
+    .room--nametag:has(#i-tag-name:checked, #i-tag-salary:checked) fieldset,
+    .room--probation:has(.rejectable input:checked) fieldset { animation: jitter-3 .42s ease-out; }
+    .room--orientation:has(#i-title:valid) .feedback--good,
+    .room--orientation:has(#i-title:valid) .stamp,
+    .room--coffee:has(#i-machine:checked) .feedback--good,
+    .room--coffee:has(#i-machine:checked) .stamp,
+    .room--nametag{{INT_TAG_OK}} .feedback--good,
+    .room--nametag{{INT_TAG_OK}} .stamp,
+    .room--probation:has(#i-notyet:checked):not(:has(#i-stopped:checked)) .feedback--good,
+    .room--probation:has(#i-notyet:checked):not(:has(#i-stopped:checked)) .stamp:not(.stamp--secret),
+    .room--probation:has(#i-stopped:checked) .feedback--secret,
+    .room--probation:has(#i-stopped:checked) .stamp--secret,
+    .room--signout{{INT_EXIT_OK}} .feedback--good,
+    .room--signout{{INT_EXIT_OK}} .stamp { display: block; }
+
+    form{{INT_1}} .room--coffee,
+    form{{INT_12}} .room--nametag,
+    form{{INT_123}} .room--probation,
+    form{{INT_1234}} .room--signout,
+    form{{INT_DONE}} .ending--intern,
+    form{{INT_HIRED}} .ending--hired { display: block; }
+
+    body{{INT_1}} #intern .steps .step:nth-child(1),
+    body{{INT_12}} #intern .steps .step:nth-child(2),
+    body{{INT_123}} #intern .steps .step:nth-child(3),
+    body{{INT_1234}} #intern .steps .step:nth-child(4),
+    body{{INT_DONE}} #intern .steps .step:nth-child(5) { border-color: var(--green); background: var(--green); box-shadow: 0 0 12px var(--green); counter-increment: resolved; }
+    body{{INT_ALT}} #intern .steps .step { border-color: var(--red); background: var(--red); box-shadow: 0 0 12px var(--red); counter-increment: resolved; }
+    body{{INT_ALT}} #intern .progress-label--standard { display: none; }
+    body{{INT_ALT}} #intern .progress-label--secret { display: block; }
+
+    .ending--intern .ending-inner { border-color: #3f8f8a; color: #12302e; background: #dceeed; }
+    .ending--intern h2 { color: #1d5754; }
+    .ending--intern .eyebrow { color: #24605c; }
+    .ending--intern .quiet { color: #2f4a48; }
+
     /*
       Final disposition: all three tracks have reached any of their endings (STD_ANY_ENDING, MGT_ANY_ENDING, LEG_ANY_ENDING).
       Those conditions are :is() lists of :has() chains, which is allowed; only :has() inside :has() is not.
@@ -554,7 +607,9 @@
     body:has(#file-neverhappened:checked) .disp--neverhappened .disp-name,
     body:has(#file-executed:checked) .disp--executed .disp-name,
     body:has(#file-selfgoverning:checked) .disp--selfgoverning .disp-name,
-    body:has(#file-clauseten:checked) .disp--clauseten .disp-name { display: inline; }
+    body:has(#file-clauseten:checked) .disp--clauseten .disp-name,
+    body:has(#file-oriented:checked) .disp--oriented .disp-name,
+    body:has(#file-hired:checked) .disp--hired .disp-name { display: inline; }
     body:has(#file-approved:checked) .disp--approved .disp-redacted,
     body:has(#file-assumed:checked) .disp--assumed .disp-redacted,
     body:has(#file-perpetual:checked) .disp--perpetual .disp-redacted,
@@ -564,7 +619,9 @@
     body:has(#file-neverhappened:checked) .disp--neverhappened .disp-redacted,
     body:has(#file-executed:checked) .disp--executed .disp-redacted,
     body:has(#file-selfgoverning:checked) .disp--selfgoverning .disp-redacted,
-    body:has(#file-clauseten:checked) .disp--clauseten .disp-redacted { display: none; }
+    body:has(#file-clauseten:checked) .disp--clauseten .disp-redacted,
+    body:has(#file-oriented:checked) .disp--oriented .disp-redacted,
+    body:has(#file-hired:checked) .disp--hired .disp-redacted { display: none; }
     body:has(#file-approved:checked) .disp--approved,
     body:has(#file-assumed:checked) .disp--assumed,
     body:has(#file-perpetual:checked) .disp--perpetual,
@@ -574,11 +631,13 @@
     body:has(#file-neverhappened:checked) .disp--neverhappened,
     body:has(#file-executed:checked) .disp--executed,
     body:has(#file-selfgoverning:checked) .disp--selfgoverning,
-    body:has(#file-clauseten:checked) .disp--clauseten { counter-increment: filed; }
+    body:has(#file-clauseten:checked) .disp--clauseten,
+    body:has(#file-oriented:checked) .disp--oriented,
+    body:has(#file-hired:checked) .disp--hired { counter-increment: filed; }
     .casefile-count { margin: 0; font: 800 1rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-    .casefile-count::before { content: counter(filed) " / 10 dispositions filed"; }
+    .casefile-count::before { content: counter(filed) " / 12 dispositions filed"; }
     .casefile-complete { display: none; margin: .6rem 0 0; color: #7d201b; font-weight: 700; }
-    body:has(#file-approved:checked):has(#file-assumed:checked):has(#file-perpetual:checked):has(#file-escalation:checked):has(#file-severance:checked):has(#file-selfmanaged:checked):has(#file-neverhappened:checked):has(#file-executed:checked):has(#file-selfgoverning:checked):has(#file-clauseten:checked) .casefile-complete { display: block; }
+    body:has(#file-approved:checked):has(#file-assumed:checked):has(#file-perpetual:checked):has(#file-escalation:checked):has(#file-severance:checked):has(#file-selfmanaged:checked):has(#file-neverhappened:checked):has(#file-executed:checked):has(#file-selfgoverning:checked):has(#file-clauseten:checked):has(#file-oriented:checked):has(#file-hired:checked) .casefile-complete { display: block; }
 
     /*
       Processing-time clock: two registered integer properties animated on <body> since page load.
@@ -593,7 +652,8 @@
     body { animation: clock-s 60s steps(60, end) infinite, clock-m 5940s steps(99, end) forwards; }
     body:has(#mode-standard:checked){{STD_ANY_ENDING}},
     body:has(#mode-management:checked){{MGT_ANY_ENDING}},
-    body:has(#mode-legal:checked){{LEG_ANY_ENDING}} { animation-play-state: paused; }
+    body:has(#mode-legal:checked){{LEG_ANY_ENDING}},
+    body:has(#mode-intern:checked){{INT_ANY_ENDING}} { animation-play-state: paused; }
     .clock::before { counter-reset: clock-m var(--clock-m) clock-s var(--clock-s); content: counter(clock-m, decimal-leading-zero) ":" counter(clock-s, decimal-leading-zero); }
     .progress-clock { margin: 0; color: var(--muted); font: 700 .72rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .08em; }
     .finale-time { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
@@ -620,7 +680,7 @@
 </head>
 <body>
   <header class="shell masthead">
-    <p class="control-no">Control No. DEA-0-0-0009</p>
+    <p class="control-no">Control No. DEA-0-0-0010</p>
     <p class="eyebrow">Department of Existential Administration · Form 0-0</p>
     <h1>FORM<br>HELL</h1>
     <p class="tagline">There is no cancel button.</p>
@@ -628,6 +688,7 @@
     <div class="loading" aria-hidden="true"><p class="loading-label">Processing exit request</p><div class="loading-bar"></div></div>
     <fieldset class="tracks">
       <legend>Select application track</legend>
+      <label class="track-option"><input id="mode-intern" type="radio" name="mode" autocomplete="off"><strong>Intern track</strong><small>New here? Start with this one. Easy, with orientation notes that explain how Form Hell works.</small></label>
       <label class="track-option"><input id="mode-standard" type="radio" name="mode" checked autocomplete="off"><strong>Standard escape</strong><small>For applicants who wish to leave.</small></label>
       <label class="track-option"><input id="mode-management" type="radio" name="mode" autocomplete="off"><strong>Management track</strong><small>For applicants who would rather run the form. Harder. No prerequisites; management has never had any.</small></label>
       <label class="track-option"><input id="mode-legal" type="radio" name="mode" autocomplete="off"><strong>Legal track</strong><small>For applicants who would like to read the contract first. Hard. Everything is in writing.</small></label>
@@ -635,6 +696,7 @@
     <a class="button button--standard" href="#compliance">Begin compliance</a>
     <a class="button button--management" href="#management">Begin management onboarding</a>
     <a class="button button--legal" href="#legal">Begin legal review</a>
+    <a class="button button--intern" href="#intern">Begin orientation</a>
     <details class="violation">
       <summary>*Terms apply.</summary>
       <p>Clause 0.3: Applicants are prohibited from reading Clause 0.3.</p>
@@ -1393,6 +1455,209 @@
     </form>
   </main>
 
+  <main id="intern" class="shell">
+    <nav class="progress" aria-label="Orientation progress">
+      <p class="progress-label progress-label--standard">Orientation steps completed</p>
+      <p class="progress-label progress-label--secret">You are the orientation</p>
+      <div class="progress-meter">
+        <p class="progress-clock"><span class="visually-hidden">Time in system </span><span class="clock"></span></p>
+        <div class="steps" aria-hidden="true">
+          <span class="step" aria-hidden="true"></span><span class="step" aria-hidden="true"></span><span class="step" aria-hidden="true"></span><span class="step" aria-hidden="true"></span><span class="step" aria-hidden="true"></span>
+        </div>
+        <p class="progress-count"></p>
+      </div>
+    </nav>
+
+    <form class="form--intern" action="#" autocomplete="off">
+      <section id="room-i1" class="room room--orientation" aria-labelledby="orientation-title">
+        <fieldset>
+          <legend>I1 · Orientation</legend>
+          <p class="system">Welcome pack opened</p>
+          <h2 id="orientation-title">What are you called?</h2>
+          <p class="prompt">Write your title, as the Department will address you.</p>
+          <p class="orientation"><strong>Orientation note.</strong> Every answer in Form Hell is written somewhere on the page. Open the policies (the boxes with a ▶) and read them literally. If you get stuck, Request assistance, but each request is logged on your scorecard.</p>
+          <details class="policy">
+            <summary>Open the Intern Handbook</summary>
+            <p>Section 1. Interns are addressed as “Intern”. Interns who are addressed by name have been mistaken for employees, and should correct the speaker.</p>
+          </details>
+          <details class="violation">
+            <summary>Handbook, page 0</summary>
+            <p>Page 0: Interns may not read page 0.</p>
+            <label><input id="v-handbook" type="checkbox"> I read page 0.</label>
+            <p class="violation-note">Violation logged. Well spotted. Don’t do it again. (Hidden violations like this one count on your scorecard. They are optional.)</p>
+          </details>
+          <label for="i-title">Your title</label>
+          <input class="answer" id="i-title" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Type here" required pattern="[Ii][Nn][Tt][Ee][Rr][Nn]">
+          <div class="hint">
+            <label class="hint-request"><input type="radio" name="hint-10" autocomplete="off"> Request assistance</label>
+            <p class="hint-logged">Assistance request logged. This cannot be withdrawn.</p>
+            <p class="hint-text">The Handbook says it in its first sentence: you are addressed as “Intern”. Type INTERN.</p>
+          </div>
+          <div class="room-status" role="status">
+            <p class="feedback feedback--bad">That is not your title. Titles are in the Handbook.</p>
+            <p class="feedback feedback--good">Title confirmed. Hello, Intern. <a class="continue" href="#room-i2">Proceed to the next section</a></p>
+            <p class="stamp">Oriented</p>
+          </div>
+        </fieldset>
+      </section>
+
+      <section id="room-i2" class="room room--coffee" aria-labelledby="coffee-title">
+        <fieldset>
+          <legend>I2 · Coffee</legend>
+          <p class="system">Beverage protocol</p>
+          <h2 id="coffee-title">Who gets the first coffee?</h2>
+          <p class="prompt">Submit the person who is served first.</p>
+          <p class="orientation"><strong>Orientation note.</strong> In choice rooms, submissions are final. A wrong answer is stamped REJECTED and stays on your scorecard, so read before you click.</p>
+          <p class="policy"><strong>Handbook, section 4.</strong> Coffee is served in order of seniority, most senior first. The most senior member of staff present is the coffee machine, which has been here since 1987.</p>
+          <p class="submissions-note">Submissions are final. Each answer is a separate submission and stays on file.</p>
+          <div class="choice-set" role="group" aria-label="Who gets the first coffee">
+            <label class="rejectable"><input id="i-manager" type="radio" name="coffee-manager" autocomplete="off"> Your manager</label>
+            <label class="rejectable"><input id="i-self" type="radio" name="coffee-self" autocomplete="off"> Yourself</label>
+            <label class="rejectable"><input id="i-interns" type="radio" name="coffee-interns" autocomplete="off"> The other interns</label>
+            <label><input id="i-machine" type="radio" name="coffee-machine" autocomplete="off"> The coffee machine</label>
+          </div>
+          <div class="hint">
+            <label class="hint-request"><input type="radio" name="hint-11" autocomplete="off"> Request assistance</label>
+            <p class="hint-logged">Assistance request logged. This cannot be withdrawn.</p>
+            <p class="hint-text">Seniority means who has been here longest. Section 4 names them, and it isn’t a person.</p>
+          </div>
+          <div class="room-status" role="status">
+            <p class="feedback feedback--bad">Rejected and filed. Seniority is not a matter of opinion.</p>
+            <p class="feedback feedback--good">Correct. The coffee machine has been served. It did not say thank you. <a class="continue" href="#room-i3">Proceed to the next section</a></p>
+            <p class="stamp">Served</p>
+          </div>
+        </fieldset>
+      </section>
+
+      <section id="room-i3" class="room room--nametag" aria-labelledby="nametag-title">
+        <fieldset>
+          <legend>I3 · Name tag</legend>
+          <p class="system">Badge printer warming up</p>
+          <h2 id="nametag-title">What does your name tag say?</h2>
+          <p class="prompt">Tick everything printed on your name tag.</p>
+          <p class="orientation"><strong>Orientation note.</strong> Some rooms want several answers at once. Tick exactly the right ones. These boxes can be ticked and unticked freely.</p>
+          <div class="policy"><strong>Handbook, section 7.</strong> Intern name tags show the intern’s title and start date. Names are added after probation.
+            <details class="violation redacted">
+              <summary>Salary: ███</summary>
+              <p>Salary: experience.</p>
+              <label><input id="v-salary" type="checkbox"> I looked at my salary.</label>
+              <p class="violation-note">Violation logged. Your salary has been reduced to experience of looking at it.</p>
+            </details>
+          </div>
+          <div class="choice-set" role="group" aria-label="Printed on your name tag">
+            <label><input id="i-tag-name" type="checkbox"> Your name</label>
+            <label><input id="i-tag-title" type="checkbox"> Your title</label>
+            <label><input id="i-tag-start" type="checkbox"> Your start date</label>
+            <label><input id="i-tag-salary" type="checkbox"> Your salary</label>
+          </div>
+          <div class="room-status" role="status">
+            <p class="feedback feedback--bad">Name tags are not for that. Section 7 lists what they are for.</p>
+            <p class="feedback feedback--good">Name tag printed. It says INTERN and a date. That is enough. <a class="continue" href="#room-i4">Proceed to the next section</a></p>
+            <p class="stamp">Badged</p>
+          </div>
+        </fieldset>
+      </section>
+
+      <section id="room-i4" class="room room--probation" aria-labelledby="probation-title">
+        <fieldset>
+          <legend>I4 · Probation</legend>
+          <p class="system">Performance review scheduled</p>
+          <h2 id="probation-title">Has your probation ended?</h2>
+          <p class="prompt">Submit the status of your probation.</p>
+          <p class="orientation"><strong>Orientation note.</strong> Some answers are not wrong, just unusual. They lead to an alternative disposition, an ending of their own. Those answers are never penalised and can always be taken back. Try both.</p>
+          <p class="policy"><strong>Handbook, section 9.</strong> Probation lasts until the intern stops asking whether it has ended. Until then, the answer is “not yet”.</p>
+          <p class="submissions-note">Submissions are final. Each answer is a separate submission and stays on file.</p>
+          <div class="choice-set" role="group" aria-label="Status of your probation">
+            <label class="rejectable"><input id="i-yes" type="radio" name="probation-yes" autocomplete="off"> Yes</label>
+            <label><input id="i-notyet" type="radio" name="probation-notyet" autocomplete="off"> Not yet</label>
+            <label><input id="i-stopped" type="checkbox" autocomplete="off"> I have stopped asking</label>
+          </div>
+          <div class="room-status" role="status">
+            <p class="feedback feedback--bad">Rejected and filed. Asking makes it longer.</p>
+            <p class="feedback feedback--good">Noted. Probation continues. You are doing well, for an intern. <a class="continue" href="#room-i5">Proceed to the next section</a></p>
+            <p class="feedback feedback--secret">You stopped asking. Probation has therefore ended. <a class="continue" href="#hired">Proceed to your disposition</a></p>
+            <p class="stamp">Still on probation</p>
+            <p class="stamp stamp--secret">Probation ended</p>
+          </div>
+        </fieldset>
+      </section>
+
+      <section id="room-i5" class="room room--signout" aria-labelledby="signout-title">
+        <fieldset>
+          <legend>I5 · Sign-out</legend>
+          <p class="system">Orientation sign-out sheet</p>
+          <h2 id="signout-title">Sign out of orientation.</h2>
+          <p class="prompt">Complete the sign-out sheet.</p>
+          <p class="orientation"><strong>Orientation note.</strong> Final rooms often repeat earlier answers. Scroll up if you need to.</p>
+          <div class="split">
+            <label for="i-out-title">Your title<input id="i-out-title" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" required pattern="[Ii][Nn][Tt][Ee][Rr][Nn]" placeholder="________"></label>
+            <label for="i-out-coffee">First coffee served to<input id="i-out-coffee" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" required pattern="([Tt][Hh][Ee] )?[Cc][Oo][Ff][Ff][Ee][Ee] [Mm][Aa][Cc][Hh][Ii][Nn][Ee]" placeholder="________"></label>
+          </div>
+          <div class="hint">
+            <label class="hint-request"><input type="radio" name="hint-12" autocomplete="off"> Request assistance</label>
+            <p class="hint-logged">Assistance request logged. This cannot be withdrawn.</p>
+            <p class="hint-text">Your title is from I1 (INTERN). The first coffee went to the coffee machine (I2).</p>
+          </div>
+          <div class="room-status" role="status">
+            <p class="feedback feedback--bad">That is not what the sign-out sheet remembers.</p>
+            <p class="feedback feedback--good">Signed out. Orientation complete. <a class="continue" href="#oriented">Proceed to your disposition</a></p>
+            <p class="stamp">Signed out</p>
+          </div>
+        </fieldset>
+      </section>
+
+      <section id="oriented" class="ending ending--intern" aria-labelledby="oriented-title">
+        <div class="ending-inner">
+          <p class="eyebrow">Form 0-0/I · Orientation complete</p>
+          <h2 id="oriented-title">Orientation complete.</h2>
+          <p>Welcome to the Department, Intern. You have been oriented, if not pointed in any particular direction.</p>
+          <p>You are not headcount, so nobody will notice when you leave. That is the closest thing to an exit this building offers. When you are ready, try the Standard escape.</p>
+          <label class="file-disposition"><input id="file-oriented" type="radio" name="file-oriented" autocomplete="off"> File this disposition</label>
+          <p class="filed-note">Disposition filed. See your case file below.</p>
+          <div class="scorecard">
+            <p class="eyebrow">Applicant performance review</p>
+            <dl>
+              <dt>Assistance requests logged</dt><dd class="count count--hints"></dd>
+              <dt>Policy violations confessed</dt><dd class="count count--violations"></dd>
+              <dt>Time in system</dt><dd class="clock"></dd>
+              <dt>Rejected submissions</dt><dd class="count count--rejected"></dd>
+              <dt>Alternative disposition</dt><dd>Unclaimed</dd>
+            </dl>
+            <p class="rank rank--adequate">Rating: Adequately oriented.</p>
+            <p class="rank rank--exemplary">Rating: Exemplary intern. You will be given more coffee to fetch.</p>
+            <p class="rank rank--offender">Rating: Repeat offender. Promising.</p>
+          </div>
+          <p class="quiet"><a href="">Return to Form Hell</a>. The coffee machine will see you out.</p>
+        </div>
+      </section>
+
+      <section id="hired" class="ending ending--secret ending--hired" aria-labelledby="hired-title">
+        <div class="ending-inner">
+          <p class="eyebrow">Form 0-0/I · Disposition reversed</p>
+          <h2 id="hired-title">Probation ended.</h2>
+          <p>You stopped asking, so your probation has ended. You are now an employee of the Department.</p>
+          <p>Employees may apply to leave. Interns may not. Congratulations on becoming eligible to apply for an exit via the Standard escape.</p>
+          <label class="file-disposition"><input id="file-hired" type="radio" name="file-hired" autocomplete="off"> File this disposition</label>
+          <p class="filed-note">Disposition filed. See your case file below.</p>
+          <div class="scorecard">
+            <p class="eyebrow">Applicant performance review</p>
+            <dl>
+              <dt>Assistance requests logged</dt><dd class="count count--hints"></dd>
+              <dt>Policy violations confessed</dt><dd class="count count--violations"></dd>
+              <dt>Time in system</dt><dd class="clock"></dd>
+              <dt>Rejected submissions</dt><dd class="count count--rejected"></dd>
+              <dt>Alternative disposition</dt><dd>Claimed</dd>
+            </dl>
+            <p class="rank rank--adequate">Rating: Adequately oriented.</p>
+            <p class="rank rank--exemplary">Rating: Exemplary intern. You will be given more coffee to fetch.</p>
+            <p class="rank rank--offender">Rating: Repeat offender. Promising.</p>
+          </div>
+          <p class="quiet"><a href="">Return to Form Hell</a>. Your name tag will be updated with your name. It will be spelled wrong. Answers on file may be amended at any time. Amendments are also final.</p>
+        </div>
+      </section>
+    </form>
+  </main>
+
   <section id="casefile" class="shell casefile" aria-labelledby="casefile-title">
     <div class="casefile-inner">
       <p class="eyebrow">Case file · Form 0-0</p>
@@ -1409,6 +1674,8 @@
         <li class="disp disp--executed"><span class="disp-track">Legal</span><span class="disp-name">Agreement executed</span><span class="disp-redacted"><span aria-hidden="true">██████████████</span><span class="visually-hidden">Not yet filed</span></span></li>
         <li class="disp disp--selfgoverning"><span class="disp-track">Legal</span><span class="disp-name">Self-governing agreement</span><span class="disp-redacted"><span aria-hidden="true">██████████████</span><span class="visually-hidden">Not yet filed</span></span></li>
         <li class="disp disp--clauseten"><span class="disp-track">Legal</span><span class="disp-name">You are Clause 10</span><span class="disp-redacted"><span aria-hidden="true">██████████████</span><span class="visually-hidden">Not yet filed</span></span></li>
+        <li class="disp disp--oriented"><span class="disp-track">Intern</span><span class="disp-name">Orientation complete</span><span class="disp-redacted"><span aria-hidden="true">██████████████</span><span class="visually-hidden">Not yet filed</span></span></li>
+        <li class="disp disp--hired"><span class="disp-track">Intern</span><span class="disp-name">Probation ended</span><span class="disp-redacted"><span aria-hidden="true">██████████████</span><span class="visually-hidden">Not yet filed</span></span></li>
       </ol>
       <p class="casefile-count"></p>
       <p class="casefile-complete">Case file complete. The Department has nothing left to learn about you, which it finds suspicious.</p>

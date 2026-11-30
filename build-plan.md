@@ -43,7 +43,7 @@ Escape / ending
 
 Every room appears only when *all* earlier rooms are solved, so un-solving an earlier room hides everything after it. It is still one document; it unfolds vertically as the player succeeds.
 
-The page holds three tracks (Standard, Management and Legal, see below) and a final disposition for finishing all three.
+The page holds four tracks (Intern, Standard, Management and Legal, see below) and a final disposition for finishing the three main ones (Standard, Management and Legal).
 
 ## Visual direction
 
@@ -381,6 +381,24 @@ L1 and L3 use rejected submissions; see "Rejected submissions" below.
 - **Violations:** the masthead `#v-clause` (shared), `#v-definition` (L1) and `#v-dagger` (L4).
 - **Hints:** in L2, L3 and L5 (`hint-7` … `hint-9`).
 
+## Intern Track
+
+A tutorial track for first-time players. Its card is **first** on the opening screen ("New here? Start with this one."), though Standard stays selected by default. Each room is easy and teaches one mechanic with an **Orientation note** (`.orientation`, a dashed teal box). The Intern track is **optional**: the final disposition doesn't require it, but its endings count towards a complete case file. IDs start with `i-`, conditions with `INT_`, and the rooms are `#room-i1` … `#room-i5`.
+
+| Room | Teaches | Puzzle | Answer |
+|---|---|---|---|
+| I1 Orientation | Answers hide in policies; hints are logged | The Intern Handbook: interns are addressed as "Intern" | **`INTERN`** (text) |
+| I2 Coffee | Rejected submissions | Coffee goes to the most senior member of staff, the coffee machine (here since 1987) | **The coffee machine** |
+| I3 Name tag | Tick-all-that-apply | Name tags show title and start date; names come after probation | **Title + start date** (checkboxes) |
+| I4 Probation | Alternative dispositions | Probation lasts until the intern stops asking; until then, "not yet" | **Not yet** |
+| I5 Sign-out | Recap rooms | Your title; first coffee served to | **`INTERN` / `THE COFFEE MACHINE`** (`COFFEE MACHINE` also accepted) |
+
+- **Alternative disposition — Probation ended** (I4, *I have stopped asking*, an amendable checkbox): you stopped asking, so probation is over and you're an employee, which makes you eligible to apply for an exit via the Standard escape.
+- **Normal ending — Orientation complete** (teal): "You are not headcount, so nobody will notice when you leave."
+- **Violations:** the masthead `#v-clause` (shared), `#v-handbook` (I1, "Interns may not read page 0"; its note explains that violations are optional) and `#v-salary` (I3, a redacted salary).
+- **Hints:** in I1, I2 and I5 (`hint-10` … `hint-12`). They're deliberately explicit, since this is a tutorial.
+- **Ratings:** `Adequately oriented`, `Exemplary intern. You will be given more coffee to fetch.` and `Repeat offender. Promising.`
+
 ## File structure
 
 ```text
@@ -445,6 +463,7 @@ Some answers are wrong but philosophically consistent. Choosing one ends the tra
 | Management | M3 | Yourself | **Self-management achieved.** The task circulates between you forever. |
 | Legal | L3 | No law | **Self-governing agreement.** Clause 12 governs the Agreement if no law does, and now governs you. |
 | Legal | L4 | Clauses 3, 7, 9 and You | **You are Clause 10.** Only clauses survive termination, so you've been written into the Agreement. |
+| Intern | I4 | I have stopped asking | **Probation ended.** Probation lasts until you stop asking, so you're now an employee, and eligible to apply to leave. |
 
 Every alternative ending:
 
@@ -456,8 +475,8 @@ Every alternative ending:
 
 Every ending, normal or alternative, has a **File this disposition** button. Pressing it stamps the ending "Disposition filed" and adds it to the **case file**, a panel below the tracks that appears once anything has been filed:
 
-- It lists all ten dispositions. Unfiled ones are redacted (`██████████████`), so players can see how many remain without learning what they are.
-- It counts "n / 10 dispositions filed". When all ten are filed, it adds "Case file complete. The Department has nothing left to learn about you, which it finds suspicious."
+- It lists all twelve dispositions. Unfiled ones are redacted (`██████████████`), so players can see how many remain without learning what they are.
+- It counts "n / 12 dispositions filed". When all twelve are filed, it adds "Case file complete. The Department has nothing left to learn about you, which it finds suspicious."
 - It says it's kept for the current visit only, which is true: a reload clears it, because no data is saved.
 
 Implementation notes:
@@ -474,7 +493,7 @@ A clock counts the player's time in the form ("Time in system", `MM:SS`). It sho
 - as a "Time in system" row on every scorecard;
 - in the final disposition, as "Total time in system: 12:41. Your processing time has been noted."
 
-It starts at page load and freezes while the selected track shows any of its endings. It resumes when the player amends an answer or switches to another track, so the time adds up across the whole visit, and the final disposition shows the total for all three tracks. It stops at 99 minutes.
+It starts at page load and freezes while the selected track shows any of its endings. It resumes when the player amends an answer or switches to another track, so the time adds up across the whole visit, and the final disposition shows the total for the whole visit. It stops at 99 minutes.
 
 Implementation notes:
 
@@ -486,14 +505,14 @@ Implementation notes:
 
 ## Final disposition
 
-When all three tracks have reached an ending, in any combination of their endings, a final section appears below the current track: **"Nothing further is required."** The form has nothing left to ask. If an alternative disposition is showing on every track, an extra red line reads "Alternative dispositions claimed on every track. The Department no longer knows what you are, and has filed you under “Other”."
+When the three main tracks (Standard, Management and Legal) have reached an ending, in any combination of their endings, a final section appears below the current track: **"Nothing further is required."** The form has nothing left to ask. If an alternative disposition is showing on every track, an extra red line reads "Alternative dispositions claimed on every track. The Department no longer knows what you are, and has filed you under “Other”."
 
 The section offers the one thing the tagline promised did not exist: a **Cancel** button. Pressing it hides the entire page and leaves a black screen reading "Application withdrawn. You were never here." with a "Begin again" link, which reloads the page.
 
 Implementation notes:
 
 - The gate is `body{{STD_ANY_ENDING}}{{MGT_ANY_ENDING}}{{LEG_ANY_ENDING}}` (each an `:is()` list of that track's endings), using the same flat ID conditions as the track gates. `:has()` may sit inside `:is()`; only `:has()` inside `:has()` is forbidden.
-- The section sits outside the three `<main>` elements, so it shows whichever track is selected, and it hides again if either track is un-solved.
+- The section sits outside the four `<main>` elements, so it shows whichever track is selected, and it hides again if either track is un-solved.
 - Cancel is a lone radio button, so it cannot be undone. `body:has(#cancel:checked) > :not(.withdrawn)` hides everything else, including the red-alert overlay.
 - The finale also has the `.shell` class, so its margin must keep `auto` on the sides (`margin: 0 auto 4rem`); otherwise it loses the centring.
 
@@ -507,7 +526,7 @@ The top-right corner of the opening screen shows `Control No. DEA-0-0-0001` in s
 
 - **Bump it by one in every pull request that changes the game** (`0001` → `0002` …), keeping four digits. Docs-only and test-only changes don't bump it.
 - The number lives in one place: `<p class="control-no">` in the masthead of `src/index.html`.
-- Version history: `0001` is the release after the processing-time clock (PR #13). `0002` introduced the build step. `0003` is the accessibility pass. `0004` adds the Legal track. `0005` removes printing from the endings. `0006` fixes the layout on iPhone Safari. `0007` makes the Legal track harder (Agreement panel, Schedules and amendments). `0008` adds rejected submissions to Legal L1 and L3. `0009` rolls them out to Rooms 2–3 and M2–M3.
+- Version history: `0001` is the release after the processing-time clock (PR #13). `0002` introduced the build step. `0003` is the accessibility pass. `0004` adds the Legal track. `0005` removes printing from the endings. `0006` fixes the layout on iPhone Safari. `0007` makes the Legal track harder (Agreement panel, Schedules and amendments). `0008` adds rejected submissions to Legal L1 and L3. `0009` rolls them out to Rooms 2–3 and M2–M3. `0010` adds the Intern track.
 
 ## Rejected submissions
 
@@ -521,6 +540,8 @@ The top-right corner of the opening screen shows `Control No. DEA-0-0-0001` in s
 | M3 | Human Resources, Your manager | Your replacement | Yourself |
 | L1 | The Company, Both parties, Nobody | The Applicant | — |
 | L3 | Swedish law, the laws of the Department, the laws of this form | The laws of Schedule A | No law |
+| I2 | Your manager, Yourself, The other interns | The coffee machine | — |
+| I4 | Yes | Not yet | I have stopped asking |
 
 - **One-way:** each wrong option and each correct answer is its own **lone radio button** with a unique `name`, so once chosen it can never be unchosen, by click or keyboard.
 - **Wrong options** are `.rejectable` labels. Once chosen, they're stamped **REJECTED**: struck through, red, `pointer-events: none`. They stay on file after the room is solved.
@@ -541,7 +562,7 @@ body{{STD_ANY_ENDING}}{{MGT_ANY_ENDING}} .finale { display: block; }
 ```
 
 - **Commands:** `npm run build` writes `index.html`; `npm run check` fails if it's out of date. The check runs in CI, and `tests/build.spec.js` checks the same thing.
-- **Naming:** `STD_`/`MGT_`/`LEG_` for the track, and the digits for the solved rooms (`STD_123` = Rooms 1–3 solved). `STD_DONE`/`MGT_DONE` is the normal ending. `STD_ALT`/`MGT_ALT` is any alternative ending. `STD_ANY_ENDING`/`MGT_ANY_ENDING` is any ending at all. Each alternative also has its own name (`STD_PERPETUAL`, `MGT_NEVERHAPPENED` …).
+- **Naming:** `STD_`/`MGT_`/`LEG_`/`INT_` for the track, and the digits for the solved rooms (`STD_123` = Rooms 1–3 solved). `STD_DONE`/`MGT_DONE` is the normal ending. `STD_ALT`/`MGT_ALT` is any alternative ending. `STD_ANY_ENDING`/`MGT_ANY_ENDING` is any ending at all. Each alternative also has its own name (`STD_PERPETUAL`, `MGT_NEVERHAPPENED` …).
 - **Conditions can use other conditions,** so cumulative ones are built from shorter ones (`STD_123` = `STD_12` + Room 3).
 - **The build refuses** unknown names, circular definitions, unused definitions, and leftover `{{`/`}}` in the output. Comments in `src/index.html` therefore can't contain double braces.
 - **Short room-local conditions stay inline** (for example `.room--budget:has(#q5:checked)`), where a name would add nothing.
@@ -551,7 +572,7 @@ body{{STD_ANY_ENDING}}{{MGT_ANY_ENDING}} .finale { display: block; }
 ## Accessibility
 
 - **Announcements:** each room's feedback messages and stamps sit together in one `<div class="room-status" role="status">`, a polite live region. Screen readers therefore announce the result of an answer, whether wrong-answer message, completion, alternative disposition or stamp, when it appears.
-- **Proceed links:** every completion message ends with a "Proceed to the next section ↓" link to the next room. Alternative answers link to their ending ("Proceed to your disposition"), and the last room links to the track's ending. Rooms have ids for this (`#room-1` … `#room-5`, `#room-m1` … `#room-m5`, `#room-l1` … `#room-l5`). Keyboard and screen-reader users can jump straight to newly revealed content.
+- **Proceed links:** every completion message ends with a "Proceed to the next section ↓" link to the next room. Alternative answers link to their ending ("Proceed to your disposition"), and the last room links to the track's ending. Rooms have ids for this (`#room-1` … `#room-5`, `#room-m1` … `#room-m5`, `#room-l1` … `#room-l5`, `#room-i1` … `#room-i5`). Keyboard and screen-reader users can jump straight to newly revealed content.
 - **Sibling selectors:** because feedback now sits inside the status region, feedback rules test the room with `:has()` (`.room--identity:has(.identity-input:valid) .feedback--good`) instead of using `~` from the input.
 - **Hidden text:** decorative or visual-only text has a screen-reader equivalent. The progress dots are `aria-hidden` (the "n / 5" count carries the information), the clock has a visually hidden "Time in system" label, and redacted case-file entries read as "Not yet filed" instead of a row of block characters. `.visually-hidden` hides text visually while keeping it readable.
 - **Labels:** `aria-label` only goes on elements with a role (landmarks, groups, radio groups, inputs). The Room 4 checkboxes are a `role="group"`.
@@ -579,6 +600,7 @@ What the suite covers:
 | `dispositions.spec.js` | All ten endings (rail, scorecard), alternative answers, amending, the case file. |
 | `layout.spec.js` | At iPhone width (390 px): nothing is wider than the screen on the opening screen or on any track and its ending; the case file follows an ending without a large gap; the loading percentage reaches 99. |
 | `rejections.spec.js` | Rejected submissions in Rooms 2–3 and M2–M3: permanent, counted, messages hide once solved; each alternative is free and can be taken back either way; Exemplary lost; hidden tracks not counted. |
+| `intern.spec.js` | Intern route, orientation notes, wrong answers, the alternative ending, ratings. (Its rejected submissions are in `rejections.spec.js`.) |
 | `legal.spec.js` | Legal route, the Agreement, every naive and wrong answer, accepted spellings, un-solving, rejected submissions (permanent, counted, cost Exemplary; "No law" stays free), the clock on a legal ending. |
 | `scoring.spec.js` | Hints (click and keyboard), violations, ratings per track, hidden-track counting. |
 | `finale.spec.js` | Final disposition for all 12 ending combinations, the both-alternatives line, un-solving, Cancel. |

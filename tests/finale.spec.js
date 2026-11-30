@@ -6,6 +6,19 @@ const endingsOf = (track) => Object.keys(ENDINGS).filter((k) => ENDINGS[k].track
 
 test.beforeEach(async ({ page }) => open(page));
 
+test('does not need the Intern track', async ({ page }) => {
+  for (const e of ['approved', 'severance', 'executed']) await reach(page, e);
+  await expect(page.locator('.finale')).toBeVisible();
+  await expect(page.locator('#oriented')).toBeHidden();
+});
+
+test('the Intern track alone does not unlock it', async ({ page }) => {
+  await reach(page, 'oriented');
+  await reach(page, 'approved');
+  await reach(page, 'severance');
+  await expect(page.locator('.finale')).toBeHidden();
+});
+
 test('is hidden until all three tracks have an ending', async ({ page }) => {
   await reach(page, 'approved');
   await expect(page.locator('.finale')).toBeHidden();
@@ -48,7 +61,7 @@ test('Cancel withdraws the application', async ({ page }) => {
   for (const e of ['approved', 'severance', 'executed']) await reach(page, e);
   await page.locator('.cancel').click();
   await expect(page.locator('.withdrawn')).toBeVisible();
-  for (const sel of ['header.masthead', '#compliance', '#management', '#legal', '.finale']) {
+  for (const sel of ['header.masthead', '#compliance', '#management', '#legal', '#intern', '.finale']) {
     await expect(page.locator(sel)).toBeHidden();
   }
   await expect(page.locator('.withdrawn a')).toHaveText('Begin again');
