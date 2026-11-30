@@ -19,7 +19,7 @@ function overflowing(page) {
 async function expectFitsScreen(page) {
   // Let short animations (stamps, fades) finish; the clock's long animations never do.
   await page.evaluate(() => Promise.all(document.getAnimations()
-    .filter((a) => a.effect.getComputedTiming().endTime < 5000).map((a) => a.finished)));
+    .filter((a) => a.playState === 'running' && a.effect.getComputedTiming().endTime < 10000).map((a) => a.finished)));
   const scroll = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, vw: document.documentElement.clientWidth }));
   expect(await overflowing(page)).toEqual([]);
   expect(scroll.sw).toBeLessThanOrEqual(scroll.vw);
@@ -50,7 +50,7 @@ test('the case file follows the ending without a large gap', async ({ page }) =>
 
 test('the loading percentage counts up to 99', async ({ page }) => {
   // The percentage is a counter on an inherited, animated property (as with the clock, which Safari repaints).
-  await page.evaluate(() => document.querySelector('.loading').getAnimations().forEach((a) => a.finish()));
+  await page.evaluate(() => document.body.getAnimations().filter((a) => a.animationName === 'load-pct').forEach((a) => a.finish()));
   // Read it from the label element: its ::after inherits the value, and WebKit doesn't report
   // inherited custom properties through getComputedStyle(…, '::after').
   const pct = await page.evaluate(() => getComputedStyle(document.querySelector('.loading-label')).getPropertyValue('--pct').trim());

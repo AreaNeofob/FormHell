@@ -245,7 +245,7 @@
     body:has(#mode-standard:checked):has(#identity:valid):has(#temporal-before:checked):has(#contact-emergency:checked)::after { animation: redalert 1.6s ease-out; }
 
     /* Almost-complete loading bar */
-    .loading { max-width: 30rem; animation: load-pct 7s cubic-bezier(.1, .9, .2, 1) forwards; }
+    .loading { max-width: 30rem; }
     .loading-label { margin: 0 0 .35rem; color: var(--muted); font: .72rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .1em; text-transform: uppercase; }
     .loading-label::after { content: " … " counter(pct) "%"; counter-reset: pct var(--pct); color: var(--amber); }
     .loading-bar { height: .45rem; border: 1px solid var(--line); }
@@ -594,7 +594,8 @@
     @property --clock-s { syntax: "<integer>"; inherits: true; initial-value: 0; }
     @keyframes clock-s { from { --clock-s: 0; } to { --clock-s: 60; } }
     @keyframes clock-m { from { --clock-m: 0; } to { --clock-m: 99; } }
-    body { animation: clock-s 60s steps(60, end) infinite, clock-m 5940s steps(99, end) forwards; }
+    /* load-pct (the loading bar's percentage) shares this pattern: Safari only repaints counters for properties animated on <body>. */
+    body { animation: clock-s 60s steps(60, end) infinite, clock-m 5940s steps(99, end) forwards, load-pct 7s cubic-bezier(.1, .9, .2, 1) forwards; }
     body:has(#mode-standard:checked):is(:has(#identity:valid):has(#temporal-before:checked):has(#contact-emergency:checked):has(#terms:checked):has(#nonbinding:checked):not(:has(#read:checked, #understand:checked, #agree:checked, #waive:checked)):has(#final-name:valid):has(#final-began:valid):has(#final-authorize:valid):has(#final-notify:valid):has(#final-am:valid), :has(#identity:valid):has(#temporal-before:checked):has(#contact-emergency:checked):has(#read:checked):has(#understand:checked):has(#agree:checked):has(#terms:checked):has(#waive:checked):has(#nonbinding:checked), :has(#identity:valid):has(#temporal-immediately:checked), :has(#identity:valid):has(#temporal-before:checked):has(#contact-myself:checked)),
     body:has(#mode-management:checked):is(:has(#m-headcount:valid):has(#q5:checked):has(#m-delegate-replacement:checked):has(#m-effective:valid):has(#m-code:valid), :has(#m-headcount:valid):has(#q5:checked):has(#m-delegate-self:checked), :has(#m-headcount:valid):has(#q0:checked)),
     body:has(#mode-legal:checked):is(:has(#l-company:checked):has(#l-signature:valid):has(#lq-form:checked):has(#l-c3:checked):has(#l-c5:checked):has(#l-c9:checked):not(:has(#l-c7:checked, #l-you:checked)):has(#l-exec-name:valid):has(#l-exec-party:valid):has(#l-exec-law:valid), :has(#l-company:checked):has(#l-signature:valid):has(#lq-none:checked), :has(#l-company:checked):has(#l-signature:valid):has(#lq-form:checked):has(#l-c3:checked):has(#l-c5:checked):has(#l-c9:checked):has(#l-you:checked):not(:has(#l-c7:checked))) { animation-play-state: paused; }
@@ -619,7 +620,7 @@
 
     @media (max-width: 520px) { .progress { padding-inline: .2rem; } .progress-label { font-size: .58rem; } }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
-    @media (prefers-reduced-motion: reduce) { body { animation-duration: 60s, 5940s !important; } }
+    @media (prefers-reduced-motion: reduce) { body { animation-duration: 60s, 5940s, .01ms !important; } }
   </style>
 </head>
 <body>
