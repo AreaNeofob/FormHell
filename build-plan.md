@@ -488,7 +488,7 @@ The top-right corner of the opening screen shows `Control No. DEA-0-0-0001` in s
 
 - **Bump it by one in every pull request that changes the game** (`0001` → `0002` …), keeping four digits. Docs-only and test-only changes don't bump it.
 - The number lives in one place: `<p class="control-no">` in the masthead of `src/index.html`.
-- Version history: `0001` is the release after the processing-time clock (PR #13). `0002` introduced the build step. `0003` is the accessibility pass. `0004` adds the Legal track. `0005` removes printing from the endings.
+- Version history: `0001` is the release after the processing-time clock (PR #13). `0002` introduced the build step. `0003` is the accessibility pass. `0004` adds the Legal track. `0005` removes printing from the endings. `0006` fixes the layout on iPhone Safari.
 
 ## Build step
 
@@ -537,6 +537,7 @@ What the suite covers:
 | `standard.spec.js` | Standard route, every wrong answer, letter case, un-solving, red alert. |
 | `management.spec.js` | Management route, every wrong answer, M4 date formats, arrow keys, un-solving. |
 | `dispositions.spec.js` | All ten endings (rail, scorecard), alternative answers, amending, the case file. |
+| `layout.spec.js` | At iPhone width (390 px): nothing is wider than the screen on the opening screen or on any track and its ending; the case file follows an ending without a large gap; the loading percentage reaches 99. |
 | `legal.spec.js` | Legal route, every wrong answer, accepted spellings, un-solving, the clock on a legal ending. |
 | `scoring.spec.js` | Hints (click and keyboard), violations, ratings per track, hidden-track counting. |
 | `finale.spec.js` | Final disposition for all 12 ending combinations, the both-alternatives line, un-solving, Cancel. |
@@ -554,3 +555,7 @@ Running locally: `npm install`, `npx playwright install`, then `npm test` (all t
 ## Favicon
 
 An inline SVG data URI in `<link rel="icon">`, so the game stays a single file: a cream checkbox on the dark ink background with a red-and-amber flame burning out of it. The palette is the game's own (`--ink`, `--paper`, `--red`, `--amber`). `<meta name="theme-color">` tints the browser UI to match.
+- **Fieldsets need `min-inline-size: 0`.** Browsers give a `<fieldset>` a minimum width equal to its content, and Safari enforces it inside grid layouts. The three track cards (a `fieldset.tracks` grid) therefore stayed side by side and stretched the whole page to 714 px on a 390 px iPhone. All fieldsets now allow shrinking, and the track grid uses `minmax(min(14rem, 100%), 1fr)`. `tests/layout.spec.js` checks phone width in all three browsers. Chromium never showed the bug; WebKit did.
+- **Space at the end of the page** belongs on `body` (`padding-bottom`), not on the track `<main>`s. Otherwise it ends up between the last ending and the case file.
+- **Animated numbers shown with counters** (the clock, the loading percentage) animate a registered, *inherited* `@property` on an element and read it in a child or pseudo-element. Animating the property on the pseudo-element itself left Safari showing a stale "0%".
+- **Stamp animations stay on screen:** the "Disposition filed" stamp scales in from 115%, not more, so it never pokes past a phone screen while it animates.

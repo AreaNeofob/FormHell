@@ -92,7 +92,9 @@
       outline-offset: 3px;
     }
 
-    main { padding: 0 0 6rem; }
+    main { padding: 0 0 1rem; }
+    body { padding-bottom: 5rem; }
+    body:has(#cancel:checked) { padding-bottom: 0; }
 
     .progress {
       position: sticky;
@@ -140,12 +142,14 @@
     @keyframes jitter-2 { 0%, 100% { transform: translateX(0); } 15% { transform: translateX(-7px) rotate(-.4deg); } 35% { transform: translateX(6px) rotate(.3deg); } 55% { transform: translateX(-4px); } 75% { transform: translateX(2px); } }
     @keyframes jitter-3 { 0%, 100% { transform: translateX(0); } 15% { transform: translateX(-7px) rotate(-.4deg); } 35% { transform: translateX(6px) rotate(.3deg); } 55% { transform: translateX(-4px); } 75% { transform: translateX(2px); } }
     @keyframes redalert { 0% { opacity: 0; } 8% { opacity: .42; } 22% { opacity: .08; } 36% { opacity: .34; } 100% { opacity: 0; } }
-    @property --pct { syntax: "<integer>"; inherits: false; initial-value: 0; }
-    @keyframes load { from { --pct: 0; width: 0; } to { --pct: 99; width: 99%; } }
+    @property --pct { syntax: "<integer>"; inherits: true; initial-value: 0; }
+    @keyframes load { from { width: 0; } to { width: 99%; } }
+    @keyframes load-pct { from { --pct: 0; } to { --pct: 99; } }
     @keyframes stall { 50% { opacity: .55; } }
-    @keyframes thump { from { opacity: 0; transform: scale(1.4) rotate(-2deg); } to { opacity: 1; transform: scale(1) rotate(-2deg); } }
+    @keyframes thump { from { opacity: 0; transform: scale(1.15) rotate(-2deg); } to { opacity: 1; transform: scale(1) rotate(-2deg); } }
 
     fieldset {
+      min-inline-size: 0; /* Safari otherwise refuses to shrink a fieldset below its content, widening the page */
       position: relative;
       margin: 0;
       border: 0;
@@ -240,9 +244,9 @@
     body:has(#mode-standard:checked){{STD_123}}::after { animation: redalert 1.6s ease-out; }
 
     /* Almost-complete loading bar */
-    .loading { max-width: 30rem; }
+    .loading { max-width: 30rem; animation: load-pct 7s cubic-bezier(.1, .9, .2, 1) forwards; }
     .loading-label { margin: 0 0 .35rem; color: var(--muted); font: .72rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .1em; text-transform: uppercase; }
-    .loading-label::after { content: " … " counter(pct) "%"; counter-reset: pct var(--pct); animation: load 7s cubic-bezier(.1, .9, .2, 1) forwards; color: var(--amber); }
+    .loading-label::after { content: " … " counter(pct) "%"; counter-reset: pct var(--pct); color: var(--amber); }
     .loading-bar { height: .45rem; border: 1px solid var(--line); }
     .loading-bar::after { content: ""; display: block; height: 100%; width: 0; background: var(--amber); animation: load 7s cubic-bezier(.1, .9, .2, 1) forwards, stall 1.4s 7s ease-in-out infinite; }
 
@@ -372,7 +376,7 @@
     .quiet a { color: inherit; }
 
     /* Track selection: one radio pair in the masthead decides which <main> is shown. */
-    .tracks { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .8rem; max-width: 62rem; margin: 0; border: 0; padding: 0; color: inherit; background: none; box-shadow: none; }
+    .tracks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); min-inline-size: 0; gap: .8rem; max-width: 62rem; margin: 0; border: 0; padding: 0; color: inherit; background: none; box-shadow: none; }
     .tracks legend { margin-bottom: .6rem; }
     .track-option { display: block; width: auto; margin: 0; border: 1px solid var(--line); padding: .8rem .9rem; color: #c6c5bb; background: rgb(255 255 255 / .03); }
     .track-option strong { display: block; color: var(--paper); font-size: 1.02rem; }
@@ -619,7 +623,7 @@
 </head>
 <body>
   <header class="shell masthead">
-    <p class="control-no">Control No. DEA-0-0-0005</p>
+    <p class="control-no">Control No. DEA-0-0-0006</p>
     <p class="eyebrow">Department of Existential Administration · Form 0-0</p>
     <h1>FORM<br>HELL</h1>
     <p class="tagline">There is no cancel button.</p>

@@ -2,7 +2,8 @@
 const { test, expect } = require('@playwright/test');
 const { open, reach, selectTrack } = require('./helpers');
 
-test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
+// Reduced motion: the "Disposition filed" stamp is briefly enlarged while it animates in.
+test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, reducedMotion: 'reduce' });
 
 // Elements whose right edge sticks out past the viewport (excluding things that are allowed to clip).
 function overflowing(page) {
@@ -16,6 +17,9 @@ function overflowing(page) {
 }
 
 async function expectFitsScreen(page) {
+  // Let short animations (stamps, fades) finish; the clock's long animations never do.
+  await page.evaluate(() => Promise.all(document.getAnimations()
+    .filter((a) => a.effect.getComputedTiming().endTime < 5000).map((a) => a.finished)));
   const scroll = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, vw: document.documentElement.clientWidth }));
   expect(await overflowing(page)).toEqual([]);
   expect(scroll.sw).toBeLessThanOrEqual(scroll.vw);
@@ -36,3 +40,17 @@ for (const [track, ending] of [['standard', 'approved'], ['management', 'severan
     await expectFitsScreen(page);
   });
 }
+
+test('the case file follows the ending without a large gap', async ({ page }) => {
+  await reach(page, 'approved');
+  await page.locator('#approved .file-disposition').click();
+  const gap = await page.evaluate(() => document.querySelector('#casefile').getBoundingClientRect().top - document.querySelector('#approved').getBoundingClientRect().bottom);
+  expect(gap).toBeLessThanOrEqual(64);
+});
+
+test('the loading percentage counts up to 99', async ({ page }) => {
+  // The percentage is a counter on an inherited, animated property (as with the clock, which Safari repaints).
+  await page.evaluate(() => document.querySelector('.loading').getAnimations().forEach((a) => a.finish()));
+  const pct = await page.evaluate(() => getComputedStyle(document.querySelector('.loading-label'), '::after').getPropertyValue('--pct').trim());
+  expect(pct).toBe('99');
+});
