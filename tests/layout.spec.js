@@ -51,6 +51,8 @@ test('the case file follows the ending without a large gap', async ({ page }) =>
 test('the loading percentage counts up to 99', async ({ page }) => {
   // The percentage is a counter on an inherited, animated property (as with the clock, which Safari repaints).
   await page.evaluate(() => document.querySelector('.loading').getAnimations().forEach((a) => a.finish()));
-  const pct = await page.evaluate(() => getComputedStyle(document.querySelector('.loading-label'), '::after').getPropertyValue('--pct').trim());
+  // Read it from the label element: its ::after inherits the value, and WebKit doesn't report
+  // inherited custom properties through getComputedStyle(…, '::after').
+  const pct = await page.evaluate(() => getComputedStyle(document.querySelector('.loading-label')).getPropertyValue('--pct').trim());
   expect(pct).toBe('99');
 });
