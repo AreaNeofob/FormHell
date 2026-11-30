@@ -42,8 +42,8 @@ test('M1 and M4 cannot be solved with arrow keys', async ({ page }) => {
 
 test('M2 wrong quarters', async ({ page }) => {
   await mgt.m1(page);
-  for (const q of ['Q1', 'Q2', 'Q3', 'Q4']) {
-    await page.selectOption('#m-quarter', q);
+  for (const q of ['q1', 'q2', 'q3', 'q4']) {
+    await page.check(`#${q}`);
     await expect(page.locator('.room--budget .feedback--bad')).toBeVisible();
     await expect(page.locator('.room--delegation')).toBeHidden();
   }

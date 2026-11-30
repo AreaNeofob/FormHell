@@ -54,10 +54,7 @@ The Legal track was reworked around cross-references and amendments (see the bui
 - **Vaguer hints:** Legal hints could just point to a clause or Schedule ("See Schedule C") instead of nearly giving the answer.
 
 ### A penalty for guessing ("rejected submissions")
-Built for the Legal track's choice rooms, L1 and L3 (see "Rejected submissions" in the build plan): wrong options are one-way, stamped REJECTED, counted on the scorecard and cost the Exemplary rating. Alternative-disposition answers stay free.
-
-Still to decide or build:
-- **Standard and Management choice rooms** (Rooms 2–3, M2–M3). The same technique applies. Their alternative answers (Immediately, Myself, Q0, Yourself) must stay amendable, like "No law" in L3, for example as checkboxes that override the answer. M2 is a dropdown and would become a list, like L3.
+Built for every single-answer choice room in all three tracks (see "Rejected submissions" in the build plan). Still to decide or build:
 - **Multi-checkbox puzzles** (Room 4, L4): there, a penalty would mean any forbidden box ticked is logged permanently. This needs its own design, because the boxes must stay toggleable to reach the right combination and the alternative endings.
 - **Text rooms** can't count attempts without JavaScript, so they stay penalty-free.
 

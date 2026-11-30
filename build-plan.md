@@ -14,7 +14,7 @@ The game uses no JavaScript.
 
 - Each room is a `<fieldset>` containing native form inputs.
 - Typed answers are `required` text inputs with an exact, case-insensitive `pattern`. Never use `min`/`max`/`step` to give a single answer (see Implementation refinements).
-- Choice puzzles use radio buttons, checkboxes and one `<select>`, read through `:checked` on the specific correct element.
+- Choice puzzles use one-way radio buttons ("rejected submissions") and checkboxes, read through `:checked` on the specific correct element.
 - CSS uses `:valid`, `:checked` and `:has()` to reveal the next room, and `:invalid` / wrong-option IDs for inline error messages.
 - `<details>` holds lore, fake policy documents and hidden violations. Hints are one-way radio buttons, so they cannot be closed again.
 - A progress rail shows "n / 5" and lights a dot as each room is cleared.
@@ -113,7 +113,7 @@ The employee profile lists:
 - Orientation status: `Ongoing`
 - Employment duration: `Before`
 
-The player chooses **Before** in a required radio group. Only that option clears the room.
+The player submits **Before**. Only that option clears the room. Wrong options are rejected submissions.
 
 ### Feedback and reward
 
@@ -278,9 +278,9 @@ The org chart lists: Manages: You (applicant), You (reviewer), Your replacement 
 
 ### M2 — Budget allocation
 
-> Select the quarter in which your departure will be budgeted.
+> Submit the quarter in which your departure will be budgeted.
 
-The memo says Q1–Q4 are fully allocated, unbudgeted departures roll into the next available quarter, and Q0 is reserved for things that never happened. **Answer: Q5.** This is a required `<select>`, gated by the `#q5` option being `:checked`, because any non-empty option would make the select `:valid`.
+The memo says Q1–Q4 are fully allocated, unbudgeted departures roll into the next available quarter, and Q0 is reserved for things that never happened. **Answer: Q5.** A list of rejected-submission options (see "Rejected submissions"), gated by `#q5` being `:checked` while Q0 is unticked.
 
 **Alternative disposition — Departure never happened:** choosing `Q0` follows the memo literally. Q0 holds things that never happened, so your departure, and with it your employment, never happened. M2 shows "Departure budgeted in Q0. It has been retroactively prevented." and the stamp `NEVER HAPPENED`. The rest of the track is replaced by the *Departure never happened* ending.
 
@@ -349,7 +349,7 @@ Clause 2.1 points to Schedule A (THE APPLICANT), and amendment C2 renames you. *
 
 ### L3 — Governing law
 
-> Select the law that governs this Agreement.
+> Submit the law that governs this Agreement.
 
 Clause 11 says "the laws of the place where it is read". C3 makes that "signed", and clause 2.2 says it's signed in Schedule A. **Answer: The laws of Schedule A** (`#lq-schedule`). L3 is a list of submissions, not a dropdown, because a dropdown option can't be made permanent. The other options are plausible but wrong, and each is a rejected submission: the laws of this form (the naive answer), Swedish law, the laws of the Department.
 
@@ -371,13 +371,7 @@ Clause 15 as written lists clauses 3, 5 and 9, but C4 replaces 5 with 7. **Answe
 
 ### Rejected submissions
 
-"Submissions are final." In L1 and L3, every option is its own **lone radio button** with a unique `name`, so once chosen it can never be unchosen, by click, keyboard or reload state.
-
-- **Wrong options** are `.rejectable` labels. Once chosen, they're stamped **REJECTED**: struck through, red, `pointer-events: none`. They stay on file after the right answer is found.
-- **Wrong-answer messages:** L1 shows one per rejected option. L3 shows "Jurisdiction declined and filed". Both hide once the room is solved; the stamps stay.
-- **Scoring:** each rejection increments the `rejected` counter (`.rejectable:has(input:checked)`). Legal scorecards show "Rejected submissions: n", and Exemplary requires zero.
-- **Room conditions:** the room is solved when the correct option is checked, whatever else is. In L3, "No law" being ticked overrides that (`LEG_123` requires `:not(:has(#lq-none:checked))`).
-- **Alternative dispositions are never submissions,** so exploring for endings isn't punished. L4's checkboxes aren't covered yet; see the roadmap.
+L1 and L3 use rejected submissions; see "Rejected submissions" below.
 
 ### Endings, ratings, violations and hints
 
@@ -428,9 +422,9 @@ These rules came out of feasibility review and later bug fixes. Keep to them whe
 - Ratings are mutually exclusive `:has()` conditions on `body`: no hint or violation checked (`.rank--exemplary`), or all three of the track's violation IDs checked (`.rank--offender`). `.rank--adequate` is the default.
 - Each track's ratings are scoped to its own `<main>` (`#compliance …` / `#management …` / `#legal …`) and its own violation IDs. The masthead violation `#v-clause` counts for all three. Counters need no scoping, because `counter-increment` ignores elements inside the hidden track.
 - The standard track's progress rail and secret-rail rules are scoped to `#compliance`, and the Management ones to `#management`.
-- A `<select>` gate tests the specific `<option>` with `:checked`; its wrong-answer state is `option:not(#q5):not(#q0):not([value=""]):checked`, because Q0 is an alternative disposition rather than a wrong answer. Never nest `:has()` inside `:has()`: an invalid selector drops the *whole* selector list it is in.
+- Never nest `:has()` inside `:has()`: an invalid selector drops the *whole* selector list it is in.
 - **Wrong-answer messages:** each wrong radio in Rooms 2–3 has its own message, gated by that radio's ID. Room 4 shows "over-consent" when any forbidden box is checked, unless all six are (the secret path). Room 5 and M5 show a message while any field is invalid and non-empty, like Room 1.
-- **Panel jitter:** only wrong *choices* (radios, the Room 4 checkboxes and the select) shake their panel. Text fields don't, so they don't shake while being typed in. A CSS animation replays only when its name changes, so wrong radios cycle between the identical keyframes `jitter-1`, `jitter-2` and `jitter-3`, and switching from one wrong option to another replays the shake.
+- **Panel jitter:** only wrong *choices* (radios and the Room 4 checkboxes) shake their panel. Text fields don't, so they don't shake while being typed in. A CSS animation replays only when its name changes, so wrong radios cycle between the identical keyframes `jitter-1`, `jitter-2` and `jitter-3`, and switching from one wrong option to another replays the shake.
 - **Red alert after Room 3:** a fixed `body::after` overlay plays `redalert` once whenever Rooms 1–3 become solved, in the standard track only. Switching to Management and back replays it; this is intended.
 - **Progress count:** "n / 5" uses a `resolved` counter that is reset on `.progress` and incremented by the same cumulative rules that light each dot. The count element sits *after* the dots in the markup, because counters follow document order.
 - **Loading bar:** the masthead bar animates a registered `@property --pct` integer and its own width to 99% over 7 s, then pulses forever. With reduced motion it jumps straight to 99%.
@@ -513,7 +507,28 @@ The top-right corner of the opening screen shows `Control No. DEA-0-0-0001` in s
 
 - **Bump it by one in every pull request that changes the game** (`0001` → `0002` …), keeping four digits. Docs-only and test-only changes don't bump it.
 - The number lives in one place: `<p class="control-no">` in the masthead of `src/index.html`.
-- Version history: `0001` is the release after the processing-time clock (PR #13). `0002` introduced the build step. `0003` is the accessibility pass. `0004` adds the Legal track. `0005` removes printing from the endings. `0006` fixes the layout on iPhone Safari. `0007` makes the Legal track harder (Agreement panel, Schedules and amendments). `0008` adds rejected submissions to Legal L1 and L3.
+- Version history: `0001` is the release after the processing-time clock (PR #13). `0002` introduced the build step. `0003` is the accessibility pass. `0004` adds the Legal track. `0005` removes printing from the endings. `0006` fixes the layout on iPhone Safari. `0007` makes the Legal track harder (Agreement panel, Schedules and amendments). `0008` adds rejected submissions to Legal L1 and L3. `0009` rolls them out to Rooms 2–3 and M2–M3.
+
+## Rejected submissions
+
+"Submissions are final." In every choice room with a single answer, every option is a one-way submission:
+
+| Room | Wrong options (rejectable) | Answer | Alternative (amendable checkbox) |
+|---|---|---|---|
+| Room 2 | 21 August 1996 | Before | Immediately |
+| Room 3 | My family, Local authorities | The emergency | Myself |
+| M2 | Q1, Q2, Q3, Q4 | Q5 | Q0 |
+| M3 | Human Resources, Your manager | Your replacement | Yourself |
+| L1 | The Company, Both parties, Nobody | The Applicant | — |
+| L3 | Swedish law, the laws of the Department, the laws of this form | The laws of Schedule A | No law |
+
+- **One-way:** each wrong option and each correct answer is its own **lone radio button** with a unique `name`, so once chosen it can never be unchosen, by click or keyboard.
+- **Wrong options** are `.rejectable` labels. Once chosen, they're stamped **REJECTED**: struck through, red, `pointer-events: none`. They stay on file after the room is solved.
+- **Wrong-answer messages:** they show while the room is unresolved and hide once the right answer (or the alternative) is chosen. The stamps stay.
+- **Scoring:** each rejection increments the `rejected` counter (`.rejectable:has(input:checked)`; rejections in the hidden tracks don't count). Every scorecard shows "Rejected submissions: n", and Exemplary requires zero on that track.
+- **Alternative dispositions are never submissions,** so exploring for endings isn't punished. Each is a **checkbox** that can be ticked and unticked freely, even after the correct answer. While ticked, it overrides the answer: the conditions for the normal route require it to be unticked (`STD_12`, `STD_123`, `MGT_12`, `MGT_123`, `LEG_123` in `src/conditions.js`), and the room-local stamps and messages do the same.
+- **Dropdowns became lists** (M2, L3), because a dropdown option can't be made permanent. The game has no `<select>` any more.
+- **Not covered:** the multi-checkbox puzzles (Room 4, L4) and the text rooms. See the roadmap.
 
 ## Build step
 
@@ -563,6 +578,7 @@ What the suite covers:
 | `management.spec.js` | Management route, every wrong answer, M4 date formats, arrow keys, un-solving. |
 | `dispositions.spec.js` | All ten endings (rail, scorecard), alternative answers, amending, the case file. |
 | `layout.spec.js` | At iPhone width (390 px): nothing is wider than the screen on the opening screen or on any track and its ending; the case file follows an ending without a large gap; the loading percentage reaches 99. |
+| `rejections.spec.js` | Rejected submissions in Rooms 2–3 and M2–M3: permanent, counted, messages hide once solved; each alternative is free and can be taken back either way; Exemplary lost; hidden tracks not counted. |
 | `legal.spec.js` | Legal route, the Agreement, every naive and wrong answer, accepted spellings, un-solving, rejected submissions (permanent, counted, cost Exemplary; "No law" stays free), the clock on a legal ending. |
 | `scoring.spec.js` | Hints (click and keyboard), violations, ratings per track, hidden-track counting. |
 | `finale.spec.js` | Final disposition for all 12 ending combinations, the both-alternatives line, un-solving, Cancel. |

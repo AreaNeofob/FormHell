@@ -221,9 +221,9 @@
       transform: rotate(-3deg);
     }
     /* Wrong-answer messages for choice rooms */
-    .room--temporal:has(#temporal-birth:checked) .feedback--birth,
-    .room--emergency:has(#contact-family:checked) .feedback--family,
-    .room--emergency:has(#contact-authorities:checked) .feedback--authorities,
+    .room--temporal:not(:has(#temporal-before:checked, #temporal-immediately:checked)):has(#temporal-birth:checked) .feedback--birth,
+    .room--emergency:not(:has(#contact-emergency:checked, #contact-myself:checked)):has(#contact-family:checked) .feedback--family,
+    .room--emergency:not(:has(#contact-emergency:checked, #contact-myself:checked)):has(#contact-authorities:checked) .feedback--authorities,
     .room--consent:has(#read:checked, #understand:checked, #agree:checked, #waive:checked):not({{STD_CONSENT_ALL}}) .feedback--bad,
     .room--exit:has(input:invalid:not(:placeholder-shown)) .feedback--bad,
     .room--code:has(.answer:invalid:not(:placeholder-shown)) .feedback--bad { display: block; animation: alarm .18s linear; }
@@ -235,7 +235,7 @@
     .room--emergency:has(#contact-authorities:checked) fieldset,
     .room--delegation:has(#m-delegate-manager:checked) fieldset { animation: jitter-2 .42s ease-out; }
     .room--consent:has(#read:checked, #understand:checked, #agree:checked, #waive:checked):not({{STD_CONSENT_ALL}}) fieldset,
-    .room--budget:has(#m-quarter option:not(#q5):not(#q0):not([value=""]):checked) fieldset { animation: jitter-3 .42s ease-out; }
+    .room--budget:has(.rejectable input:checked) fieldset { animation: jitter-3 .42s ease-out; }
 
     /* Red alert after Room 3: a full-screen flash that plays once each time the condition starts to hold. */
     body::after { content: ""; position: fixed; z-index: 50; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(circle at 50% 40%, rgb(242 88 75 / .55), rgb(120 12 8 / .9)); }
@@ -260,14 +260,14 @@
 
     /* Room-local completion messages and stamps */
     .room--identity:has(#identity:valid) .stamp,
-    .room--temporal:has(#temporal-before:checked) .stamp:not(.stamp--secret),
-    .room--emergency:has(#contact-emergency:checked) .stamp:not(.stamp--secret),
+    .room--temporal:has(#temporal-before:checked):not(:has(#temporal-immediately:checked)) .stamp:not(.stamp--secret),
+    .room--emergency:has(#contact-emergency:checked):not(:has(#contact-myself:checked)) .stamp:not(.stamp--secret),
     .room--consent{{STD_CONSENT_OK}} .stamp:not(.stamp--secret),
     .room--consent{{STD_CONSENT_ALL}} .stamp--secret,
     .room--exit{{STD_EXIT_OK}} .stamp { display: block; }
 
-    .room--temporal:has(#temporal-before:checked) .feedback--good,
-    .room--emergency:has(#contact-emergency:checked) .feedback--good,
+    .room--temporal:has(#temporal-before:checked):not(:has(#temporal-immediately:checked)) .feedback--good,
+    .room--emergency:has(#contact-emergency:checked):not(:has(#contact-myself:checked)) .feedback--good,
     .room--consent{{STD_CONSENT_OK}} .feedback--good,
     .room--consent{{STD_CONSENT_ALL}} .feedback--secret,
     .room--exit{{STD_EXIT_OK}} .feedback--good { display: block; }
@@ -336,15 +336,15 @@
     .rank { display: none; margin: .9rem 0 0; font-weight: 800; }
     .rank--adequate { display: block; }
     /* Ratings are scoped per track. The masthead violation (#v-clause) counts for both. */
-    body:not(:has(#compliance .hint input:checked, #compliance .violation input:checked, #v-clause:checked)) #compliance .rank--adequate,
+    body:not(:has(#compliance .hint input:checked, #compliance .violation input:checked, #compliance .rejectable input:checked, #v-clause:checked)) #compliance .rank--adequate,
     body:has(#v-clause:checked):has(#v-redacted:checked):has(#v-footnote:checked) #compliance .rank--adequate,
-    body:not(:has(#management .hint input:checked, #management .violation input:checked, #v-clause:checked)) #management .rank--adequate,
+    body:not(:has(#management .hint input:checked, #management .violation input:checked, #management .rejectable input:checked, #v-clause:checked)) #management .rank--adequate,
     body:has(#v-clause:checked):has(#v-interns:checked):has(#v-record:checked) #management .rank--adequate,
     body:not(:has(#legal .hint input:checked, #legal .violation input:checked, #legal .rejectable input:checked, #v-clause:checked)) #legal .rank--adequate,
     body:has(#v-clause:checked):has(#v-definition:checked):has(#v-dagger:checked) #legal .rank--adequate { display: none; }
-    body:not(:has(#compliance .hint input:checked, #compliance .violation input:checked, #v-clause:checked)) #compliance .rank--exemplary,
+    body:not(:has(#compliance .hint input:checked, #compliance .violation input:checked, #compliance .rejectable input:checked, #v-clause:checked)) #compliance .rank--exemplary,
     body:has(#v-clause:checked):has(#v-redacted:checked):has(#v-footnote:checked) #compliance .rank--offender,
-    body:not(:has(#management .hint input:checked, #management .violation input:checked, #v-clause:checked)) #management .rank--exemplary,
+    body:not(:has(#management .hint input:checked, #management .violation input:checked, #management .rejectable input:checked, #v-clause:checked)) #management .rank--exemplary,
     body:has(#v-clause:checked):has(#v-interns:checked):has(#v-record:checked) #management .rank--offender,
     body:not(:has(#legal .hint input:checked, #legal .violation input:checked, #legal .rejectable input:checked, #v-clause:checked)) #legal .rank--exemplary,
     body:has(#v-clause:checked):has(#v-definition:checked):has(#v-dagger:checked) #legal .rank--offender { display: block; }
@@ -395,39 +395,26 @@
     body:has(#mode-legal:checked) .button--legal { display: block; }
 
     /* Management Track inputs */
-    select {
-      display: block;
-      width: min(100%, 20rem);
-      border: 2px solid #5d625b;
-      border-radius: 0;
-      padding: .6rem .8rem;
-      color: #18201e;
-      background: #fffef7;
-      font: 700 1rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    }
-    select:focus { border-color: #1975a3; outline: 3px solid rgb(25 117 163 / .25); }
-    select:has(#q5:checked) { border-color: #4e8a45; box-shadow: inset 0 0 0 1px #4e8a45; }
-    select:has(option:not(#q5):not(#q0):not([value=""]):checked) { border-color: var(--red); }
     #m-headcount { width: min(100%, 10rem); }
     #m-effective { width: min(100%, 16rem); }
 
     /* Management track: room-local feedback here; gates use the MGT_ conditions from src/conditions.js. */
     .room--headcount:has(.answer:invalid:not(:placeholder-shown)) .feedback--bad,
     .room--effective:has(.answer:invalid:not(:placeholder-shown)) .feedback--bad { display: block; animation: alarm .18s linear; }
-    .room--budget:has(#m-quarter option:not(#q5):not(#q0):not([value=""]):checked) .feedback--bad,
-    .room--delegation:has(#m-delegate-hr:checked, #m-delegate-manager:checked) .feedback--bad { display: block; animation: alarm .18s linear; }
+    .room--budget:not(:has(#q5:checked, #q0:checked)):has(.rejectable input:checked) .feedback--bad,
+    .room--delegation:not(:has(#m-delegate-replacement:checked, #m-delegate-self:checked)):has(.rejectable input:checked) .feedback--bad { display: block; animation: alarm .18s linear; }
 
     .room--headcount:has(#m-headcount:valid) .feedback--good,
-    .room--budget:has(#q5:checked) .feedback--good,
-    .room--delegation:has(#m-delegate-replacement:checked) .feedback--good,
+    .room--budget:has(#q5:checked):not(:has(#q0:checked)) .feedback--good,
+    .room--delegation:has(#m-delegate-replacement:checked):not(:has(#m-delegate-self:checked)) .feedback--good,
     .room--delegation:has(#m-delegate-self:checked) .feedback--secret,
     .room--budget:has(#q0:checked) .feedback--secret,
     .room--budget:has(#q0:checked) .stamp--secret,
     .room--effective:has(#m-effective:valid) .feedback--good,
     .room--code:has(#m-code:valid) .feedback--good,
     .room--headcount:has(#m-headcount:valid) .stamp,
-    .room--budget:has(#q5:checked) .stamp:not(.stamp--secret),
-    .room--delegation:has(#m-delegate-replacement:checked) .stamp:not(.stamp--secret),
+    .room--budget:has(#q5:checked):not(:has(#q0:checked)) .stamp:not(.stamp--secret),
+    .room--delegation:has(#m-delegate-replacement:checked):not(:has(#m-delegate-self:checked)) .stamp:not(.stamp--secret),
     .room--delegation:has(#m-delegate-self:checked) .stamp--secret,
     .room--temporal:has(#temporal-immediately:checked) .feedback--secret,
     .room--temporal:has(#temporal-immediately:checked) .stamp--secret,
@@ -633,7 +620,7 @@
 </head>
 <body>
   <header class="shell masthead">
-    <p class="control-no">Control No. DEA-0-0-0008</p>
+    <p class="control-no">Control No. DEA-0-0-0009</p>
     <p class="eyebrow">Department of Existential Administration · Form 0-0</p>
     <h1>FORM<br>HELL</h1>
     <p class="tagline">There is no cancel button.</p>
@@ -704,10 +691,11 @@
               <p class="violation-note">Violation logged. Your clearance has been lowered to below zero.</p>
             </details>
           </div>
-          <div class="choice-set" role="radiogroup" aria-label="Date you began working here">
-            <label><input id="temporal-birth" type="radio" name="temporal" required> 21 August 1996</label>
-            <label><input id="temporal-immediately" type="radio" name="temporal"> Immediately</label>
-            <label><input id="temporal-before" type="radio" name="temporal"> Before</label>
+          <p class="submissions-note">Submissions are final. Each answer is a separate submission and stays on file.</p>
+          <div class="choice-set" role="group" aria-label="Date you began working here">
+            <label class="rejectable"><input id="temporal-birth" type="radio" name="temporal-birth" autocomplete="off"> 21 August 1996</label>
+            <label><input id="temporal-immediately" type="checkbox" autocomplete="off"> Immediately</label>
+            <label><input id="temporal-before" type="radio" name="temporal-before" autocomplete="off"> Before</label>
           </div>
           <div class="hint">
             <label class="hint-request"><input type="radio" name="hint-1" autocomplete="off"> Request assistance</label>
@@ -740,11 +728,12 @@
             <summary>Open stakeholder notification policy</summary>
             <p>Emergencies are autonomous corporate stakeholders and must be informed of any change to their operational environment.</p>
           </details>
-          <div class="choice-set" role="radiogroup" aria-label="Emergency contact">
-            <label><input id="contact-family" type="radio" name="emergency" required> My family</label>
-            <label><input id="contact-authorities" type="radio" name="emergency"> Local authorities</label>
-            <label><input id="contact-myself" type="radio" name="emergency"> Myself</label>
-            <label><input id="contact-emergency" type="radio" name="emergency"> The emergency</label>
+          <p class="submissions-note">Submissions are final. Each answer is a separate submission and stays on file.</p>
+          <div class="choice-set" role="group" aria-label="Emergency contact">
+            <label class="rejectable"><input id="contact-family" type="radio" name="emergency-family" autocomplete="off"> My family</label>
+            <label class="rejectable"><input id="contact-authorities" type="radio" name="emergency-authorities" autocomplete="off"> Local authorities</label>
+            <label><input id="contact-myself" type="checkbox" autocomplete="off"> Myself</label>
+            <label><input id="contact-emergency" type="radio" name="emergency-emergency" autocomplete="off"> The emergency</label>
           </div>
           <div class="room-status" role="status">
             <p class="feedback feedback--bad feedback--family">Your family has been notified that they are not an emergency. They took it well.</p>
@@ -831,6 +820,7 @@
               <dt>Assistance requests logged</dt><dd class="count count--hints"></dd>
               <dt>Policy violations confessed</dt><dd class="count count--violations"></dd>
               <dt>Time in system</dt><dd class="clock"></dd>
+              <dt>Rejected submissions</dt><dd class="count count--rejected"></dd>
               <dt>Alternative disposition</dt><dd>Unclaimed</dd>
             </dl>
             <p class="rank rank--adequate">Rating: Adequately processed.</p>
@@ -856,6 +846,7 @@
               <dt>Assistance requests logged</dt><dd class="count count--hints"></dd>
               <dt>Policy violations confessed</dt><dd class="count count--violations"></dd>
               <dt>Time in system</dt><dd class="clock"></dd>
+              <dt>Rejected submissions</dt><dd class="count count--rejected"></dd>
               <dt>Alternative disposition</dt><dd>Claimed</dd>
             </dl>
             <p class="rank rank--adequate">Rating: Adequately processed.</p>
@@ -879,6 +870,7 @@
               <dt>Assistance requests logged</dt><dd class="count count--hints"></dd>
               <dt>Policy violations confessed</dt><dd class="count count--violations"></dd>
               <dt>Time in system</dt><dd class="clock"></dd>
+              <dt>Rejected submissions</dt><dd class="count count--rejected"></dd>
               <dt>Alternative disposition</dt><dd>Claimed</dd>
             </dl>
             <p class="rank rank--adequate">Rating: Adequately processed.</p>
@@ -903,6 +895,7 @@
               <dt>Assistance requests logged</dt><dd class="count count--hints"></dd>
               <dt>Policy violations confessed</dt><dd class="count count--violations"></dd>
               <dt>Time in system</dt><dd class="clock"></dd>
+              <dt>Rejected submissions</dt><dd class="count count--rejected"></dd>
               <dt>Alternative disposition</dt><dd>Claimed</dd>
             </dl>
             <p class="rank rank--adequate">Rating: Adequately processed.</p>
@@ -962,21 +955,20 @@
           <legend>M2 · Budget allocation</legend>
           <p class="system">Fiscal calendar synchronizing</p>
           <h2 id="budget-title">When can you afford to leave?</h2>
-          <p class="prompt">Select the quarter in which your departure will be budgeted.</p>
+          <p class="prompt">Submit the quarter in which your departure will be budgeted.</p>
           <details class="policy">
             <summary>Read the fiscal allocation memo</summary>
             <p>Quarters 1 through 4 are fully allocated, including retroactively. Unbudgeted departures roll into the next available quarter. Quarter 0 is reserved for things that never happened.</p>
           </details>
-          <label for="m-quarter">Budget quarter</label>
-          <select id="m-quarter" required>
-            <option value="">Select a quarter…</option>
-            <option id="q0" value="Q0">Q0</option>
-            <option value="Q1">Q1</option>
-            <option value="Q2">Q2</option>
-            <option value="Q3">Q3</option>
-            <option value="Q4">Q4</option>
-            <option id="q5" value="Q5">Q5</option>
-          </select>
+          <p class="submissions-note">Submissions are final. Each answer is a separate submission and stays on file.</p>
+          <div class="choice-set" role="group" aria-label="Budget quarter">
+            <label><input id="q0" type="checkbox" autocomplete="off"> Q0</label>
+            <label class="rejectable"><input id="q1" type="radio" name="quarter-q1" autocomplete="off"> Q1</label>
+            <label class="rejectable"><input id="q2" type="radio" name="quarter-q2" autocomplete="off"> Q2</label>
+            <label class="rejectable"><input id="q3" type="radio" name="quarter-q3" autocomplete="off"> Q3</label>
+            <label class="rejectable"><input id="q4" type="radio" name="quarter-q4" autocomplete="off"> Q4</label>
+            <label><input id="q5" type="radio" name="quarter-q5" autocomplete="off"> Q5</label>
+          </div>
           <div class="hint">
             <label class="hint-request"><input type="radio" name="hint-4" autocomplete="off"> Request assistance</label>
             <p class="hint-logged">Assistance request logged. This cannot be withdrawn.</p>
@@ -1002,11 +994,12 @@
             <summary>Open the delegation policy</summary>
             <p>Tasks may be delegated only to a direct report. When several direct reports are eligible, the task goes to the one with the least seniority.</p>
           </details>
-          <div class="choice-set" role="radiogroup" aria-label="Delegate your departure to">
-            <label><input id="m-delegate-hr" type="radio" name="delegate" required> Human Resources</label>
-            <label><input id="m-delegate-manager" type="radio" name="delegate"> Your manager</label>
-            <label><input id="m-delegate-self" type="radio" name="delegate"> Yourself</label>
-            <label><input id="m-delegate-replacement" type="radio" name="delegate"> Your replacement</label>
+          <p class="submissions-note">Submissions are final. Each answer is a separate submission and stays on file.</p>
+          <div class="choice-set" role="group" aria-label="Delegate your departure to">
+            <label class="rejectable"><input id="m-delegate-hr" type="radio" name="delegate-hr" autocomplete="off"> Human Resources</label>
+            <label class="rejectable"><input id="m-delegate-manager" type="radio" name="delegate-manager" autocomplete="off"> Your manager</label>
+            <label><input id="m-delegate-self" type="checkbox" autocomplete="off"> Yourself</label>
+            <label><input id="m-delegate-replacement" type="radio" name="delegate-replacement" autocomplete="off"> Your replacement</label>
           </div>
           <div class="room-status" role="status">
             <p class="feedback feedback--bad">Delegation upward detected. Upward delegation is called “asking for help” and is not supported.</p>
@@ -1087,6 +1080,7 @@
               <dt>Assistance requests logged</dt><dd class="count count--hints"></dd>
               <dt>Policy violations confessed</dt><dd class="count count--violations"></dd>
               <dt>Time in system</dt><dd class="clock"></dd>
+              <dt>Rejected submissions</dt><dd class="count count--rejected"></dd>
               <dt>Alternative disposition</dt><dd>Unclaimed</dd>
             </dl>
             <p class="rank rank--adequate">Rating: Adequately managed.</p>
@@ -1111,6 +1105,7 @@
               <dt>Assistance requests logged</dt><dd class="count count--hints"></dd>
               <dt>Policy violations confessed</dt><dd class="count count--violations"></dd>
               <dt>Time in system</dt><dd class="clock"></dd>
+              <dt>Rejected submissions</dt><dd class="count count--rejected"></dd>
               <dt>Alternative disposition</dt><dd>Claimed</dd>
             </dl>
             <p class="rank rank--adequate">Rating: Adequately managed.</p>
@@ -1134,6 +1129,7 @@
               <dt>Assistance requests logged</dt><dd class="count count--hints"></dd>
               <dt>Policy violations confessed</dt><dd class="count count--violations"></dd>
               <dt>Time in system</dt><dd class="clock"></dd>
+              <dt>Rejected submissions</dt><dd class="count count--rejected"></dd>
               <dt>Alternative disposition</dt><dd>Claimed</dd>
             </dl>
             <p class="rank rank--adequate">Rating: Adequately managed.</p>
