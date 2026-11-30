@@ -29,12 +29,13 @@ The automated tests run Chromium, Firefox and WebKit headless on Linux. That cov
 - Windows laptop: Chrome, Firefox, Edge.
 - MacBook Air: Chrome, Firefox, Safari.
 
-Everything looked and behaved as expected.
+- Samsung Galaxy A40 (an older Android phone): the Google app's built-in browser. Several levels were played, including paths with long typed answers.
+
+Phone keyboards with long answers (`3-Q5-1996-REPLACEMENT`, `non-binding`) work on iPhone and on the Galaxy. Everything looked and behaved as expected.
 
 Still to do by hand:
 
-- Android (a Samsung Galaxy is planned): Chrome and Samsung Internet.
-- Phone keyboards with long answers (`3-Q5-1996-REPLACEMENT`, `non-binding`), if not already covered above.
+- Optional: Chrome or Samsung Internet on Android. The Google app uses Android's Chromium-based web view, so these are very likely fine.
 - Screen readers: play all four tracks with VoiceOver (macOS/iOS) and NVDA (Windows), checking that results are announced and the "Proceed" links land on the new room. The accessibility pass (see the build plan) was only checked with automated tools.
 
 ## 2. New content
