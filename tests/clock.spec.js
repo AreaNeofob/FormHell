@@ -19,6 +19,7 @@ test('freezes on an ending and resumes when answers are amended', async ({ page 
   const frozen = seconds(await clockValue(page));
   await page.waitForTimeout(1500);
   expect(seconds(await clockValue(page))).toBe(frozen);
+  await page.uncheck('#temporal-immediately');
   await std.r2(page);
   expect(await clockStates(page)).toEqual(['running', 'running']);
 });

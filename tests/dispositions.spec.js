@@ -35,6 +35,7 @@ test('Q0 is an alternative, not a wrong quarter', async ({ page }) => {
 
 test('amending an alternative answer resumes the normal route', async ({ page }) => {
   await reach(page, 'perpetual');
+  await page.uncheck('#temporal-immediately');
   await std.r2(page);
   await expect(page.locator('#perpetual')).toBeHidden();
   await expect(page.locator('.room--emergency')).toBeVisible();
@@ -66,6 +67,7 @@ test.describe('case file', () => {
   test('keeps filed dispositions after answers are amended', async ({ page }) => {
     await reach(page, 'perpetual');
     await page.locator('#perpetual .file-disposition').click();
+    await page.uncheck('#temporal-immediately');
     await std.r2(page);
     await expect(page.locator('#perpetual')).toBeHidden();
     await expect(page.locator('#file-perpetual')).toBeChecked();
@@ -79,10 +81,11 @@ test.describe('case file', () => {
     for (const id of order) {
       await reach(page, id);
       await page.locator(`#${id} .file-disposition`).click();
-      if (id === 'perpetual') await std.r2(page);
-      if (id === 'escalation') await std.r3(page);
+      if (id === 'perpetual') { await page.uncheck('#temporal-immediately'); await std.r2(page); }
+      if (id === 'escalation') { await page.uncheck('#contact-myself'); await std.r3(page); }
       if (id === 'assumed') for (const c of ['read', 'understand', 'agree', 'waive']) await page.uncheck(`#${c}`);
-      if (id === 'neverhappened') await page.selectOption('#m-quarter', 'Q5');
+      if (id === 'neverhappened') { await page.uncheck('#q0'); await page.check('#q5'); }
+      if (id === 'selfmanaged') await page.uncheck('#m-delegate-self');
       if (id === 'selfgoverning') { await page.uncheck('#lq-none'); await page.check('#lq-schedule'); }
       if (id === 'clauseten') await page.uncheck('#l-you');
     }

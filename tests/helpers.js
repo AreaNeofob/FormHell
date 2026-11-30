@@ -29,7 +29,7 @@ const std = {
 // ---- Management track ----
 const mgt = {
   m1: (p) => p.fill('#m-headcount', '3'),
-  m2: (p) => p.selectOption('#m-quarter', 'Q5'),
+  m2: (p) => p.check('#q5'),
   m3: (p) => p.check('#m-delegate-replacement'),
   m4: (p) => p.fill('#m-effective', '1996-08-21'),
   m5: (p) => p.fill('#m-code', '3-Q5-1996-REPLACEMENT'),
@@ -55,7 +55,7 @@ const ENDINGS = {
   escalation: { track: 'standard', alternative: true, reach: async (p) => { await std.r1(p); await std.r2(p); await p.check('#contact-myself'); } },
   severance: { track: 'management', alternative: false, reach: async (p) => { await mgt.m1(p); await mgt.m2(p); await mgt.m3(p); await mgt.m4(p); await mgt.m5(p); } },
   selfmanaged: { track: 'management', alternative: true, reach: async (p) => { await mgt.m1(p); await mgt.m2(p); await p.check('#m-delegate-self'); } },
-  neverhappened: { track: 'management', alternative: true, reach: async (p) => { await mgt.m1(p); await p.selectOption('#m-quarter', 'Q0'); } },
+  neverhappened: { track: 'management', alternative: true, reach: async (p) => { await mgt.m1(p); await p.check('#q0'); } },
   executed: { track: 'legal', alternative: false, reach: async (p) => { await leg.l1(p); await leg.l2(p); await leg.l3(p); await leg.l4(p); await leg.l5(p); } },
   selfgoverning: { track: 'legal', alternative: true, reach: async (p) => { await leg.l1(p); await leg.l2(p); await p.check('#lq-none'); } },
   clauseten: { track: 'legal', alternative: true, reach: async (p) => { await leg.l1(p); await leg.l2(p); await leg.l3(p); await leg.l4(p); await p.check('#l-you'); } },

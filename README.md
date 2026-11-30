@@ -18,7 +18,7 @@ The game unfolds down a single page. Each cleared room reveals the next one. Cho
 
 - **Standard escape:** Identity Verification, Temporal Compliance, Emergency Contact, Consent to Be Processed and the Exit Interview.
 - **Management track:** a harder route with headcount planning, budget allocation, delegation, a backdated termination and sign-off.
-- **Legal track:** read the contract first, including its Schedules and their amendments. Submissions are final: wrong answers stay on file. Definitions, a signature, governing law, a survival clause and execution, all decided by the fine print.
+- **Legal track:** read the contract first, including its Schedules and their amendments. Definitions, a signature, governing law, a survival clause and execution, all decided by the fine print.
 
 Each track has its own endings, hints and hidden violations.
 
@@ -30,6 +30,8 @@ There is more on the page than the main route:
 - **Three policy violations** per track are hidden in places a careful applicant would not look.
 - **Alternative dispositions:** seven answers across the three tracks are wrong in exactly the right way, and each leads to its own ending. Amend your answers to find the others.
 - **A case file** collects every ending you file during your visit: ten in total, redacted until found.
+
+In choice rooms, submissions are final: a wrong answer is stamped REJECTED and stays on file. Answers that lead to alternative endings can always be taken back.
 
 Every ending shows a performance review with your assistance requests, confessed violations, time in system and a rating. The clock runs from the moment you open the form and stops whenever you reach an ending, so it's there for anyone who wants to speedrun.
 

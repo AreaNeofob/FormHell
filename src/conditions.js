@@ -16,8 +16,8 @@ module.exports = {
   STD_EXIT_OK: ':has(#final-name:valid):has(#final-began:valid):has(#final-authorize:valid):has(#final-notify:valid):has(#final-am:valid)',
 
   // ---- Standard track: cumulative progress ----
-  STD_12: '{{STD_1}}:has(#temporal-before:checked)',
-  STD_123: '{{STD_12}}:has(#contact-emergency:checked)',
+  STD_12: '{{STD_1}}:has(#temporal-before:checked):not(:has(#temporal-immediately:checked))', // the alternative overrides
+  STD_123: '{{STD_12}}:has(#contact-emergency:checked):not(:has(#contact-myself:checked))',
   STD_1234: '{{STD_123}}{{STD_CONSENT_OK}}',
   STD_DONE: '{{STD_1234}}{{STD_EXIT_OK}}',
 
@@ -30,8 +30,8 @@ module.exports = {
 
   // ---- Management track: cumulative progress ----
   MGT_1: ':has(#m-headcount:valid)',
-  MGT_12: '{{MGT_1}}:has(#q5:checked)',
-  MGT_123: '{{MGT_12}}:has(#m-delegate-replacement:checked)',
+  MGT_12: '{{MGT_1}}:has(#q5:checked):not(:has(#q0:checked))',
+  MGT_123: '{{MGT_12}}:has(#m-delegate-replacement:checked):not(:has(#m-delegate-self:checked))',
   MGT_1234: '{{MGT_123}}:has(#m-effective:valid)',
   MGT_DONE: '{{MGT_1234}}:has(#m-code:valid)',
 
