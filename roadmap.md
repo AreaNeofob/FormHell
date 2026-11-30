@@ -22,10 +22,19 @@ Tooling outside `index.html` (tests, scripts, CI) may use anything. Every idea t
 These are the most useful next steps. They protect what already works.
 
 ### Real-device checks
-The automated tests run Chromium, Firefox and WebKit headless on Linux. That covers the browser engines, but not real devices. Still to do by hand:
+The automated tests run Chromium, Firefox and WebKit headless on Linux. That covers the browser engines, but not real devices.
 
-- Safari on iPhone and macOS, and Firefox on Android.
-- Phone keyboards with long answers (`3-Q5-1996-REPLACEMENT`, `non-binding`).
+**Done (November 2026):** one full track plus some alternative endings, played on:
+- iPhone: Safari, Chrome, Firefox.
+- Windows laptop: Chrome, Firefox, Edge.
+- MacBook Air: Chrome, Firefox, Safari.
+
+Everything looked and behaved as expected.
+
+Still to do by hand:
+
+- Android (a Samsung Galaxy is planned): Chrome and Samsung Internet.
+- Phone keyboards with long answers (`3-Q5-1996-REPLACEMENT`, `non-binding`), if not already covered above.
 - Screen readers: play all four tracks with VoiceOver (macOS/iOS) and NVDA (Windows), checking that results are announced and the "Proceed" links land on the new room. The accessibility pass (see the build plan) was only checked with automated tools.
 
 ## 2. New content
