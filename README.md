@@ -16,6 +16,7 @@ Modern versions of Chrome, Edge, Firefox, and Safari are supported. The game rel
 
 The game unfolds down a single page. Each cleared room reveals the next one. Choose a track on the opening screen:
 
+- **Intern track:** new here? Start with this one. An easy tutorial whose orientation notes explain how Form Hell works.
 - **Standard escape:** Identity Verification, Temporal Compliance, Emergency Contact, Consent to Be Processed and the Exit Interview.
 - **Management track:** a harder route with headcount planning, budget allocation, delegation, a backdated termination and sign-off.
 - **Legal track:** read the contract first, including its Schedules and their amendments. Definitions, a signature, governing law, a survival clause and execution, all decided by the fine print.
@@ -28,20 +29,20 @@ There is more on the page than the main route:
 
 - **Assistance** is available in some rooms. It is logged.
 - **Three policy violations** per track are hidden in places a careful applicant would not look.
-- **Alternative dispositions:** seven answers across the three tracks are wrong in exactly the right way, and each leads to its own ending. Amend your answers to find the others.
-- **A case file** collects every ending you file during your visit: ten in total, redacted until found.
+- **Alternative dispositions:** eight answers across the four tracks are wrong in exactly the right way, and each leads to its own ending. Amend your answers to find the others.
+- **A case file** collects every ending you file during your visit: twelve in total, redacted until found.
 
 In choice rooms, submissions are final: a wrong answer is stamped REJECTED and stays on file. Answers that lead to alternative endings can always be taken back.
 
 Every ending shows a performance review with your assistance requests, confessed violations, time in system and a rating. The clock runs from the moment you open the form and stops whenever you reach an ending, so it's there for anyone who wants to speedrun.
 
-Finish all three tracks, and the form will finally have nothing left to ask you.
+Finish the Standard, Management and Legal tracks, and the form will finally have nothing left to ask you. (The Intern track is optional.)
 
 ## Implementation notes
 
 - Native form validation (`required` and exact, case-insensitive `pattern`s) checks typed answers.
 - Radio buttons, checkboxes and a `<select>` hold choice answers.
-- Masthead radio buttons switch between the Standard, Management and Legal tracks.
+- Masthead radio buttons switch between the Intern, Standard, Management and Legal tracks.
 - CSS `:valid`, `:checked` and `:has()` control the progression, feedback, endings and progress rail.
 - `<details>` elements hold policy documents and hidden violations. Hints are radio buttons, so once requested they stay logged.
 - CSS counters show "n / 5" progress, tally hints and violations for the scorecard, and count filed dispositions in the case file.

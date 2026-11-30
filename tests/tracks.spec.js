@@ -8,13 +8,20 @@ test('standard track is shown by default', async ({ page }) => {
   await expect(page.locator('#compliance')).toBeVisible();
   await expect(page.locator('#management')).toBeHidden();
   await expect(page.locator('#legal')).toBeHidden();
+  await expect(page.locator('#intern')).toBeHidden();
   await expect(page.locator('.button--standard')).toBeVisible();
   await expect(page.locator('.button--management')).toBeHidden();
   await expect(page.locator('.button--legal')).toBeHidden();
+  await expect(page.locator('.button--intern')).toBeHidden();
+});
+
+test('the Intern track is listed first, as the place to start', async ({ page }) => {
+  await expect(page.locator('.track-option').first()).toContainText('Intern track');
+  await expect(page.locator('.track-option').first()).toContainText('Start with this one');
 });
 
 test('each track shows only its own main and Begin button', async ({ page }) => {
-  for (const [track, main, button] of [['management', '#management', '.button--management'], ['legal', '#legal', '.button--legal'], ['standard', '#compliance', '.button--standard']]) {
+  for (const [track, main, button] of [['management', '#management', '.button--management'], ['legal', '#legal', '.button--legal'], ['intern', '#intern', '.button--intern'], ['standard', '#compliance', '.button--standard']]) {
     await selectTrack(page, track);
     await expect(page.locator('main.shell:visible')).toHaveCount(1);
     await expect(page.locator(main)).toBeVisible();

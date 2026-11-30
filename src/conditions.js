@@ -5,7 +5,7 @@
 // src/index.html refers to them as {{NAME}}; scripts/build.js expands them into index.html.
 // A condition may use other conditions. Never put one inside :has(): :has() cannot be nested.
 //
-// Naming: STD_ = Standard track, MGT_ = Management track, LEG_ = Legal track. The digits list the rooms that are
+// Naming: STD_ = Standard track, MGT_ = Management track, LEG_ = Legal track, INT_ = Intern track. The digits list the rooms that are
 // solved, so STD_123 means "Rooms 1, 2 and 3 are solved".
 
 module.exports = {
@@ -58,4 +58,16 @@ module.exports = {
   LEG_CLAUSETEN: '{{LEG_123}}{{LEG_SURVIVAL_ALL}}', // L4, ticking "You" as well
   LEG_ALT: ':is({{LEG_SELFGOVERNING}}, {{LEG_CLAUSETEN}})',
   LEG_ANY_ENDING: ':is({{LEG_DONE}}, {{LEG_SELFGOVERNING}}, {{LEG_CLAUSETEN}})',
+
+  // ---- Intern track (a tutorial; not required for the final disposition) ----
+  INT_TAG_OK: ':has(#i-tag-title:checked):has(#i-tag-start:checked):not(:has(#i-tag-name:checked, #i-tag-salary:checked))',
+  INT_EXIT_OK: ':has(#i-out-title:valid):has(#i-out-coffee:valid)',
+  INT_1: ':has(#i-title:valid)',
+  INT_12: '{{INT_1}}:has(#i-machine:checked)',
+  INT_123: '{{INT_12}}{{INT_TAG_OK}}',
+  INT_1234: '{{INT_123}}:has(#i-notyet:checked):not(:has(#i-stopped:checked))',
+  INT_DONE: '{{INT_1234}}{{INT_EXIT_OK}}',
+  INT_HIRED: '{{INT_123}}:has(#i-stopped:checked)', // I4, "I have stopped asking"
+  INT_ALT: ':is({{INT_HIRED}})',
+  INT_ANY_ENDING: ':is({{INT_DONE}}, {{INT_HIRED}})',
 };

@@ -1,6 +1,6 @@
 // Rejected submissions in every track's choice rooms (Legal has its own tests in legal.spec.js).
 const { test, expect } = require('@playwright/test');
-const { open, selectTrack, std, mgt, reach, countIncrements } = require('./helpers');
+const { open, selectTrack, std, mgt, int, reach, countIncrements } = require('./helpers');
 
 const ROOMS = [
   // track, room, steps to reach it, wrong options, correct answer, alternative answer, its ending
@@ -8,8 +8,10 @@ const ROOMS = [
   { track: 'standard', room: '#room-3', before: [std.r1, std.r2], wrong: ['contact-family', 'contact-authorities'], correct: 'contact-emergency', alt: 'contact-myself', ending: 'escalation', next: '#room-4' },
   { track: 'management', room: '#room-m2', before: [mgt.m1], wrong: ['q1', 'q2', 'q3', 'q4'], correct: 'q5', alt: 'q0', ending: 'neverhappened', next: '#room-m3' },
   { track: 'management', room: '#room-m3', before: [mgt.m1, mgt.m2], wrong: ['m-delegate-hr', 'm-delegate-manager'], correct: 'm-delegate-replacement', alt: 'm-delegate-self', ending: 'selfmanaged', next: '#room-m4' },
+  { track: 'intern', room: '#room-i2', before: [int.i1], wrong: ['i-manager', 'i-self', 'i-interns'], correct: 'i-machine', alt: null, next: '#room-i3' },
+  { track: 'intern', room: '#room-i4', before: [int.i1, int.i2, int.i3], wrong: ['i-yes'], correct: 'i-notyet', alt: 'i-stopped', ending: 'hired', next: '#room-i5' },
 ];
-const MAIN = { standard: '#compliance', management: '#management' };
+const MAIN = { standard: '#compliance', management: '#management', intern: '#intern' };
 
 test.beforeEach(async ({ page }) => open(page));
 
@@ -38,7 +40,7 @@ for (const r of ROOMS) {
     expect(await rejected(page)).toBe(r.wrong.length);
   });
 
-  test(`${r.room}: the alternative answer is free and can be taken back either way`, async ({ page }) => {
+  if (r.alt) test(`${r.room}: the alternative answer is free and can be taken back either way`, async ({ page }) => {
     await selectTrack(page, r.track);
     for (const step of r.before) await step(page);
     await page.check(`#${r.alt}`);
