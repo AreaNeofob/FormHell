@@ -83,7 +83,7 @@ test.describe('case file', () => {
       if (id === 'escalation') await std.r3(page);
       if (id === 'assumed') for (const c of ['read', 'understand', 'agree', 'waive']) await page.uncheck(`#${c}`);
       if (id === 'neverhappened') await page.selectOption('#m-quarter', 'Q5');
-      if (id === 'selfgoverning') await page.selectOption('#l-law', 'form');
+      if (id === 'selfgoverning') await page.selectOption('#l-law', 'schedule');
       if (id === 'clauseten') await page.uncheck('#l-you');
     }
     expect(await filedCount(page)).toBe(10);
