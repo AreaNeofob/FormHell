@@ -18,7 +18,7 @@ The game unfolds down a single page. Each cleared room reveals the next one. Cho
 
 - **Standard escape:** Identity Verification, Temporal Compliance, Emergency Contact, Consent to Be Processed and the Exit Interview.
 - **Management track:** a harder route with headcount planning, budget allocation, delegation, a backdated termination and sign-off.
-- **Legal track:** read the contract first, including its Schedules and their amendments. Definitions, a signature, governing law, a survival clause and execution, all decided by the fine print.
+- **Legal track:** read the contract first, including its Schedules and their amendments. Submissions are final: wrong answers stay on file. Definitions, a signature, governing law, a survival clause and execution, all decided by the fine print.
 
 Each track has its own endings, hints and hidden violations.
 

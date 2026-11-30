@@ -49,25 +49,17 @@ Open questions:
 ### Making the Legal track harder still
 The Legal track was reworked around cross-references and amendments (see the build plan). Further ideas, roughly in order:
 
-- **Suggested next: the guessing penalty (below), starting with the Legal track.** Its choice rooms (L1, L3) are still the easiest to brute-force, and "submissions are final" fits a contract.
 - **Answers behind violations:** put a needed fact in a footnote that is also a violation. Players then choose between reading it (and losing "Exemplary") and working it out another way.
 - **A derived answer in L5:** instead of repeating earlier answers, ask for something computed from them, e.g. the exact clause reference that governs your exit ("15, as amended by C4").
 - **Vaguer hints:** Legal hints could just point to a clause or Schedule ("See Schedule C") instead of nearly giving the answer.
 
 ### A penalty for guessing ("rejected submissions")
-Today a choice room can be solved by clicking every option until one works, at no cost. A penalty would make guessing a decision. It also fits the theme: submissions are final.
+Built for the Legal track's choice rooms, L1 and L3 (see "Rejected submissions" in the build plan): wrong options are one-way, stamped REJECTED, counted on the scorecard and cost the Exemplary rating. Alternative-disposition answers stay free.
 
-- **How it could work without JavaScript:** wrong options in choice rooms become one-way, like hints. Choosing one stamps it `REJECTED`, it can't be unselected, and it stays on file even after the right answer is chosen. Technically the options would be checkboxes (or lone radios) styled as a choice list, and the room is solved when the correct option is checked, whatever else is.
-- **Scoring:** the scorecard gets an "Incorrect submissions: n" row (CSS counters), and "Exemplary" requires zero. Possibly a new rating for many rejections ("Persistent applicant").
-- **Constraints:**
-  - Alternative-disposition answers (Immediately, Myself, Q0, Yourself, No law, ticking yourself in L4) are not wrong, so they must stay penalty-free and amendable. Otherwise exploring for endings gets punished.
-  - Text rooms can't count attempts without JavaScript (every keystroke changes the value), so the penalty covers choice rooms only: Rooms 2–3, M2–M3, L1, L3.
-  - Room 4 and L4 are multi-checkbox puzzles. There, a penalty would mean any forbidden box ticked is logged permanently, which needs separate design.
-- **Open question:** a gentler alternative is to count wrong answers without making them permanent. But CSS can only see the current state, so a count that disappears when corrected wouldn't stop guessing.
-
-## 3. Replayability
-
-The case file, the alternative dispositions and the processing-time clock are built (see the build plan). Further ideas:
+Still to decide or build:
+- **Standard and Management choice rooms** (Rooms 2–3, M2–M3). The same technique applies. Their alternative answers (Immediately, Myself, Q0, Yourself) must stay amendable, like "No law" in L3, for example as checkboxes that override the answer. M2 is a dropdown and would become a list, like L3.
+- **Multi-checkbox puzzles** (Room 4, L4): there, a penalty would mean any forbidden box ticked is logged permanently. This needs its own design, because the boxes must stay toggleable to reach the right combination and the alternative endings.
+- **Text rooms** can't count attempts without JavaScript, so they stay penalty-free.
 
 ### Par times
 Reward fast runs on top of the clock: "Processed within regulation time" on the scorecard when a track is finished under, say, 5 minutes. CSS can't compare numbers in a selector, but container style queries can test a custom property's value. `@container style(--clock-m: 0)` through `style(--clock-m: 4)` would cover "under 5 minutes" with equality checks only. Browser support for style queries on custom properties needs checking first (Firefox especially). The clock's `--clock-m`/`--clock-s` properties already inherit, so any element can be the query container.

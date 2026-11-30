@@ -339,7 +339,7 @@ The track opens with an always-visible **Agreement** panel (`#agreement`, not a 
 
 > Clause 4. You may terminate this Agreement at any time… Who may terminate this Agreement?
 
-Clause 1 says "You" means the Applicant except where Schedule B says otherwise. Schedule B lists clause 4, but amendment C1 deletes it. **Answer: The Applicant** (`#l-applicant`). The Company is the naive answer and is wrong, as are Both parties and Nobody. Each has its own message. A redacted definition hides the violation `#v-definition`.
+Clause 1 says "You" means the Applicant except where Schedule B says otherwise. Schedule B lists clause 4, but amendment C1 deletes it. **Answer: The Applicant** (`#l-applicant`). The Company is the naive answer and is wrong, as are Both parties and Nobody. Each is a rejected submission (see below) with its own message. A redacted definition hides the violation `#v-definition`.
 
 ### L2 — Signature
 
@@ -351,9 +351,9 @@ Clause 2.1 points to Schedule A (THE APPLICANT), and amendment C2 renames you. *
 
 > Select the law that governs this Agreement.
 
-Clause 11 says "the laws of the place where it is read". C3 makes that "signed", and clause 2.2 says it's signed in Schedule A. **Answer: The laws of Schedule A** (`<select>`, option `#lq-schedule`). The other options are plausible but wrong: the laws of this form (the naive answer), Swedish law, the laws of the Department.
+Clause 11 says "the laws of the place where it is read". C3 makes that "signed", and clause 2.2 says it's signed in Schedule A. **Answer: The laws of Schedule A** (`#lq-schedule`). L3 is a list of submissions, not a dropdown, because a dropdown option can't be made permanent. The other options are plausible but wrong, and each is a rejected submission: the laws of this form (the naive answer), Swedish law, the laws of the Department.
 
-**Alternative disposition — Self-governing agreement:** clause 12 (no law → clause 12 governs) is unchanged. Choosing **No law** (`#lq-none`) still leads there.
+**Alternative disposition — Self-governing agreement:** clause 12 (no law → clause 12 governs) is unchanged. **No law** (`#lq-none`) is a checkbox, not a submission, so it can be ticked and unticked freely, even after the correct answer. While it's ticked, it overrides the answer and leads to *Self-governing agreement*.
 
 ### L4 — Survival
 
@@ -368,6 +368,16 @@ Clause 15 as written lists clauses 3, 5 and 9, but C4 replaces 5 with 7. **Answe
 > Signed by ________ (the Applicant, as named in Schedule A), on behalf of ________ (the party who may terminate under clause 4), under the laws of ________ (clause 11).
 
 **Answers: `THE UNDERSIGNED` / `THE APPLICANT` / `SCHEDULE A`** (`THE LAWS OF SCHEDULE A` is also accepted). The pre-amendment answers are rejected.
+
+### Rejected submissions
+
+"Submissions are final." In L1 and L3, every option is its own **lone radio button** with a unique `name`, so once chosen it can never be unchosen, by click, keyboard or reload state.
+
+- **Wrong options** are `.rejectable` labels. Once chosen, they're stamped **REJECTED**: struck through, red, `pointer-events: none`. They stay on file after the right answer is found.
+- **Wrong-answer messages:** L1 shows one per rejected option. L3 shows "Jurisdiction declined and filed". Both hide once the room is solved; the stamps stay.
+- **Scoring:** each rejection increments the `rejected` counter (`.rejectable:has(input:checked)`). Legal scorecards show "Rejected submissions: n", and Exemplary requires zero.
+- **Room conditions:** the room is solved when the correct option is checked, whatever else is. In L3, "No law" being ticked overrides that (`LEG_123` requires `:not(:has(#lq-none:checked))`).
+- **Alternative dispositions are never submissions,** so exploring for endings isn't punished. L4's checkboxes aren't covered yet; see the roadmap.
 
 ### Endings, ratings, violations and hints
 
@@ -503,7 +513,7 @@ The top-right corner of the opening screen shows `Control No. DEA-0-0-0001` in s
 
 - **Bump it by one in every pull request that changes the game** (`0001` → `0002` …), keeping four digits. Docs-only and test-only changes don't bump it.
 - The number lives in one place: `<p class="control-no">` in the masthead of `src/index.html`.
-- Version history: `0001` is the release after the processing-time clock (PR #13). `0002` introduced the build step. `0003` is the accessibility pass. `0004` adds the Legal track. `0005` removes printing from the endings. `0006` fixes the layout on iPhone Safari. `0007` makes the Legal track harder (Agreement panel, Schedules and amendments).
+- Version history: `0001` is the release after the processing-time clock (PR #13). `0002` introduced the build step. `0003` is the accessibility pass. `0004` adds the Legal track. `0005` removes printing from the endings. `0006` fixes the layout on iPhone Safari. `0007` makes the Legal track harder (Agreement panel, Schedules and amendments). `0008` adds rejected submissions to Legal L1 and L3.
 
 ## Build step
 
@@ -553,7 +563,7 @@ What the suite covers:
 | `management.spec.js` | Management route, every wrong answer, M4 date formats, arrow keys, un-solving. |
 | `dispositions.spec.js` | All ten endings (rail, scorecard), alternative answers, amending, the case file. |
 | `layout.spec.js` | At iPhone width (390 px): nothing is wider than the screen on the opening screen or on any track and its ending; the case file follows an ending without a large gap; the loading percentage reaches 99. |
-| `legal.spec.js` | Legal route, every wrong answer, accepted spellings, un-solving, the clock on a legal ending. |
+| `legal.spec.js` | Legal route, the Agreement, every naive and wrong answer, accepted spellings, un-solving, rejected submissions (permanent, counted, cost Exemplary; "No law" stays free), the clock on a legal ending. |
 | `scoring.spec.js` | Hints (click and keyboard), violations, ratings per track, hidden-track counting. |
 | `finale.spec.js` | Final disposition for all 12 ending combinations, the both-alternatives line, un-solving, Cancel. |
 | `clock.spec.js` | Clock runs, freezes, resumes on amend and track switch, `MM:SS`, reduced motion. |
