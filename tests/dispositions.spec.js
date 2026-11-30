@@ -13,7 +13,7 @@ for (const [id, e] of Object.entries(ENDINGS)) {
     await expect(page.locator(`${main} .progress-label--secret`)).toBeVisible({ visible: e.alternative });
     await expect(page.locator(`${main} .progress-label--standard`)).toBeVisible({ visible: !e.alternative });
     expect(await countIncrements(page, `${main} .steps .step`, 'resolved')).toBe(5);
-    await expect(page.locator(`#${id} .scorecard dd`).nth(3)).toHaveText(e.alternative ? 'Claimed' : 'Unclaimed');
+    await expect(page.locator(`#${id} .scorecard dt:text-is('Alternative disposition') + dd`)).toHaveText(e.alternative ? 'Claimed' : 'Unclaimed');
   });
 }
 
@@ -83,7 +83,7 @@ test.describe('case file', () => {
       if (id === 'escalation') await std.r3(page);
       if (id === 'assumed') for (const c of ['read', 'understand', 'agree', 'waive']) await page.uncheck(`#${c}`);
       if (id === 'neverhappened') await page.selectOption('#m-quarter', 'Q5');
-      if (id === 'selfgoverning') await page.selectOption('#l-law', 'schedule');
+      if (id === 'selfgoverning') { await page.uncheck('#lq-none'); await page.check('#lq-schedule'); }
       if (id === 'clauseten') await page.uncheck('#l-you');
     }
     expect(await filedCount(page)).toBe(10);

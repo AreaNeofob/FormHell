@@ -40,7 +40,7 @@ const leg = {
   // Answers as amended by Schedule C
   l1: (p) => p.check('#l-applicant'),
   l2: (p) => p.fill('#l-signature', 'the undersigned'),
-  l3: (p) => p.selectOption('#l-law', 'schedule'),
+  l3: (p) => p.check('#lq-schedule'),
   l4: async (p) => { for (const id of ['l-c3', 'l-c7', 'l-c9']) await p.check(`#${id}`); },
   l5: async (p) => {
     for (const [id, v] of [['l-exec-name', 'The Undersigned'], ['l-exec-party', 'the applicant'], ['l-exec-law', 'schedule a']]) await p.fill(`#${id}`, v);
@@ -57,7 +57,7 @@ const ENDINGS = {
   selfmanaged: { track: 'management', alternative: true, reach: async (p) => { await mgt.m1(p); await mgt.m2(p); await p.check('#m-delegate-self'); } },
   neverhappened: { track: 'management', alternative: true, reach: async (p) => { await mgt.m1(p); await p.selectOption('#m-quarter', 'Q0'); } },
   executed: { track: 'legal', alternative: false, reach: async (p) => { await leg.l1(p); await leg.l2(p); await leg.l3(p); await leg.l4(p); await leg.l5(p); } },
-  selfgoverning: { track: 'legal', alternative: true, reach: async (p) => { await leg.l1(p); await leg.l2(p); await p.selectOption('#l-law', 'none'); } },
+  selfgoverning: { track: 'legal', alternative: true, reach: async (p) => { await leg.l1(p); await leg.l2(p); await p.check('#lq-none'); } },
   clauseten: { track: 'legal', alternative: true, reach: async (p) => { await leg.l1(p); await leg.l2(p); await leg.l3(p); await leg.l4(p); await p.check('#l-you'); } },
 };
 const MAIN = { standard: '#compliance', management: '#management', legal: '#legal' };

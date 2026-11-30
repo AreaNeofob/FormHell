@@ -323,7 +323,7 @@
     .hint:has(input:checked) .hint-logged, .hint:has(input:checked) .hint-text { display: block; }
 
     /* Scorecard: CSS counters tally open hints and confessed violations */
-    body { counter-reset: hints violations; }
+    body { counter-reset: hints violations rejected; }
     .hint:has(input:checked) { counter-increment: hints; }
     .violation:has(input:checked) { counter-increment: violations; }
     .scorecard { margin: 1.6rem 0; border-block: 1px dashed currentColor; padding: 1rem 0; }
@@ -332,6 +332,7 @@
     .scorecard dd { margin: 0; font: 800 1rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-align: right; }
     .count--hints::before { content: counter(hints) " / 3"; }
     .count--violations::before { content: counter(violations) " / 3"; }
+    .count--rejected::before { content: counter(rejected); }
     .rank { display: none; margin: .9rem 0 0; font-weight: 800; }
     .rank--adequate { display: block; }
     /* Ratings are scoped per track. The masthead violation (#v-clause) counts for both. */
@@ -339,13 +340,13 @@
     body:has(#v-clause:checked):has(#v-redacted:checked):has(#v-footnote:checked) #compliance .rank--adequate,
     body:not(:has(#management .hint input:checked, #management .violation input:checked, #v-clause:checked)) #management .rank--adequate,
     body:has(#v-clause:checked):has(#v-interns:checked):has(#v-record:checked) #management .rank--adequate,
-    body:not(:has(#legal .hint input:checked, #legal .violation input:checked, #v-clause:checked)) #legal .rank--adequate,
+    body:not(:has(#legal .hint input:checked, #legal .violation input:checked, #legal .rejectable input:checked, #v-clause:checked)) #legal .rank--adequate,
     body:has(#v-clause:checked):has(#v-definition:checked):has(#v-dagger:checked) #legal .rank--adequate { display: none; }
     body:not(:has(#compliance .hint input:checked, #compliance .violation input:checked, #v-clause:checked)) #compliance .rank--exemplary,
     body:has(#v-clause:checked):has(#v-redacted:checked):has(#v-footnote:checked) #compliance .rank--offender,
     body:not(:has(#management .hint input:checked, #management .violation input:checked, #v-clause:checked)) #management .rank--exemplary,
     body:has(#v-clause:checked):has(#v-interns:checked):has(#v-record:checked) #management .rank--offender,
-    body:not(:has(#legal .hint input:checked, #legal .violation input:checked, #v-clause:checked)) #legal .rank--exemplary,
+    body:not(:has(#legal .hint input:checked, #legal .violation input:checked, #legal .rejectable input:checked, #v-clause:checked)) #legal .rank--exemplary,
     body:has(#v-clause:checked):has(#v-definition:checked):has(#v-dagger:checked) #legal .rank--offender { display: block; }
 
     .choice-set { margin: 1rem 0; }
@@ -462,20 +463,28 @@
     .agreement-inner { padding: clamp(1.3rem, 4vw, 2.5rem); color: #1f272a; background: var(--paper); box-shadow: 9px 9px 0 #0a0e13, 0 0 0 1px var(--paper-shade); }
     .agreement h2 { margin: .3rem 0 .6rem; color: #18201e; }
     #l-signature { width: min(100%, 20rem); }
-    select:has(#lq-schedule:checked) { border-color: #4e8a45; box-shadow: inset 0 0 0 1px #4e8a45; }
-    select:has(option:not(#lq-schedule):not(#lq-none):not(#q5):not(#q0):not([value=""]):checked) { border-color: var(--red); }
-    .room--definitions:has(#l-company:checked) .feedback--company,
-    .room--definitions:has(#l-both:checked) .feedback--both,
-    .room--definitions:has(#l-nobody:checked) .feedback--nobody,
+    /*
+      Rejected submissions (Legal L1 and L3): each wrong option is a lone radio, so once chosen it stays
+      checked. It is stamped REJECTED, can't be clicked again and counts on the scorecard. The correct
+      answer is a lone radio too. "No law" is a checkbox, because alternative dispositions stay amendable.
+    */
+    .submissions-note { margin: .2rem 0 .8rem; color: #6b3b35; font: 700 .72rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .08em; text-transform: uppercase; }
+    .choice-set .rejectable:has(input:checked) { border-color: var(--red); color: #574c47; background: #efe2dc; text-decoration: line-through; pointer-events: none; }
+    .choice-set .rejectable input:checked { accent-color: var(--red); }
+    .choice-set .rejectable:has(input:checked)::after { content: "Rejected"; display: inline-block; margin-left: .6rem; padding: .05rem .4rem; border: 2px solid var(--red); color: #a7332d; font: 800 .66rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .12em; text-decoration: none; text-transform: uppercase; transform: rotate(-3deg); }
+    .rejectable:has(input:checked) { counter-increment: rejected; }
+    .room--definitions:not(:has(#l-applicant:checked)):has(#l-company:checked) .feedback--company,
+    .room--definitions:not(:has(#l-applicant:checked)):has(#l-both:checked) .feedback--both,
+    .room--definitions:not(:has(#l-applicant:checked)):has(#l-nobody:checked) .feedback--nobody,
     .room--signature:has(.answer:invalid:not(:placeholder-shown)) .feedback--bad,
-    .room--law:has(#l-law option:not(#lq-schedule):not(#lq-none):not([value=""]):checked) .feedback--bad,
+    .room--law:has(.rejectable input:checked):not(:has(#lq-schedule:checked)):not(:has(#lq-none:checked)) .feedback--bad,
     .room--survival:has(#l-c5:checked, #l-c15:checked) .feedback--bad,
     .room--survival:has(#l-you:checked):not(:has(#l-c3:checked):has(#l-c7:checked):has(#l-c9:checked)) .feedback--bad,
     .room--execution:has(input:invalid:not(:placeholder-shown)) .feedback--bad { display: block; animation: alarm .18s linear; }
     .room--definitions:has(#l-company:checked) fieldset { animation: jitter-1 .42s ease-out; }
     .room--definitions:has(#l-both:checked) fieldset { animation: jitter-2 .42s ease-out; }
     .room--definitions:has(#l-nobody:checked) fieldset,
-    .room--law:has(#l-law option:not(#lq-schedule):not(#lq-none):not([value=""]):checked) fieldset,
+    .room--law:has(.rejectable input:checked) fieldset,
     .room--survival:has(#l-c5:checked, #l-c15:checked) fieldset,
     .room--survival:has(#l-you:checked):not(:has(#l-c3:checked):has(#l-c7:checked):has(#l-c9:checked)) fieldset { animation: jitter-3 .42s ease-out; }
 
@@ -483,8 +492,8 @@
     .room--definitions:has(#l-applicant:checked) .stamp,
     .room--signature:has(#l-signature:valid) .feedback--good,
     .room--signature:has(#l-signature:valid) .stamp,
-    .room--law:has(#lq-schedule:checked) .feedback--good,
-    .room--law:has(#lq-schedule:checked) .stamp:not(.stamp--secret),
+    .room--law:has(#lq-schedule:checked):not(:has(#lq-none:checked)) .feedback--good,
+    .room--law:has(#lq-schedule:checked):not(:has(#lq-none:checked)) .stamp:not(.stamp--secret),
     .room--law:has(#lq-none:checked) .feedback--secret,
     .room--law:has(#lq-none:checked) .stamp--secret,
     .room--survival{{LEG_SURVIVAL_OK}} .feedback--good,
@@ -624,7 +633,7 @@
 </head>
 <body>
   <header class="shell masthead">
-    <p class="control-no">Control No. DEA-0-0-0007</p>
+    <p class="control-no">Control No. DEA-0-0-0008</p>
     <p class="eyebrow">Department of Existential Administration · Form 0-0</p>
     <h1>FORM<br>HELL</h1>
     <p class="tagline">There is no cancel button.</p>
@@ -1186,11 +1195,12 @@
               <p class="violation-note">Violation logged. You have been defined.</p>
             </details>
           </div>
-          <div class="choice-set" role="radiogroup" aria-label="Who may terminate this Agreement">
-            <label><input id="l-applicant" type="radio" name="terminate" required> The Applicant</label>
-            <label><input id="l-company" type="radio" name="terminate"> The Company</label>
-            <label><input id="l-both" type="radio" name="terminate"> Both parties</label>
-            <label><input id="l-nobody" type="radio" name="terminate"> Nobody</label>
+          <p class="submissions-note">Submissions are final. Each answer is a separate submission and stays on file.</p>
+          <div class="choice-set" role="group" aria-label="Who may terminate this Agreement">
+            <label><input id="l-applicant" type="radio" name="terminate-applicant" autocomplete="off"> The Applicant</label>
+            <label class="rejectable"><input id="l-company" type="radio" name="terminate-company" autocomplete="off"> The Company</label>
+            <label class="rejectable"><input id="l-both" type="radio" name="terminate-both" autocomplete="off"> Both parties</label>
+            <label class="rejectable"><input id="l-nobody" type="radio" name="terminate-nobody" autocomplete="off"> Nobody</label>
           </div>
           <div class="room-status" role="status">
             <p class="feedback feedback--bad feedback--company">The Company thanks you for your confidence. It is misplaced.</p>
@@ -1229,24 +1239,23 @@
           <legend>L3 · Governing law</legend>
           <p class="system">Jurisdiction lookup</p>
           <h2 id="law-title">Whose rules apply?</h2>
-          <p class="prompt">Select the law that governs this Agreement.</p>
+          <p class="prompt">Submit the law that governs this Agreement.</p>
           <p class="policy"><strong>Clause 11 — Governing law.</strong> This Agreement is governed by the laws of the place where it is read.<br><strong>Clause 12.</strong> If this Agreement is found to be governed by no law, it shall be governed by this clause.</p>
-          <label for="l-law">Governing law</label>
-          <select id="l-law" required>
-            <option value="">Select a jurisdiction…</option>
-            <option value="sweden">Swedish law</option>
-            <option value="department">The laws of the Department</option>
-            <option value="form">The laws of this form</option>
-            <option id="lq-schedule" value="schedule">The laws of Schedule A</option>
-            <option id="lq-none" value="none">No law</option>
-          </select>
+          <p class="submissions-note">Submissions are final. Each answer is a separate submission and stays on file.</p>
+          <div class="choice-set" role="group" aria-label="Governing law">
+            <label class="rejectable"><input id="lq-sweden" type="radio" name="law-sweden" autocomplete="off"> Swedish law</label>
+            <label class="rejectable"><input id="lq-department" type="radio" name="law-department" autocomplete="off"> The laws of the Department</label>
+            <label class="rejectable"><input id="lq-form" type="radio" name="law-form" autocomplete="off"> The laws of this form</label>
+            <label><input id="lq-schedule" type="radio" name="law-schedule" autocomplete="off"> The laws of Schedule A</label>
+            <label><input id="lq-none" type="checkbox" autocomplete="off"> No law</label>
+          </div>
           <div class="hint">
             <label class="hint-request"><input type="radio" name="hint-8" autocomplete="off"> Request assistance</label>
             <p class="hint-logged">Assistance request logged. This cannot be withdrawn.</p>
             <p class="hint-text">Check whether clause 11 still says what it says.</p>
           </div>
           <div class="room-status" role="status">
-            <p class="feedback feedback--bad">Jurisdiction declined. That place has never heard of you.</p>
+            <p class="feedback feedback--bad">Jurisdiction declined and filed. That place has never heard of you.</p>
             <p class="feedback feedback--good">Governing law confirmed. Schedule A has very few laws, all of them about you. <a class="continue" href="#room-l4">Proceed to the next section</a></p>
             <p class="feedback feedback--secret">No law applies. Clause 12 has assumed jurisdiction. <a class="continue" href="#selfgoverning">Proceed to your disposition</a></p>
             <p class="stamp">Jurisdiction established</p>
@@ -1325,6 +1334,7 @@
               <dt>Assistance requests logged</dt><dd class="count count--hints"></dd>
               <dt>Policy violations confessed</dt><dd class="count count--violations"></dd>
               <dt>Time in system</dt><dd class="clock"></dd>
+              <dt>Rejected submissions</dt><dd class="count count--rejected"></dd>
               <dt>Alternative disposition</dt><dd>Unclaimed</dd>
             </dl>
             <p class="rank rank--adequate">Rating: Adequately drafted.</p>
@@ -1349,6 +1359,7 @@
               <dt>Assistance requests logged</dt><dd class="count count--hints"></dd>
               <dt>Policy violations confessed</dt><dd class="count count--violations"></dd>
               <dt>Time in system</dt><dd class="clock"></dd>
+              <dt>Rejected submissions</dt><dd class="count count--rejected"></dd>
               <dt>Alternative disposition</dt><dd>Claimed</dd>
             </dl>
             <p class="rank rank--adequate">Rating: Adequately drafted.</p>
@@ -1373,6 +1384,7 @@
               <dt>Assistance requests logged</dt><dd class="count count--hints"></dd>
               <dt>Policy violations confessed</dt><dd class="count count--violations"></dd>
               <dt>Time in system</dt><dd class="clock"></dd>
+              <dt>Rejected submissions</dt><dd class="count count--rejected"></dd>
               <dt>Alternative disposition</dt><dd>Claimed</dd>
             </dl>
             <p class="rank rank--adequate">Rating: Adequately drafted.</p>

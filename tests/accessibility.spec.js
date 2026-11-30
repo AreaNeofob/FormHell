@@ -46,7 +46,7 @@ test.describe('axe finds no violations', () => {
     await selectTrack(page, 'legal');
     await page.locator('#room-l1 .violation summary').click();
     await page.check('#l-nobody');
-    await leg.l1(page); await leg.l2(page); await page.selectOption('#l-law', 'sweden');
+    await leg.l1(page); await leg.l2(page); await page.check('#lq-sweden');
     await expectNoViolations(page);
   });
 

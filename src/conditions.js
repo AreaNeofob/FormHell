@@ -49,7 +49,7 @@ module.exports = {
   // ---- Legal track: cumulative progress ----
   LEG_1: ':has(#l-applicant:checked)', // clause 4 as amended by C1
   LEG_12: '{{LEG_1}}:has(#l-signature:valid)',
-  LEG_123: '{{LEG_12}}:has(#lq-schedule:checked)', // clause 11 as amended by C3, with clause 2.2
+  LEG_123: '{{LEG_12}}:has(#lq-schedule:checked):not(:has(#lq-none:checked))', // clause 11 as amended by C3, with clause 2.2; "No law" overrides
   LEG_1234: '{{LEG_123}}{{LEG_SURVIVAL_OK}}',
   LEG_DONE: '{{LEG_1234}}{{LEG_EXEC_OK}}',
 
