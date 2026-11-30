@@ -42,14 +42,14 @@ module.exports = {
   MGT_ANY_ENDING: ':is({{MGT_DONE}}, {{MGT_SELFMANAGED}}, {{MGT_NEVERHAPPENED}})',
 
   // ---- Legal track: single rooms ----
-  LEG_SURVIVAL_OK: ':has(#l-c3:checked):has(#l-c5:checked):has(#l-c9:checked):not(:has(#l-c7:checked, #l-you:checked))',
-  LEG_SURVIVAL_ALL: ':has(#l-c3:checked):has(#l-c5:checked):has(#l-c9:checked):has(#l-you:checked):not(:has(#l-c7:checked))',
+  LEG_SURVIVAL_OK: ':has(#l-c3:checked):has(#l-c7:checked):has(#l-c9:checked):not(:has(#l-c5:checked, #l-c15:checked, #l-you:checked))', // as amended by C4
+  LEG_SURVIVAL_ALL: ':has(#l-c3:checked):has(#l-c7:checked):has(#l-c9:checked):has(#l-you:checked):not(:has(#l-c5:checked, #l-c15:checked))',
   LEG_EXEC_OK: ':has(#l-exec-name:valid):has(#l-exec-party:valid):has(#l-exec-law:valid)',
 
   // ---- Legal track: cumulative progress ----
-  LEG_1: ':has(#l-company:checked)',
+  LEG_1: ':has(#l-applicant:checked)', // clause 4 as amended by C1
   LEG_12: '{{LEG_1}}:has(#l-signature:valid)',
-  LEG_123: '{{LEG_12}}:has(#lq-form:checked)',
+  LEG_123: '{{LEG_12}}:has(#lq-schedule:checked)', // clause 11 as amended by C3, with clause 2.2
   LEG_1234: '{{LEG_123}}{{LEG_SURVIVAL_OK}}',
   LEG_DONE: '{{LEG_1234}}{{LEG_EXEC_OK}}',
 

@@ -458,30 +458,33 @@
 
 
     /* Legal track: room-local feedback here; gates use the LEG_ conditions from src/conditions.js. */
+    .agreement { margin: 0 0 3rem; }
+    .agreement-inner { padding: clamp(1.3rem, 4vw, 2.5rem); color: #1f272a; background: var(--paper); box-shadow: 9px 9px 0 #0a0e13, 0 0 0 1px var(--paper-shade); }
+    .agreement h2 { margin: .3rem 0 .6rem; color: #18201e; }
     #l-signature { width: min(100%, 20rem); }
-    select:has(#lq-form:checked) { border-color: #4e8a45; box-shadow: inset 0 0 0 1px #4e8a45; }
-    select:has(option:not(#lq-form):not(#lq-none):not(#q5):not(#q0):not([value=""]):checked) { border-color: var(--red); }
-    .room--definitions:has(#l-applicant:checked) .feedback--applicant,
+    select:has(#lq-schedule:checked) { border-color: #4e8a45; box-shadow: inset 0 0 0 1px #4e8a45; }
+    select:has(option:not(#lq-schedule):not(#lq-none):not(#q5):not(#q0):not([value=""]):checked) { border-color: var(--red); }
+    .room--definitions:has(#l-company:checked) .feedback--company,
     .room--definitions:has(#l-both:checked) .feedback--both,
     .room--definitions:has(#l-nobody:checked) .feedback--nobody,
     .room--signature:has(.answer:invalid:not(:placeholder-shown)) .feedback--bad,
-    .room--law:has(#l-law option:not(#lq-form):not(#lq-none):not([value=""]):checked) .feedback--bad,
-    .room--survival:has(#l-c7:checked) .feedback--bad,
-    .room--survival:has(#l-you:checked):not(:has(#l-c3:checked):has(#l-c5:checked):has(#l-c9:checked)) .feedback--bad,
+    .room--law:has(#l-law option:not(#lq-schedule):not(#lq-none):not([value=""]):checked) .feedback--bad,
+    .room--survival:has(#l-c5:checked, #l-c15:checked) .feedback--bad,
+    .room--survival:has(#l-you:checked):not(:has(#l-c3:checked):has(#l-c7:checked):has(#l-c9:checked)) .feedback--bad,
     .room--execution:has(input:invalid:not(:placeholder-shown)) .feedback--bad { display: block; animation: alarm .18s linear; }
-    .room--definitions:has(#l-applicant:checked) fieldset { animation: jitter-1 .42s ease-out; }
+    .room--definitions:has(#l-company:checked) fieldset { animation: jitter-1 .42s ease-out; }
     .room--definitions:has(#l-both:checked) fieldset { animation: jitter-2 .42s ease-out; }
     .room--definitions:has(#l-nobody:checked) fieldset,
-    .room--law:has(#l-law option:not(#lq-form):not(#lq-none):not([value=""]):checked) fieldset,
-    .room--survival:has(#l-c7:checked) fieldset,
-    .room--survival:has(#l-you:checked):not(:has(#l-c3:checked):has(#l-c5:checked):has(#l-c9:checked)) fieldset { animation: jitter-3 .42s ease-out; }
+    .room--law:has(#l-law option:not(#lq-schedule):not(#lq-none):not([value=""]):checked) fieldset,
+    .room--survival:has(#l-c5:checked, #l-c15:checked) fieldset,
+    .room--survival:has(#l-you:checked):not(:has(#l-c3:checked):has(#l-c7:checked):has(#l-c9:checked)) fieldset { animation: jitter-3 .42s ease-out; }
 
-    .room--definitions:has(#l-company:checked) .feedback--good,
-    .room--definitions:has(#l-company:checked) .stamp,
+    .room--definitions:has(#l-applicant:checked) .feedback--good,
+    .room--definitions:has(#l-applicant:checked) .stamp,
     .room--signature:has(#l-signature:valid) .feedback--good,
     .room--signature:has(#l-signature:valid) .stamp,
-    .room--law:has(#lq-form:checked) .feedback--good,
-    .room--law:has(#lq-form:checked) .stamp:not(.stamp--secret),
+    .room--law:has(#lq-schedule:checked) .feedback--good,
+    .room--law:has(#lq-schedule:checked) .stamp:not(.stamp--secret),
     .room--law:has(#lq-none:checked) .feedback--secret,
     .room--law:has(#lq-none:checked) .stamp--secret,
     .room--survival{{LEG_SURVIVAL_OK}} .feedback--good,
@@ -621,7 +624,7 @@
 </head>
 <body>
   <header class="shell masthead">
-    <p class="control-no">Control No. DEA-0-0-0006</p>
+    <p class="control-no">Control No. DEA-0-0-0007</p>
     <p class="eyebrow">Department of Existential Administration · Form 0-0</p>
     <h1>FORM<br>HELL</h1>
     <p class="tagline">There is no cancel button.</p>
@@ -1148,13 +1151,34 @@
     </nav>
 
     <form class="form--legal" action="#" autocomplete="off">
+      <section id="agreement" class="agreement" aria-labelledby="agreement-title">
+        <div class="agreement-inner">
+          <p class="system">Form 0-0/L · Agreement for the release of the Applicant</p>
+          <h2 id="agreement-title">The Agreement</h2>
+          <p class="prompt">Read in full before proceeding. The rooms below quote individual clauses. The Schedules, and their amendments, apply to all of them.</p>
+          <p class="policy"><strong>Clause 2.1 — Names.</strong> Where this Agreement refers to the Applicant by name, it uses the name given in Schedule A. Any other name is a nickname and has no legal effect.<br><strong>Clause 2.2 — Place of signature.</strong> This Agreement is signed in the signature block (L2), which forms part of Schedule A.<br><strong>Clause 13 — Precedence.</strong> The Schedules form part of this Agreement and prevail over its clauses. Schedule C prevails over everything, including Schedule C.</p>
+          <details class="policy">
+            <summary>Schedule A — The Applicant</summary>
+            <p>Name of the Applicant: THE APPLICANT.<br>Signature block: L2.</p>
+          </details>
+          <details class="policy">
+            <summary>Schedule B — Meaning of “You”</summary>
+            <p>In clauses 4, 9 and 11, “You” means the Company.</p>
+          </details>
+          <details class="policy">
+            <summary>Schedule C — Amendments</summary>
+            <p>C1. In Schedule B, “4, ” is deleted.<br>C2. In Schedule A, “THE APPLICANT” is replaced by “THE UNDERSIGNED”.<br>C3. In clause 11, “read” is replaced by “signed”.<br>C4. In clause 15, “5” is replaced by “7”.<br>C5. Clause 16 is deleted. There was no clause 16. This amendment is precautionary.</p>
+          </details>
+        </div>
+      </section>
+
       <section id="room-l1" class="room room--definitions" aria-labelledby="definitions-title">
         <fieldset>
           <legend>L1 · Definitions</legend>
           <p class="system">Agreement loaded · 15 clauses</p>
           <h2 id="definitions-title">Who may end this?</h2>
           <p class="prompt"><strong>Clause 4.</strong> You may terminate this Agreement at any time, without notice, for any reason or none. Who may terminate this Agreement?</p>
-          <div class="policy"><strong>Clause 1 — Definitions.</strong> In this Agreement:<br>“Agreement” means this form.<br>“Applicant” means the party completing this form.<br>“You” means the Applicant, except in clause 4, where “You” means the Company.<br>“Company” means the Department of Existential Administration.
+          <div class="policy"><strong>Clause 1 — Definitions.</strong> In this Agreement:<br>“Agreement” means this form.<br>“Applicant” means the party completing this form.<br>“You” means the Applicant, except where Schedule B says otherwise.<br>“Company” means the Department of Existential Administration.
             <details class="violation redacted">
               <summary>“Violation” means ██████████</summary>
               <p>“Violation” means reading this definition.</p>
@@ -1169,10 +1193,10 @@
             <label><input id="l-nobody" type="radio" name="terminate"> Nobody</label>
           </div>
           <div class="room-status" role="status">
-            <p class="feedback feedback--bad feedback--applicant">“You” means the Applicant everywhere except where it matters.</p>
+            <p class="feedback feedback--bad feedback--company">The Company thanks you for your confidence. It is misplaced.</p>
             <p class="feedback feedback--bad feedback--both">Both parties cannot do anything together. They have never met.</p>
-            <p class="feedback feedback--bad feedback--nobody">Somebody may. Read clause 4 with the definitions open.</p>
-            <p class="feedback feedback--good">Correct. The Company may terminate this Agreement whenever it likes. You may watch. <a class="continue" href="#room-l2">Proceed to the next section</a></p>
+            <p class="feedback feedback--bad feedback--nobody">Somebody may. The Agreement is quite clear, eventually.</p>
+            <p class="feedback feedback--good">Correct. As amended, you may terminate this Agreement at any time. It is the only thing you may do at any time. <a class="continue" href="#room-l2">Proceed to the next section</a></p>
             <p class="stamp">Terms defined</p>
           </div>
         </fieldset>
@@ -1184,17 +1208,17 @@
           <p class="system">Signature block</p>
           <h2 id="signature-title">Sign here.</h2>
           <p class="prompt">Sign the Agreement below.</p>
-          <p class="policy"><strong>Clause 2.1 — Names.</strong> Where this Agreement refers to the Applicant by name, the Applicant’s name shall be “the Applicant”. Any other name is a nickname and has no legal effect.</p>
+          <p class="policy">Sign with your name as this Agreement gives it (clause 2.1).</p>
           <label for="l-signature">Signature</label>
-          <input class="answer" id="l-signature" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Sign here" required pattern="[Tt][Hh][Ee] [Aa][Pp][Pp][Ll][Ii][Cc][Aa][Nn][Tt]">
+          <input class="answer" id="l-signature" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Sign here" required pattern="[Tt][Hh][Ee] [Uu][Nn][Dd][Ee][Rr][Ss][Ii][Gg][Nn][Ee][Dd]">
           <div class="hint">
             <label class="hint-request"><input type="radio" name="hint-7" autocomplete="off"> Request assistance</label>
             <p class="hint-logged">Assistance request logged. This cannot be withdrawn.</p>
-            <p class="hint-text">Sign with the name the Agreement gives you, not the one your parents did.</p>
+            <p class="hint-text">The Agreement names you somewhere other than here, and then changes its mind.</p>
           </div>
           <div class="room-status" role="status">
-            <p class="feedback feedback--bad">Signature rejected. That is a nickname.</p>
-            <p class="feedback feedback--good">Signature accepted. It looks exactly like everyone else’s. <a class="continue" href="#room-l3">Proceed to the next section</a></p>
+            <p class="feedback feedback--bad">Signature rejected. That is not the name on file.</p>
+            <p class="feedback feedback--good">Signature accepted. The undersigned has been undersigned. <a class="continue" href="#room-l3">Proceed to the next section</a></p>
             <p class="stamp">Duly signed</p>
           </div>
         </fieldset>
@@ -1211,19 +1235,19 @@
           <select id="l-law" required>
             <option value="">Select a jurisdiction…</option>
             <option value="sweden">Swedish law</option>
-            <option value="usa">The laws of the United States</option>
-            <option value="international">International law</option>
-            <option id="lq-form" value="form">The laws of this form</option>
+            <option value="department">The laws of the Department</option>
+            <option value="form">The laws of this form</option>
+            <option id="lq-schedule" value="schedule">The laws of Schedule A</option>
             <option id="lq-none" value="none">No law</option>
           </select>
           <div class="hint">
             <label class="hint-request"><input type="radio" name="hint-8" autocomplete="off"> Request assistance</label>
             <p class="hint-logged">Assistance request logged. This cannot be withdrawn.</p>
-            <p class="hint-text">Where are you reading this Agreement? Not where you are sitting.</p>
+            <p class="hint-text">Check whether clause 11 still says what it says.</p>
           </div>
           <div class="room-status" role="status">
             <p class="feedback feedback--bad">Jurisdiction declined. That place has never heard of you.</p>
-            <p class="feedback feedback--good">Governing law confirmed. The laws of this form are short, strict and already in force. <a class="continue" href="#room-l4">Proceed to the next section</a></p>
+            <p class="feedback feedback--good">Governing law confirmed. Schedule A has very few laws, all of them about you. <a class="continue" href="#room-l4">Proceed to the next section</a></p>
             <p class="feedback feedback--secret">No law applies. Clause 12 has assumed jurisdiction. <a class="continue" href="#selfgoverning">Proceed to your disposition</a></p>
             <p class="stamp">Jurisdiction established</p>
             <p class="stamp stamp--secret">Self-governing</p>
@@ -1247,13 +1271,14 @@
           <div class="choice-set" role="group" aria-label="What survives termination">
             <label><input id="l-c3" type="checkbox"> Clause 3 (Confidentiality)</label>
             <label><input id="l-c5" type="checkbox"> Clause 5 (Non-disparagement of the Company)</label>
-            <label><input id="l-c7" type="checkbox"> Clause 7 (Salary)</label>
+            <label><input id="l-c7" type="checkbox"> Clause 7 (Repayment of onboarding costs)</label>
             <label><input id="l-c9" type="checkbox"> Clause 9 (The Company’s right to contact you)</label>
+            <label><input id="l-c15" type="checkbox"> Clause 15 (Survival)</label>
             <label><input id="l-you" type="checkbox"> You</label>
           </div>
           <div class="room-status" role="status">
             <p class="feedback feedback--bad">Survival claim rejected. Only clauses survive, and only some of them.</p>
-            <p class="feedback feedback--good">Survival confirmed. Clauses 3, 5 and 9 will see you out. <a class="continue" href="#room-l5">Proceed to the next section</a></p>
+            <p class="feedback feedback--good">Survival confirmed. Clauses 3, 7 and 9 will see you out, and you will repay your onboarding costs on the way. <a class="continue" href="#room-l5">Proceed to the next section</a></p>
             <p class="feedback feedback--secret">Survival confirmed for all, including you. Only clauses survive termination. Adjusting your classification. <a class="continue" href="#clauseten">Proceed to your disposition</a></p>
             <p class="stamp">Survival noted</p>
             <p class="stamp stamp--secret">Incorporated</p>
@@ -1267,16 +1292,16 @@
           <p class="system">Execution block</p>
           <h2 id="execution-title">Execute the Agreement.</h2>
           <p class="prompt">Complete the execution block. Previous clauses may assist your memory.</p>
-          <p class="policy">Signed by ________ (the Applicant), on behalf of ________ (the party who may terminate), under the laws of ________.</p>
+          <p class="policy">Signed by ________ (the Applicant, as named in Schedule A), on behalf of ________ (the party who may terminate under clause 4), under the laws of ________ (clause 11).</p>
           <div class="split">
-            <label for="l-exec-name">Signed by<input id="l-exec-name" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" required pattern="[Tt][Hh][Ee] [Aa][Pp][Pp][Ll][Ii][Cc][Aa][Nn][Tt]" placeholder="________"></label>
-            <label for="l-exec-party">On behalf of<input id="l-exec-party" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" required pattern="[Tt][Hh][Ee] [Cc][Oo][Mm][Pp][Aa][Nn][Yy]" placeholder="________"></label>
-            <label for="l-exec-law">Under the laws of<input id="l-exec-law" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" required pattern="([Tt][Hh][Ee] [Ll][Aa][Ww][Ss] [Oo][Ff] )?[Tt][Hh][Ii][Ss] [Ff][Oo][Rr][Mm]" placeholder="________"></label>
+            <label for="l-exec-name">Signed by<input id="l-exec-name" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" required pattern="[Tt][Hh][Ee] [Uu][Nn][Dd][Ee][Rr][Ss][Ii][Gg][Nn][Ee][Dd]" placeholder="________"></label>
+            <label for="l-exec-party">On behalf of<input id="l-exec-party" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" required pattern="[Tt][Hh][Ee] [Aa][Pp][Pp][Ll][Ii][Cc][Aa][Nn][Tt]" placeholder="________"></label>
+            <label for="l-exec-law">Under the laws of<input id="l-exec-law" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" required pattern="([Tt][Hh][Ee] [Ll][Aa][Ww][Ss] [Oo][Ff] )?[Ss][Cc][Hh][Ee][Dd][Uu][Ll][Ee] [Aa]" placeholder="________"></label>
           </div>
           <div class="hint">
             <label class="hint-request"><input type="radio" name="hint-9" autocomplete="off"> Request assistance</label>
             <p class="hint-logged">Assistance request logged. This cannot be withdrawn.</p>
-            <p class="hint-text">Every blank repeats an earlier answer: your name under clause 2.1 (L2), who may terminate (L1), and the governing law (L3).</p>
+            <p class="hint-text">Every blank repeats an earlier answer: your name (L2), who may terminate (L1), and the governing law (L3), all as amended.</p>
           </div>
           <div class="room-status" role="status">
             <p class="feedback feedback--bad">Execution failed. The Agreement does not recognise those parties.</p>
@@ -1291,7 +1316,7 @@
           <p class="eyebrow">Form 0-0/L · Disposition complete</p>
           <h2 id="executed-title">Agreement executed.</h2>
           <p>Congratulations, Applicant. The Agreement has been executed, and so, in the legal sense, have you.</p>
-          <p>You are free to go, subject to clauses 3, 5 and 9, which will follow you at a respectful distance.</p>
+          <p>You are free to go, subject to clauses 3, 7 and 9, which will follow you at a respectful distance.</p>
           <label class="file-disposition"><input id="file-executed" type="radio" name="file-executed" autocomplete="off"> File this disposition</label>
           <p class="filed-note">Disposition filed. See your case file below.</p>
           <div class="scorecard">

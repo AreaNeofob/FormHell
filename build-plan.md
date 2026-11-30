@@ -320,43 +320,58 @@ Both have a scorecard with Management-specific ratings: `Adequately managed`, `E
 
 A third route, chosen on the opening screen ("For applicants who would like to read the contract first. Hard. Everything is in writing."). Every answer comes from reading the Agreement's fine print literally. It reuses all the shared components and has its own ink-blue ending style. IDs start with `l-`, conditions with `LEG_`, and the rooms are `#room-l1` … `#room-l5`.
 
+### The Agreement and its Schedules
+
+The track opens with an always-visible **Agreement** panel (`#agreement`, not a room) holding the general clauses and three collapsed Schedules. The rooms quote individual clauses as originally written, and **Schedule C's amendments change most of them**. So the obvious answer in each room is wrong, and players have to connect two or three pieces of text. Clause 13 makes the Schedules prevail over the clauses, and Schedule C over everything.
+
+- **Clause 2.1 — Names:** the Agreement uses the name given in Schedule A.
+- **Clause 2.2 — Place of signature:** signed in the signature block (L2), which forms part of Schedule A.
+- **Schedule A:** Name of the Applicant: THE APPLICANT. Signature block: L2.
+- **Schedule B:** in clauses 4, 9 and 11, "You" means the Company.
+- **Schedule C — Amendments:**
+  - C1 deletes "4, " from Schedule B.
+  - C2 renames the Applicant THE UNDERSIGNED.
+  - C3 changes "read" to "signed" in clause 11.
+  - C4 replaces "5" with "7" in clause 15.
+  - C5 deletes a clause 16 that never existed, as a precaution. This one is a red herring.
+
 ### L1 — Definitions
 
 > Clause 4. You may terminate this Agreement at any time… Who may terminate this Agreement?
 
-The definitions say “You” means the Applicant, *except in clause 4, where “You” means the Company*. **Answer: The Company** (radio `#l-company`). The Applicant, Both parties and Nobody each have their own wrong-answer message. A redacted definition hides the violation `#v-definition` (“Violation” means reading this definition).
+Clause 1 says "You" means the Applicant except where Schedule B says otherwise. Schedule B lists clause 4, but amendment C1 deletes it. **Answer: The Applicant** (`#l-applicant`). The Company is the naive answer and is wrong, as are Both parties and Nobody. Each has its own message. A redacted definition hides the violation `#v-definition`.
 
 ### L2 — Signature
 
 > Sign the Agreement below.
 
-Clause 2.1: where the Agreement refers to the Applicant by name, the Applicant's name shall be “the Applicant”; any other name is a nickname. **Answer: `THE APPLICANT`** (text, case-insensitive). Hint: sign with the name the Agreement gives you.
+Clause 2.1 points to Schedule A (THE APPLICANT), and amendment C2 renames you. **Answer: `THE UNDERSIGNED`** (text, case-insensitive). `THE APPLICANT` is rejected.
 
 ### L3 — Governing law
 
 > Select the law that governs this Agreement.
 
-Clause 11: governed by the laws of the place where it is read. **Answer: The laws of this form** (`<select>`, option `#lq-form`). Swedish, US and international law are wrong. Hint: where are you reading the Agreement?
+Clause 11 says "the laws of the place where it is read". C3 makes that "signed", and clause 2.2 says it's signed in Schedule A. **Answer: The laws of Schedule A** (`<select>`, option `#lq-schedule`). The other options are plausible but wrong: the laws of this form (the naive answer), Swedish law, the laws of the Department.
 
-**Alternative disposition — Self-governing agreement:** clause 12 says that if no law governs the Agreement, clause 12 does. Choosing **No law** (`#lq-none`) hands the Agreement, and you, to clause 12.
+**Alternative disposition — Self-governing agreement:** clause 12 (no law → clause 12 governs) is unchanged. Choosing **No law** (`#lq-none`) still leads there.
 
 ### L4 — Survival
 
 > Tick everything that survives termination of this Agreement.
 
-Clause 15: clauses 3, 5 and 9 survive; nothing else does; the Applicant is not a clause. **Answer: clauses 3, 5 and 9 only** (checkboxes). Clause 7 (Salary) is a distractor, and ticking "You" without all three clauses is rejected. The footnote marker `†` hides the violation `#v-dagger` (the Applicant waives the right to read footnotes).
+Clause 15 as written lists clauses 3, 5 and 9, but C4 replaces 5 with 7. **Answer: clauses 3, 7 and 9 only** (checkboxes). Clause 5 (the naive answer) and clause 15 itself (it survives nothing, itself included) are rejected. So is ticking "You" without exactly 3, 7 and 9. The footnote `†` hides the violation `#v-dagger`.
 
-**Alternative disposition — You are Clause 10:** ticking clauses 3, 5 and 9 *and* "You" is consistent: only clauses survive, so if you survive, you must be a clause.
+**Alternative disposition — You are Clause 10:** clauses 3, 7 and 9 *and* "You".
 
 ### L5 — Execution
 
-> Signed by ________ (the Applicant), on behalf of ________ (the party who may terminate), under the laws of ________.
+> Signed by ________ (the Applicant, as named in Schedule A), on behalf of ________ (the party who may terminate under clause 4), under the laws of ________ (clause 11).
 
-**Answers: `THE APPLICANT` / `THE COMPANY` / `THIS FORM`** (`THE LAWS OF THIS FORM` is also accepted). Hint: every blank repeats an earlier answer.
+**Answers: `THE UNDERSIGNED` / `THE APPLICANT` / `SCHEDULE A`** (`THE LAWS OF SCHEDULE A` is also accepted). The pre-amendment answers are rejected.
 
 ### Endings, ratings, violations and hints
 
-- **Agreement executed:** the normal ending (ink blue). Clauses 3, 5 and 9 "will follow you at a respectful distance".
+- **Agreement executed:** the normal ending (ink blue). Clauses 3, 7 and 9 "will follow you at a respectful distance".
 - **Self-governing agreement** (L3) and **You are Clause 10** (L4): red alternative endings.
 - **Ratings:** `Adequately drafted`, `Exemplary diligence` and `Repeat offender. You are now a precedent.`
 - **Violations:** the masthead `#v-clause` (shared), `#v-definition` (L1) and `#v-dagger` (L4).
@@ -425,7 +440,7 @@ Some answers are wrong but philosophically consistent. Choosing one ends the tra
 | Management | M2 | Q0 | **Departure never happened.** Q0 holds things that never happened, so neither did your departure or your employment. |
 | Management | M3 | Yourself | **Self-management achieved.** The task circulates between you forever. |
 | Legal | L3 | No law | **Self-governing agreement.** Clause 12 governs the Agreement if no law does, and now governs you. |
-| Legal | L4 | Clauses 3, 5, 9 and You | **You are Clause 10.** Only clauses survive termination, so you've been written into the Agreement. |
+| Legal | L4 | Clauses 3, 7, 9 and You | **You are Clause 10.** Only clauses survive termination, so you've been written into the Agreement. |
 
 Every alternative ending:
 
@@ -488,7 +503,7 @@ The top-right corner of the opening screen shows `Control No. DEA-0-0-0001` in s
 
 - **Bump it by one in every pull request that changes the game** (`0001` → `0002` …), keeping four digits. Docs-only and test-only changes don't bump it.
 - The number lives in one place: `<p class="control-no">` in the masthead of `src/index.html`.
-- Version history: `0001` is the release after the processing-time clock (PR #13). `0002` introduced the build step. `0003` is the accessibility pass. `0004` adds the Legal track. `0005` removes printing from the endings. `0006` fixes the layout on iPhone Safari.
+- Version history: `0001` is the release after the processing-time clock (PR #13). `0002` introduced the build step. `0003` is the accessibility pass. `0004` adds the Legal track. `0005` removes printing from the endings. `0006` fixes the layout on iPhone Safari. `0007` makes the Legal track harder (Agreement panel, Schedules and amendments).
 
 ## Build step
 

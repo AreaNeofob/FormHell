@@ -46,6 +46,14 @@ Open questions:
 - A fourth hidden violation per track, or one that only appears after another has been confessed.
 - Extend the case file with achievements beyond endings: every violation confessed, finishing with no assistance, all tracks under par time. Like the case file, it would only last for the current visit.
 
+### Making the Legal track harder still
+The Legal track was reworked around cross-references and amendments (see the build plan). Further ideas, roughly in order:
+
+- **Suggested next: the guessing penalty (below), starting with the Legal track.** Its choice rooms (L1, L3) are still the easiest to brute-force, and "submissions are final" fits a contract.
+- **Answers behind violations:** put a needed fact in a footnote that is also a violation. Players then choose between reading it (and losing "Exemplary") and working it out another way.
+- **A derived answer in L5:** instead of repeating earlier answers, ask for something computed from them, e.g. the exact clause reference that governs your exit ("15, as amended by C4").
+- **Vaguer hints:** Legal hints could just point to a clause or Schedule ("See Schedule C") instead of nearly giving the answer.
+
 ### A penalty for guessing ("rejected submissions")
 Today a choice room can be solved by clicking every option until one works, at no cost. A penalty would make guessing a decision. It also fits the theme: submissions are final.
 

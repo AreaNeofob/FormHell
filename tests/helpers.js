@@ -37,12 +37,13 @@ const mgt = {
 
 // ---- Legal track ----
 const leg = {
-  l1: (p) => p.check('#l-company'),
-  l2: (p) => p.fill('#l-signature', 'the applicant'),
-  l3: (p) => p.selectOption('#l-law', 'form'),
-  l4: async (p) => { for (const id of ['l-c3', 'l-c5', 'l-c9']) await p.check(`#${id}`); },
+  // Answers as amended by Schedule C
+  l1: (p) => p.check('#l-applicant'),
+  l2: (p) => p.fill('#l-signature', 'the undersigned'),
+  l3: (p) => p.selectOption('#l-law', 'schedule'),
+  l4: async (p) => { for (const id of ['l-c3', 'l-c7', 'l-c9']) await p.check(`#${id}`); },
   l5: async (p) => {
-    for (const [id, v] of [['l-exec-name', 'The Applicant'], ['l-exec-party', 'the company'], ['l-exec-law', 'this form']]) await p.fill(`#${id}`, v);
+    for (const [id, v] of [['l-exec-name', 'The Undersigned'], ['l-exec-party', 'the applicant'], ['l-exec-law', 'schedule a']]) await p.fill(`#${id}`, v);
   },
 };
 
