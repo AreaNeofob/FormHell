@@ -6,7 +6,8 @@
     "build": "node scripts/build.js",
     "check": "node scripts/build.js --check",
     "test": "playwright test",
-    "test:chromium": "playwright test --project=chromium"
+    "test:chromium": "playwright test --project=chromium",
+    "screenshots": "node scripts/screenshots.js"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

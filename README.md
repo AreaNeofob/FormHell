@@ -6,6 +6,11 @@
 
 No JavaScript, external assets, libraries, network requests, or saved data are used.
 
+<p>
+  <img src="docs/screenshot-room.png" alt="Room 1, Identity Verification: a wrong name is rejected with “No living identity found in our records.”" width="49%">
+  <img src="docs/screenshot-ending.png" alt="The Intern track's ending, Orientation complete, with a commendation and the performance review" width="49%">
+</p>
+
 ## Play
 
 **[Play Form Hell online](https://areaneofob.github.io/FormHell/)**, or download [index.html](index.html) and open it in a current browser. The game works offline.
@@ -85,6 +90,7 @@ npx playwright install
 npm run build            # regenerate index.html after editing src/
 npm test                 # all three browsers
 npm run test:chromium    # quicker, Chromium only
+npm run screenshots      # regenerate preview.png and the README screenshots in docs/
 ```
 
 **After pulling changes, run `npm install` again whenever `package.json` or `package-lock.json` changed.** `git pull` updates the list of tools but doesn't download them, so a newly added test tool is missing until you do. The symptom is every test failing with `Error: Cannot find module '…'`.

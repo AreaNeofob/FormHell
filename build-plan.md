@@ -430,6 +430,9 @@ FormHell/
 │   ├── index.html  # Source of the game: markup, CSS with {{NAME}} conditions, favicon
 │   └── conditions.js  # The named CSS conditions, defined once
 ├── scripts/build.js   # Expands the conditions and writes index.html (no dependencies)
+├── scripts/screenshots.js  # Regenerates preview.png and docs/screenshot-*.png (npm run screenshots)
+├── preview.png     # Link-preview image (1200 x 630), referenced only by the meta tags
+├── docs/           # README screenshots
 ├── tests/          # Playwright test suite (see Testing); references.json and par-times.json hold the case references and regulation times
 ├── .github/workflows/tests.yml  # Runs the tests in Chromium, Firefox and WebKit
 ├── package.json, playwright.config.js  # Build and test tooling only; the game has no dependencies
@@ -439,7 +442,7 @@ FormHell/
 └── README.md       # Player-facing overview
 ```
 
-The published `index.html` is self-contained: it works offline, uses no libraries, stores no data, makes no network requests and contains no JavaScript.
+The published `index.html` is self-contained: it works offline, uses no libraries, stores no data, makes no network requests and contains no JavaScript. `preview.png` is the one exception to "one file": it exists only for link previews (see Sharing), and the game never loads it.
 
 The game is published with GitHub Pages from `main` (root folder) at <https://areaneofob.github.io/FormHell/>. Every merge to `main` redeploys it automatically. An empty `.nojekyll` file tells Pages to serve the files as they are, without running them through Jekyll, which would otherwise treat the double braces in `src/` and the docs as template code.
 
@@ -613,6 +616,15 @@ Implementation notes:
 - Cancel is a lone radio button, so it cannot be undone. `body:has(#cancel:checked) > :not(.withdrawn)` hides everything else, including the red-alert overlay.
 - The finale also has the `.shell` class, so its margin must keep `auto` on the sides (`margin: 0 auto 4rem`); otherwise it loses the centring.
 
+## Sharing
+
+- **Link previews:** the `<head>` has Open Graph tags (`og:title`, `og:description`, `og:url`, `og:image` with width, height and alt text) and `twitter:card` set to `summary_large_image`. Chat apps and social sites read them to show a card with the title, description and image when the link is pasted. The description doubles as the page's `<meta name="description">`.
+- **Preview image:** `preview.png`, 1200 x 630, at the root of the site, so its URL is `https://areaneofob.github.io/FormHell/preview.png`. Preview services need an absolute URL. The image is the opening screen's title block (eyebrow, FORM HELL, tagline, intro and the 99% loading bar), without the track cards or the control number, so it doesn't go stale with every version.
+- **Meta tags aren't network requests:** the page never fetches `og:image`; only the sites showing the link do. The "loads nothing from the network" test checks `src`/`href` attributes, which these tags don't use.
+- **README screenshots:** `docs/screenshot-room.png` (Room 1 rejecting a wrong name, so no answers are shown) and `docs/screenshot-ending.png` (the Intern ending, with the clock wound forward to a plausible time). They sit side by side at the top of the README.
+- **Regenerating:** `npm run screenshots` (`scripts/screenshots.js`) rebuilds all three images from the built `index.html` with reduced motion. It hides the sticky progress rail for the shots. Run it after visual changes to the opening screen, Room 1 or the endings.
+- **Caching:** preview services cache the image for a while, so a new `preview.png` can take days to show up in existing shares.
+
 ## Printing (removed)
 
 Endings used to have a "View print-ready …" button and a print stylesheet that printed only the unlocked ending as a certificate. HTML can't open the print dialog without JavaScript, so the button could only scroll down to an instruction to press Cmd/Ctrl+P, which looked broken. Printing was dropped in version `0005`: no print buttons, no `@media print` styles, and a source test keeps it that way. Each ending's last line keeps its "Return to Form Hell" link and closing joke.
@@ -623,7 +635,7 @@ The top-right corner of the opening screen shows `Control No. DEA-0-0-0001` in s
 
 - **Bump it by one in every pull request that changes the game** (`0001` → `0002` …), keeping four digits. Docs-only and test-only changes don't bump it.
 - The number lives in one place: `<p class="control-no">` in the masthead of `src/index.html`.
-- Version history: `0001` is the release after the processing-time clock (PR #13). `0002` introduced the build step. `0003` is the accessibility pass. `0004` adds the Legal track. `0005` removes printing from the endings. `0006` fixes the layout on iPhone Safari. `0007` makes the Legal track harder (Agreement panel, Schedules and amendments). `0008` adds rejected submissions to Legal L1 and L3. `0009` rolls them out to Rooms 2–3 and M2–M3. `0010` adds the Intern track. `0011` gives every single-answer room five or six options with identical markers. `0012` orders the case file like the track cards. `0013` adds commendations for flawless tracks. `0014` adds case references. `0015` adds departmental objectives. `0016` adds regulation (par) times. `0017` adds the HR track.
+- Version history: `0001` is the release after the processing-time clock (PR #13). `0002` introduced the build step. `0003` is the accessibility pass. `0004` adds the Legal track. `0005` removes printing from the endings. `0006` fixes the layout on iPhone Safari. `0007` makes the Legal track harder (Agreement panel, Schedules and amendments). `0008` adds rejected submissions to Legal L1 and L3. `0009` rolls them out to Rooms 2–3 and M2–M3. `0010` adds the Intern track. `0011` gives every single-answer room five or six options with identical markers. `0012` orders the case file like the track cards. `0013` adds commendations for flawless tracks. `0014` adds case references. `0015` adds departmental objectives. `0016` adds regulation (par) times. `0017` adds the HR track. `0018` adds link-preview tags.
 
 ## Rejected submissions
 
@@ -700,7 +712,7 @@ What the suite covers:
 |---|---|
 | `accessibility.spec.js` | axe scans of key states (including a claimed commendation, the restore panel and the objectives), status regions in every room, proceed links and their targets, readable text for the clock and case file, the red-flash limit. |
 | `build.spec.js` | `index.html` is up to date with `src/`, plus the build script's expansion and error handling, the same output from a CRLF (Windows) checkout, and `.gitattributes` forcing LF. |
-| `static.spec.js` | Ground rules checked in the source: no JavaScript, no network loads, no `:has()` inside `:has()`, no `min`/`max`/`step` or number/date inputs, autocorrect off on text answers, the control number, unique one-way radios (hints, filing, commendation claims, cancel). |
+| `static.spec.js` | Ground rules checked in the source: no JavaScript, no network loads, no `:has()` inside `:has()`, no `min`/`max`/`step` or number/date inputs, autocorrect off on text answers, the control number, unique one-way radios (hints, filing, commendation claims, cancel), link-preview tags with a 1200 x 630 `preview.png`, and the README's screenshots existing. |
 | `standard.spec.js` | Standard route, every wrong answer, letter case, un-solving, red alert. |
 | `management.spec.js` | Management route, every wrong answer, M4 date formats, arrow keys, un-solving. |
 | `dispositions.spec.js` | All fourteen endings (rail, scorecard), alternative answers, amending, the case file. |

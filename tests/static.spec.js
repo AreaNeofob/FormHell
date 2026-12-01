@@ -62,6 +62,29 @@ test('has no print feature (dropped on purpose)', () => {
   expect(html).not.toMatch(/print-ready|escape-link/i);
 });
 
+test('has link-preview tags whose image exists in the repo and is 1200 x 630', () => {
+  const meta = (attr, name) => (html.match(new RegExp(`<meta ${attr}="${name}" content="([^"]*)">`)) || [])[1];
+  const site = 'https://areaneofob.github.io/FormHell/';
+  expect(meta('property', 'og:url')).toBe(site);
+  for (const name of ['og:title', 'og:description', 'og:image:alt']) expect(meta('property', name)).toBeTruthy();
+  expect(meta('property', 'og:description')).toBe(meta('name', 'description'));
+  expect(meta('name', 'twitter:card')).toBe('summary_large_image');
+  const image = meta('property', 'og:image');
+  expect(image.startsWith(site)).toBe(true);
+  const png = fs.readFileSync(path.join(__dirname, '..', image.slice(site.length)));
+  expect(png.subarray(1, 4).toString()).toBe('PNG');
+  // Width and height are the first two fields of the IHDR chunk
+  expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
+  expect([meta('property', 'og:image:width'), meta('property', 'og:image:height')]).toEqual(['1200', '630']);
+});
+
+test('the README screenshots exist', () => {
+  const readme = fs.readFileSync(path.join(__dirname, '..', 'README.md'), 'utf8');
+  const images = [...readme.matchAll(/!\[[^\]]*\]\(([^)]+)\)|<img src="([^"]+)"/g)].map((m) => m[1] || m[2]);
+  expect(images.length).toBeGreaterThan(0);
+  for (const image of images) expect(fs.existsSync(path.join(__dirname, '..', image)), image).toBe(true);
+});
+
 test('has a version number disguised as a control number', () => {
   expect(html).toMatch(/<p class="control-no">Control No\. DEA-0-0-\d{4}<\/p>/);
 });
