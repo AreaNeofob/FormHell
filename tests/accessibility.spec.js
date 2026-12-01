@@ -4,6 +4,7 @@ const path = require('path');
 const { test, expect } = require('@playwright/test');
 const AxeBuilder = require('@axe-core/playwright').default;
 const { open, std, mgt, leg, reach, selectTrack } = require('./helpers');
+const REF = require('./references.json');
 
 // Animations (fade-ins, stamps) would otherwise be measured mid-fade, giving false contrast failures.
 test.use({ reducedMotion: 'reduce' });
@@ -41,6 +42,14 @@ test.describe('axe finds no violations', () => {
     await reach(page, 'oriented');
     await expectNoViolations(page);
     await page.locator('#oriented .claim-commendation').click();
+    await expectNoViolations(page);
+  });
+
+  test('restore panel with accepted and rejected references', async ({ page }) => {
+    await page.locator('#restore summary').click();
+    await page.fill('#ref-oriented', 'IN1-0000');
+    await page.fill('#ref-approved', REF.approved);
+    await page.fill('#ref-legal', REF.legal);
     await expectNoViolations(page);
   });
 
