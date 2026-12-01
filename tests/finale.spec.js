@@ -19,6 +19,15 @@ test('the Intern track alone does not unlock it', async ({ page }) => {
   await expect(page.locator('.finale')).toBeHidden();
 });
 
+test('does not need the HR track, and HR alone does not unlock it', async ({ page }) => {
+  await reach(page, 'returned');
+  await reach(page, 'approved');
+  await reach(page, 'severance');
+  await expect(page.locator('.finale')).toBeHidden();
+  await reach(page, 'executed');
+  await expect(page.locator('.finale')).toBeVisible();
+});
+
 test('is hidden until all three tracks have an ending', async ({ page }) => {
   await reach(page, 'approved');
   await expect(page.locator('.finale')).toBeHidden();

@@ -32,7 +32,7 @@ test('opening screen fits a phone', async ({ page }) => {
   await expectFitsScreen(page);
 });
 
-for (const [track, ending] of [['standard', 'approved'], ['management', 'severance'], ['legal', 'executed'], ['intern', 'oriented']]) {
+for (const [track, ending] of [['standard', 'approved'], ['management', 'severance'], ['legal', 'executed'], ['intern', 'oriented'], ['hr', 'returned']]) {
   test(`${track} track and its ending fit a phone`, async ({ page }) => {
     await selectTrack(page, track);
     await expectFitsScreen(page);

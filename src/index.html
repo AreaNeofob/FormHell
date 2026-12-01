@@ -121,7 +121,7 @@
 
     form { padding-top: 2.5rem; }
     .room, .ending { display: none; }
-    .room--identity, .room--headcount, .room--definitions, .room--orientation { display: block; }
+    .room--identity, .room--headcount, .room--definitions, .room--orientation, .room--label { display: block; }
     /* Hidden visually but read by screen readers */
     .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     /* "Proceed" links in completion messages, for keyboard and screen-reader users */
@@ -308,6 +308,7 @@
     .violation summary { width: fit-content; font-weight: 400; color: #8a8f86; list-style: none; }
     .violation summary::-webkit-details-marker { display: none; }
     .violation[open] summary { color: var(--red); }
+    main .violation[open] summary { color: #a3261d; } /* on paper; the bright red is for the dark masthead */
     .violation p, .violation label { margin: .45rem 0 0; color: #5a3a35; }
     .masthead .violation summary { color: #4d5a63; }
     /* Version number, disguised as a form control number. The last group is the version: bump it in every change to the game. */
@@ -351,7 +352,9 @@
     body:not(:has(#legal .hint input:checked, #legal .violation input:checked, #legal .rejectable input:checked, #v-clause:checked)) #legal .rank--adequate,
     body:has(#v-clause:checked):has(#v-definition:checked):has(#v-dagger:checked) #legal .rank--adequate,
     body:not(:has(#intern .hint input:checked, #intern .violation input:checked, #intern .rejectable input:checked, #v-clause:checked)) #intern .rank--adequate,
-    body:has(#v-clause:checked):has(#v-handbook:checked):has(#v-salary:checked) #intern .rank--adequate { display: none; }
+    body:has(#v-clause:checked):has(#v-handbook:checked):has(#v-salary:checked) #intern .rank--adequate,
+    body:not(:has(#hr .hint input:checked, #hr .violation input:checked, #hr .rejectable input:checked, #v-clause:checked)) #hr .rank--adequate,
+    body:has(#v-clause:checked):has(#v-reason:checked):has(#v-envelope:checked) #hr .rank--adequate { display: none; }
     body:not(:has(#compliance .hint input:checked, #compliance .violation input:checked, #compliance .rejectable input:checked, #v-clause:checked)) #compliance .rank--exemplary,
     body:has(#v-clause:checked):has(#v-redacted:checked):has(#v-footnote:checked) #compliance .rank--offender,
     body:not(:has(#management .hint input:checked, #management .violation input:checked, #management .rejectable input:checked, #v-clause:checked)) #management .rank--exemplary,
@@ -359,7 +362,9 @@
     body:not(:has(#legal .hint input:checked, #legal .violation input:checked, #legal .rejectable input:checked, #v-clause:checked)) #legal .rank--exemplary,
     body:has(#v-clause:checked):has(#v-definition:checked):has(#v-dagger:checked) #legal .rank--offender,
     body:not(:has(#intern .hint input:checked, #intern .violation input:checked, #intern .rejectable input:checked, #v-clause:checked)) #intern .rank--exemplary,
-    body:has(#v-clause:checked):has(#v-handbook:checked):has(#v-salary:checked) #intern .rank--offender { display: block; }
+    body:has(#v-clause:checked):has(#v-handbook:checked):has(#v-salary:checked) #intern .rank--offender,
+    body:not(:has(#hr .hint input:checked, #hr .violation input:checked, #hr .rejectable input:checked, #v-clause:checked)) #hr .rank--exemplary,
+    body:has(#v-clause:checked):has(#v-reason:checked):has(#v-envelope:checked) #hr .rank--offender { display: block; }
 
     .choice-set { margin: 1rem 0; }
     .choice-set label { padding: .22rem .3rem; }
@@ -389,26 +394,32 @@
     /* Track selection: one radio pair in the masthead decides which <main> is shown. */
     .tracks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(11.5rem, 100%), 1fr)); min-inline-size: 0; gap: .8rem; max-width: 62rem; margin: 0; border: 0; padding: 0; color: inherit; background: none; box-shadow: none; }
     .tracks legend { margin-bottom: .6rem; }
+    /* Five tracks: three cards, then two wider ones, on screens with room for three across */
+    @media (min-width: 46rem) { .tracks { grid-template-columns: repeat(6, minmax(0, 1fr)); } .track-option { grid-column: span 2; } .track-option:nth-of-type(n+4) { grid-column: span 3; } }
     .track-option { display: block; width: auto; margin: 0; border: 1px solid var(--line); padding: .8rem .9rem; color: #c6c5bb; background: rgb(255 255 255 / .03); }
     .track-option strong { display: block; color: var(--paper); font-size: 1.02rem; }
     .track-option small { display: block; margin-top: .2rem; font-size: .86rem; }
     .track-option input { margin-right: .4rem; accent-color: var(--amber); }
     .track-option:has(input:checked) { border-color: var(--amber); background: rgb(245 181 71 / .1); }
     .track-option:has(input:focus-visible) { outline: 3px solid #fff; outline-offset: 3px; }
-    .button--management, .button--legal, .button--intern { display: none; }
-    #management, #legal, #intern { display: none; }
+    .button--management, .button--legal, .button--intern, .button--hr { display: none; }
+    #management, #legal, #intern, #hr { display: none; }
     body:has(#mode-management:checked) #compliance,
     body:has(#mode-management:checked) .button--standard,
     body:has(#mode-legal:checked) #compliance,
     body:has(#mode-legal:checked) .button--standard,
     body:has(#mode-intern:checked) #compliance,
-    body:has(#mode-intern:checked) .button--standard { display: none; }
+    body:has(#mode-intern:checked) .button--standard,
+    body:has(#mode-hr:checked) #compliance,
+    body:has(#mode-hr:checked) .button--standard { display: none; }
     body:has(#mode-management:checked) #management,
     body:has(#mode-management:checked) .button--management,
     body:has(#mode-legal:checked) #legal,
     body:has(#mode-legal:checked) .button--legal,
     body:has(#mode-intern:checked) #intern,
-    body:has(#mode-intern:checked) .button--intern { display: block; }
+    body:has(#mode-intern:checked) .button--intern,
+    body:has(#mode-hr:checked) #hr,
+    body:has(#mode-hr:checked) .button--hr { display: block; }
 
     /* Management Track inputs */
     #m-headcount { width: min(100%, 10rem); }
@@ -586,6 +597,55 @@
     .ending--intern .eyebrow { color: #24605c; }
     .ending--intern .quiet { color: #2f4a48; }
 
+    /* HR track: optional, like Intern. You review applicant 4471, whose file holds the Standard track's answers. */
+    .personnel-file { margin: 0 0 3rem; }
+    .personnel-file .agreement-inner { border-top: 6px solid #6a3f78; }
+    .personnel-file dl { display: grid; grid-template-columns: minmax(8rem, max-content) minmax(0, 1fr); gap: .35rem 1rem; margin: 1rem 0 0; }
+    .personnel-file dt { color: #5a4a60; font: 700 .72rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .1em; text-transform: uppercase; padding-top: .15rem; }
+    .personnel-file dd { margin: 0; font-weight: 700; }
+    #h-label { width: min(100%, 12rem); }
+    .room--label:has(#h-label:invalid:not(:placeholder-shown)) .feedback--bad,
+    .room--service:not(:has(#h-longer:checked)):has(.rejectable input:checked) .feedback--bad,
+    .room--notify:has(#h-notify-family:checked, #h-notify-authorities:checked, #h-notify-applicant:checked, #h-notify-manager:checked) .feedback--bad,
+    .room--decision:not(:has(#h-return:checked, #h-conflict:checked)):has(.rejectable input:checked) .feedback--bad,
+    .room--slip:has(input:invalid:not(:placeholder-shown)) .feedback--bad { display: block; animation: alarm .18s linear; }
+    .room--service:has(.rejectable input:checked) fieldset,
+    .room--notify:has(#h-notify-family:checked, #h-notify-authorities:checked, #h-notify-applicant:checked, #h-notify-manager:checked) fieldset,
+    .room--decision:has(.rejectable input:checked) fieldset { animation: jitter-3 .42s ease-out; }
+    .room--label:has(#h-label:valid) .feedback--good,
+    .room--label:has(#h-label:valid) .stamp,
+    .room--service:has(#h-longer:checked) .feedback--good,
+    .room--service:has(#h-longer:checked) .stamp,
+    .room--notify{{HR_NOTIFY_OK}} .feedback--good,
+    .room--notify{{HR_NOTIFY_OK}} .stamp,
+    .room--decision:has(#h-return:checked):not(:has(#h-conflict:checked)) .feedback--good,
+    .room--decision:has(#h-return:checked):not(:has(#h-conflict:checked)) .stamp:not(.stamp--secret),
+    .room--decision:has(#h-conflict:checked) .feedback--secret,
+    .room--decision:has(#h-conflict:checked) .stamp--secret,
+    .room--slip{{HR_SLIP_OK}} .feedback--good,
+    .room--slip{{HR_SLIP_OK}} .stamp { display: block; }
+
+    form{{HR_1}} .room--service,
+    form{{HR_12}} .room--notify,
+    form{{HR_123}} .room--decision,
+    form{{HR_1234}} .room--slip,
+    form{{HR_DONE}} .ending--hr,
+    form{{HR_CONFLICT}} .ending--conflict { display: block; }
+
+    body{{HR_1}} #hr .steps .step:nth-child(1),
+    body{{HR_12}} #hr .steps .step:nth-child(2),
+    body{{HR_123}} #hr .steps .step:nth-child(3),
+    body{{HR_1234}} #hr .steps .step:nth-child(4),
+    body{{HR_DONE}} #hr .steps .step:nth-child(5) { border-color: var(--green); background: var(--green); box-shadow: 0 0 12px var(--green); counter-increment: resolved; }
+    body{{HR_ALT}} #hr .steps .step { border-color: var(--red); background: var(--red); box-shadow: 0 0 12px var(--red); counter-increment: resolved; }
+    body{{HR_ALT}} #hr .progress-label--standard { display: none; }
+    body{{HR_ALT}} #hr .progress-label--secret { display: block; }
+
+    .ending--hr .ending-inner { border-color: #6a3f78; color: #2a1830; background: #ece1f0; }
+    .ending--hr h2 { color: #5a2f68; }
+    .ending--hr .eyebrow { color: #63386f; }
+    .ending--hr .quiet { color: #4c3a52; }
+
     /*
       Final disposition: all three tracks have reached any of their endings (STD_ANY_ENDING, MGT_ANY_ENDING, LEG_ANY_ENDING).
       Those conditions are :is() lists of :has() chains, which is allowed; only :has() inside :has() is not.
@@ -629,7 +689,9 @@
     body:has(#file-selfgoverning:checked, #ref-selfgoverning:valid) .disp--selfgoverning .disp-name,
     body:has(#file-clauseten:checked, #ref-clauseten:valid) .disp--clauseten .disp-name,
     body:has(#file-oriented:checked, #ref-oriented:valid) .disp--oriented .disp-name,
-    body:has(#file-hired:checked, #ref-hired:valid) .disp--hired .disp-name { display: inline; }
+    body:has(#file-hired:checked, #ref-hired:valid) .disp--hired .disp-name,
+    body:has(#file-returned:checked, #ref-returned:valid) .disp--returned .disp-name,
+    body:has(#file-conflict:checked, #ref-conflict:valid) .disp--conflict .disp-name { display: inline; }
     body:has(#file-approved:checked, #ref-approved:valid) .disp--approved .disp-redacted,
     body:has(#file-assumed:checked, #ref-assumed:valid) .disp--assumed .disp-redacted,
     body:has(#file-perpetual:checked, #ref-perpetual:valid) .disp--perpetual .disp-redacted,
@@ -641,7 +703,9 @@
     body:has(#file-selfgoverning:checked, #ref-selfgoverning:valid) .disp--selfgoverning .disp-redacted,
     body:has(#file-clauseten:checked, #ref-clauseten:valid) .disp--clauseten .disp-redacted,
     body:has(#file-oriented:checked, #ref-oriented:valid) .disp--oriented .disp-redacted,
-    body:has(#file-hired:checked, #ref-hired:valid) .disp--hired .disp-redacted { display: none; }
+    body:has(#file-hired:checked, #ref-hired:valid) .disp--hired .disp-redacted,
+    body:has(#file-returned:checked, #ref-returned:valid) .disp--returned .disp-redacted,
+    body:has(#file-conflict:checked, #ref-conflict:valid) .disp--conflict .disp-redacted { display: none; }
     body:has(#file-approved:checked, #ref-approved:valid) .disp--approved,
     body:has(#file-assumed:checked, #ref-assumed:valid) .disp--assumed,
     body:has(#file-perpetual:checked, #ref-perpetual:valid) .disp--perpetual,
@@ -653,9 +717,11 @@
     body:has(#file-selfgoverning:checked, #ref-selfgoverning:valid) .disp--selfgoverning,
     body:has(#file-clauseten:checked, #ref-clauseten:valid) .disp--clauseten,
     body:has(#file-oriented:checked, #ref-oriented:valid) .disp--oriented,
-    body:has(#file-hired:checked, #ref-hired:valid) .disp--hired { counter-increment: filed; }
+    body:has(#file-hired:checked, #ref-hired:valid) .disp--hired,
+    body:has(#file-returned:checked, #ref-returned:valid) .disp--returned,
+    body:has(#file-conflict:checked, #ref-conflict:valid) .disp--conflict { counter-increment: filed; }
     .casefile-count { margin: 0; font: 800 1rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-    .casefile-count::before { content: counter(filed) " / 12 dispositions filed"; }
+    .casefile-count::before { content: counter(filed) " / 14 dispositions filed"; }
     .casefile-complete { display: none; margin: .6rem 0 0; color: #7d201b; font-weight: 700; }
     body{{ALL_FILED}} .casefile-complete { display: block; }
 
@@ -672,7 +738,7 @@
     /*
       Track timers for regulation (par) times: one minutes/seconds pair per track, also on <body>.
       A track's timer runs only while that track is selected and not showing one of its endings.
-      The list order is: clock-s, clock-m, then -s and -m for intern, standard, management, legal.
+      The list order is: clock-s, clock-m, then -s and -m for intern, standard, management, legal, hr.
     */
     @property --int-m { syntax: "<integer>"; inherits: true; initial-value: 0; }
     @property --int-s { syntax: "<integer>"; inherits: true; initial-value: 0; }
@@ -682,6 +748,8 @@
     @property --mgt-s { syntax: "<integer>"; inherits: true; initial-value: 0; }
     @property --leg-m { syntax: "<integer>"; inherits: true; initial-value: 0; }
     @property --leg-s { syntax: "<integer>"; inherits: true; initial-value: 0; }
+    @property --hr-m { syntax: "<integer>"; inherits: true; initial-value: 0; }
+    @property --hr-s { syntax: "<integer>"; inherits: true; initial-value: 0; }
     @keyframes track-int-s { from { --int-s: 0; } to { --int-s: 60; } }
     @keyframes track-int-m { from { --int-m: 0; } to { --int-m: 99; } }
     @keyframes track-std-s { from { --std-s: 0; } to { --std-s: 60; } }
@@ -690,15 +758,19 @@
     @keyframes track-mgt-m { from { --mgt-m: 0; } to { --mgt-m: 99; } }
     @keyframes track-leg-s { from { --leg-s: 0; } to { --leg-s: 60; } }
     @keyframes track-leg-m { from { --leg-m: 0; } to { --leg-m: 99; } }
-    body { animation: clock-s 60s steps(60, end) infinite, clock-m 5940s steps(99, end) forwards, track-int-s 60s steps(60, end) infinite, track-int-m 5940s steps(99, end) forwards, track-std-s 60s steps(60, end) infinite, track-std-m 5940s steps(99, end) forwards, track-mgt-s 60s steps(60, end) infinite, track-mgt-m 5940s steps(99, end) forwards, track-leg-s 60s steps(60, end) infinite, track-leg-m 5940s steps(99, end) forwards; animation-play-state: running, running, paused, paused, running, running, paused, paused, paused, paused; }
-    body:has(#mode-intern:checked) { animation-play-state: running, running, running, running, paused, paused, paused, paused, paused, paused; }
-    body:has(#mode-standard:checked) { animation-play-state: running, running, paused, paused, running, running, paused, paused, paused, paused; }
-    body:has(#mode-management:checked) { animation-play-state: running, running, paused, paused, paused, paused, running, running, paused, paused; }
-    body:has(#mode-legal:checked) { animation-play-state: running, running, paused, paused, paused, paused, paused, paused, running, running; }
+    @keyframes track-hr-s { from { --hr-s: 0; } to { --hr-s: 60; } }
+    @keyframes track-hr-m { from { --hr-m: 0; } to { --hr-m: 99; } }
+    body { animation: clock-s 60s steps(60, end) infinite, clock-m 5940s steps(99, end) forwards, track-int-s 60s steps(60, end) infinite, track-int-m 5940s steps(99, end) forwards, track-std-s 60s steps(60, end) infinite, track-std-m 5940s steps(99, end) forwards, track-mgt-s 60s steps(60, end) infinite, track-mgt-m 5940s steps(99, end) forwards, track-leg-s 60s steps(60, end) infinite, track-leg-m 5940s steps(99, end) forwards, track-hr-s 60s steps(60, end) infinite, track-hr-m 5940s steps(99, end) forwards; animation-play-state: running, running, paused, paused, running, running, paused, paused, paused, paused, paused, paused; }
+    body:has(#mode-intern:checked) { animation-play-state: running, running, running, running, paused, paused, paused, paused, paused, paused, paused, paused; }
+    body:has(#mode-standard:checked) { animation-play-state: running, running, paused, paused, running, running, paused, paused, paused, paused, paused, paused; }
+    body:has(#mode-management:checked) { animation-play-state: running, running, paused, paused, paused, paused, running, running, paused, paused, paused, paused; }
+    body:has(#mode-legal:checked) { animation-play-state: running, running, paused, paused, paused, paused, paused, paused, running, running, paused, paused; }
+    body:has(#mode-hr:checked) { animation-play-state: running, running, paused, paused, paused, paused, paused, paused, paused, paused, running, running; }
     body:has(#mode-standard:checked){{STD_ANY_ENDING}},
     body:has(#mode-management:checked){{MGT_ANY_ENDING}},
     body:has(#mode-legal:checked){{LEG_ANY_ENDING}},
-    body:has(#mode-intern:checked){{INT_ANY_ENDING}} { animation-play-state: paused; }
+    body:has(#mode-intern:checked){{INT_ANY_ENDING}},
+    body:has(#mode-hr:checked){{HR_ANY_ENDING}} { animation-play-state: paused; }
     .clock::before { counter-reset: clock-m var(--clock-m) clock-s var(--clock-s); content: counter(clock-m, decimal-leading-zero) ":" counter(clock-s, decimal-leading-zero); }
     .progress-clock { margin: 0; color: var(--muted); font: 700 .72rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .08em; }
     .finale-time { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
@@ -722,7 +794,8 @@
     body:not(:has(#intern .hint input:checked, #intern .violation input:checked, #intern .rejectable input:checked, #v-clause:checked)) #intern .commendation,
     body:not(:has(#compliance .hint input:checked, #compliance .violation input:checked, #compliance .rejectable input:checked, #v-clause:checked)) #compliance .commendation,
     body:not(:has(#management .hint input:checked, #management .violation input:checked, #management .rejectable input:checked, #v-clause:checked)) #management .commendation,
-    body:not(:has(#legal .hint input:checked, #legal .violation input:checked, #legal .rejectable input:checked, #v-clause:checked)) #legal .commendation { display: block; }
+    body:not(:has(#legal .hint input:checked, #legal .violation input:checked, #legal .rejectable input:checked, #v-clause:checked)) #legal .commendation,
+    body:not(:has(#hr .hint input:checked, #hr .violation input:checked, #hr .rejectable input:checked, #v-clause:checked)) #hr .commendation { display: block; }
 
     .casefile-subhead { margin: 1.4rem 0 0; }
     .commendations { display: grid; gap: .35rem; margin: .6rem 0; padding-left: 0; list-style: none; counter-reset: none; }
@@ -732,15 +805,18 @@
     body:has(#claim-oriented:checked, #claim-hired:checked, #ref-intern:valid) .comm--intern .comm-yes,
     body:has(#claim-approved:checked, #claim-assumed:checked, #claim-perpetual:checked, #claim-escalation:checked, #ref-standard:valid) .comm--standard .comm-yes,
     body:has(#claim-severance:checked, #claim-selfmanaged:checked, #claim-neverhappened:checked, #ref-management:valid) .comm--management .comm-yes,
-    body:has(#claim-executed:checked, #claim-selfgoverning:checked, #claim-clauseten:checked, #ref-legal:valid) .comm--legal .comm-yes { display: inline; }
+    body:has(#claim-executed:checked, #claim-selfgoverning:checked, #claim-clauseten:checked, #ref-legal:valid) .comm--legal .comm-yes,
+    body:has(#claim-returned:checked, #claim-conflict:checked, #ref-hr:valid) .comm--hr .comm-yes { display: inline; }
     body:has(#claim-oriented:checked, #claim-hired:checked, #ref-intern:valid) .comm--intern .comm-no,
     body:has(#claim-approved:checked, #claim-assumed:checked, #claim-perpetual:checked, #claim-escalation:checked, #ref-standard:valid) .comm--standard .comm-no,
     body:has(#claim-severance:checked, #claim-selfmanaged:checked, #claim-neverhappened:checked, #ref-management:valid) .comm--management .comm-no,
-    body:has(#claim-executed:checked, #claim-selfgoverning:checked, #claim-clauseten:checked, #ref-legal:valid) .comm--legal .comm-no { display: none; }
+    body:has(#claim-executed:checked, #claim-selfgoverning:checked, #claim-clauseten:checked, #ref-legal:valid) .comm--legal .comm-no,
+    body:has(#claim-returned:checked, #claim-conflict:checked, #ref-hr:valid) .comm--hr .comm-no { display: none; }
     body:has(#claim-oriented:checked, #claim-hired:checked, #ref-intern:valid) .comm--intern,
     body:has(#claim-approved:checked, #claim-assumed:checked, #claim-perpetual:checked, #claim-escalation:checked, #ref-standard:valid) .comm--standard,
     body:has(#claim-severance:checked, #claim-selfmanaged:checked, #claim-neverhappened:checked, #ref-management:valid) .comm--management,
-    body:has(#claim-executed:checked, #claim-selfgoverning:checked, #claim-clauseten:checked, #ref-legal:valid) .comm--legal { counter-increment: commended; }
+    body:has(#claim-executed:checked, #claim-selfgoverning:checked, #claim-clauseten:checked, #ref-legal:valid) .comm--legal,
+    body:has(#claim-returned:checked, #claim-conflict:checked, #ref-hr:valid) .comm--hr { counter-increment: commended; }
     .casefile { counter-reset: filed commended; }
     /* Departmental objectives (opening screen) */
     .objectives { max-width: 62rem; margin: 1.4rem 0 0; color: #c6c5bb; counter-reset: objectives; }
@@ -775,6 +851,9 @@
     @container not (style(--mgt-m: 0) or style(--mgt-m: 1) or style(--mgt-m: 2) or style(--mgt-m: 3) or style(--mgt-m: 4) or style(--mgt-m: 5)) { #management .par-no { display: inline; } #management .par-na { display: none; } }
     @container style(--leg-m: 0) or style(--leg-m: 1) or style(--leg-m: 2) or style(--leg-m: 3) or style(--leg-m: 4) or style(--leg-m: 5) or style(--leg-m: 6) or style(--leg-m: 7) { #legal .par-yes { display: inline; } #legal .par-na { display: none; } }
     @container not (style(--leg-m: 0) or style(--leg-m: 1) or style(--leg-m: 2) or style(--leg-m: 3) or style(--leg-m: 4) or style(--leg-m: 5) or style(--leg-m: 6) or style(--leg-m: 7)) { #legal .par-no { display: inline; } #legal .par-na { display: none; } }
+    #hr .track-clock::before { counter-reset: tm var(--hr-m) ts var(--hr-s); content: counter(tm, decimal-leading-zero) ":" counter(ts, decimal-leading-zero); }
+    @container style(--hr-m: 0) or style(--hr-m: 1) or style(--hr-m: 2) or style(--hr-m: 3) or style(--hr-m: 4) or style(--hr-m: 5) { #hr .par-yes { display: inline; } #hr .par-na { display: none; } }
+    @container not (style(--hr-m: 0) or style(--hr-m: 1) or style(--hr-m: 2) or style(--hr-m: 3) or style(--hr-m: 4) or style(--hr-m: 5)) { #hr .par-no { display: inline; } #hr .par-na { display: none; } }
     .finale-par { display: none; }
     .finale-par .ref-code { color: var(--amber); }
     @container (style(--std-m: 0) or style(--std-m: 1) or style(--std-m: 2) or style(--std-m: 3) or style(--std-m: 4)) and (style(--mgt-m: 0) or style(--mgt-m: 1) or style(--mgt-m: 2) or style(--mgt-m: 3) or style(--mgt-m: 4) or style(--mgt-m: 5)) and (style(--leg-m: 0) or style(--leg-m: 1) or style(--leg-m: 2) or style(--leg-m: 3) or style(--leg-m: 4) or style(--leg-m: 5) or style(--leg-m: 6) or style(--leg-m: 7)) {
@@ -810,7 +889,7 @@
     .ref-row:has(input:not(:focus):not(:placeholder-shown):invalid) .ref-bad { display: inline; }
 
     .commendations-count { margin: 0; font: 800 1rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-    .commendations-count::before { content: counter(commended) " / 4 tracks commended"; }
+    .commendations-count::before { content: counter(commended) " / 5 tracks commended"; }
     .commendations-complete { display: none; margin: .6rem 0 0; color: #6b500c; font-weight: 700; }
     body{{ALL_COMMENDED}} .commendations-complete { display: block; }
 
@@ -830,12 +909,12 @@
 
     @media (max-width: 520px) { .progress { padding-inline: .2rem; } .progress-label { font-size: .58rem; } }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
-    @media (prefers-reduced-motion: reduce) { body { animation-duration: 60s, 5940s, 60s, 5940s, 60s, 5940s, 60s, 5940s, 60s, 5940s !important; } }
+    @media (prefers-reduced-motion: reduce) { body { animation-duration: 60s, 5940s, 60s, 5940s, 60s, 5940s, 60s, 5940s, 60s, 5940s, 60s, 5940s !important; } }
   </style>
 </head>
 <body>
   <header class="shell masthead">
-    <p class="control-no">Control No. DEA-0-0-0016</p>
+    <p class="control-no">Control No. DEA-0-0-0017</p>
     <p class="eyebrow">Department of Existential Administration · Form 0-0</p>
     <h1>FORM<br>HELL</h1>
     <p class="tagline">There is no cancel button.</p>
@@ -847,17 +926,19 @@
       <label class="track-option"><input id="mode-standard" type="radio" name="mode" checked autocomplete="off"><strong>Standard escape</strong><small>For applicants who wish to leave.</small></label>
       <label class="track-option"><input id="mode-management" type="radio" name="mode" autocomplete="off"><strong>Management track</strong><small>For applicants who would rather run the form. Harder. No prerequisites; management has never had any.</small></label>
       <label class="track-option"><input id="mode-legal" type="radio" name="mode" autocomplete="off"><strong>Legal track</strong><small>For applicants who would like to read the contract first. Hard. Everything is in writing.</small></label>
+      <label class="track-option"><input id="mode-hr" type="radio" name="mode" autocomplete="off"><strong>HR track</strong><small>For applicants who would rather process someone else. Medium. Best after the Standard escape, whose answers it uses.</small></label>
     </fieldset>
     <a class="button button--standard" href="#compliance">Begin compliance</a>
     <a class="button button--management" href="#management">Begin management onboarding</a>
     <a class="button button--legal" href="#legal">Begin legal review</a>
     <a class="button button--intern" href="#intern">Begin orientation</a>
+    <a class="button button--hr" href="#hr">Begin case review</a>
     <details class="objectives">
       <summary>Departmental objectives</summary>
       <p>Optional, and therefore expected. Met objectives are ticked for the current visit; case references keep them for the next.</p>
       <ul class="objective-list">
         <li class="obj obj--final"><span class="obj-mark" aria-hidden="true"></span>Reach the final disposition.<span class="visually-hidden obj-no"> Not met.</span><span class="obj-yes"><span class="visually-hidden"> Met.</span> <span class="ref-code obj-ref">FIN-D4PH</span></span></li>
-        <li class="obj obj--filed"><span class="obj-mark" aria-hidden="true"></span>File all twelve dispositions.<span class="visually-hidden obj-no"> Not met.</span><span class="obj-yes"><span class="visually-hidden"> Met.</span></span></li>
+        <li class="obj obj--filed"><span class="obj-mark" aria-hidden="true"></span>File all fourteen dispositions.<span class="visually-hidden obj-no"> Not met.</span><span class="obj-yes"><span class="visually-hidden"> Met.</span></span></li>
         <li class="obj obj--commended"><span class="obj-mark" aria-hidden="true"></span>Be commended on every track.<span class="visually-hidden obj-no"> Not met.</span><span class="obj-yes"><span class="visually-hidden"> Met.</span></span></li>
         <li class="obj obj--violations"><span class="obj-mark" aria-hidden="true"></span>Confess every policy violation.<span class="visually-hidden obj-no"> Not met.</span><span class="obj-yes"><span class="visually-hidden"> Met.</span> <span class="ref-code obj-ref">VIO-9RMM</span></span></li>
         <li class="obj obj--par"><span class="obj-mark" aria-hidden="true"></span>Finish the Standard, Management and Legal tracks within regulation time.<span class="visually-hidden obj-no"> Not met.</span><span class="obj-yes"><span class="visually-hidden"> Met.</span> <span class="ref-code obj-ref">PAR-KCM7</span></span></li>
@@ -1929,6 +2010,245 @@
     </form>
   </main>
 
+  <main id="hr" class="shell">
+    <nav class="progress" aria-label="Case review progress">
+      <p class="progress-label progress-label--standard">Review steps completed</p>
+      <p class="progress-label progress-label--secret">You are the human resource</p>
+      <div class="progress-meter">
+        <p class="progress-clock"><span class="visually-hidden">Time in system </span><span class="clock"></span></p>
+        <div class="steps" aria-hidden="true">
+          <span class="step" aria-hidden="true"></span><span class="step" aria-hidden="true"></span><span class="step" aria-hidden="true"></span><span class="step" aria-hidden="true"></span><span class="step" aria-hidden="true"></span>
+        </div>
+        <p class="progress-count"></p>
+      </div>
+    </nav>
+
+    <form class="form--hr" action="#" autocomplete="off">
+      <section id="hr-file" class="agreement personnel-file" aria-labelledby="hr-file-title">
+        <div class="agreement-inner">
+          <p class="system">Form 0-0/HR · Exit request received for review</p>
+          <h2 id="hr-file-title">Personnel file no. 4471</h2>
+          <p class="prompt">You have been assigned an applicant’s exit request. Their file is below. Process it according to the HR Policies quoted in each step.</p>
+          <dl>
+            <dt>Name</dt><dd>UNASSIGNED</dd>
+            <dt>Start date</dt><dd>Before</dd>
+            <dt>Emergency contact</dt><dd>The emergency</dd>
+            <dt>Consent on file</dt><dd>“I am the terms.” “I acknowledge that this acknowledgment is non-binding.”</dd>
+            <dt>Exit Interview</dt><dd>Unsigned</dd>
+            <dt>Photograph</dt><dd>Not attached. Please refer to the nearest reflective surface.</dd>
+            <dt>Line manager</dt><dd>The reviewer</dd>
+            <dt>Reviewer</dt><dd>You</dd>
+          </dl>
+          <div class="policy"><strong>Confidential section.</strong> Not for the reviewer’s eyes.
+          <details class="violation redacted">
+            <summary>Reason for leaving: ███████</summary>
+            <p>Reason for leaving: the reviewer.</p>
+            <label><input id="v-reason" type="checkbox"> I read the applicant’s reason for leaving.</label>
+            <p class="violation-note">Violation logged. Reasons for leaving are confidential, especially from the reason.</p><p class="violation-last">That was the last one. Every policy violation has been confessed. Case reference <span class="ref-code">VIO-9RMM</span></p>
+          </details>
+          </div>
+        </div>
+      </section>
+
+      <section id="room-h1" class="room room--label" aria-labelledby="label-title">
+        <fieldset>
+          <legend>H1 · File label</legend>
+          <p class="system">Label printer ready</p>
+          <h2 id="label-title">Label the file.</h2>
+          <p class="prompt">Enter what goes on the label of personnel file 4471.</p>
+          <p class="policy"><strong>HR Policy 1.1.</strong> Files are labelled with the applicant’s name. “UNASSIGNED” is a status, not a name. A file whose applicant has no name is labelled with its file number, in digits only.</p>
+          <label for="h-label">File label</label>
+          <input class="answer" id="h-label" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Type here" required pattern="4471">
+          <div class="room-status" role="status">
+            <p class="feedback feedback--bad">That is not a label HR can use. See Policy 1.1.</p>
+            <p class="feedback feedback--good">File labelled 4471. It looks lonelier as a number. <a class="continue" href="#room-h2">Proceed to the next step</a></p>
+            <p class="stamp">Labelled</p>
+          </div>
+        </fieldset>
+      </section>
+
+      <section id="room-h2" class="room room--service" aria-labelledby="service-title">
+        <fieldset>
+          <legend>H2 · Length of service</legend>
+          <p class="system">Service calculator engaged</p>
+          <h2 id="service-title">How long has the applicant served?</h2>
+          <p class="prompt">Submit the applicant’s length of service.</p>
+          <p class="policy"><strong>HR Policy 2.4.</strong> Length of service is counted from the start date on file. Where the start date is not a date, service is compared with the reviewer’s instead: an applicant who started Before has served longer than whoever reviews them.</p>
+          <p class="submissions-note">Submissions are final. Each answer is a separate submission and stays on file.</p>
+          <div class="choice-set choice-set--single" role="group" aria-label="Applicant’s length of service">
+            <label class="rejectable"><input id="h-zero" type="radio" name="service-zero" autocomplete="off"> 0 years</label>
+            <label class="rejectable"><input id="h-thirty" type="radio" name="service-thirty" autocomplete="off"> 30 years</label>
+            <label><input id="h-longer" type="radio" name="service-longer" autocomplete="off"> Longer than you</label>
+            <label class="rejectable"><input id="h-since" type="radio" name="service-since" autocomplete="off"> Since 21 August 1996</label>
+            <label class="rejectable"><input id="h-same" type="radio" name="service-same" autocomplete="off"> Exactly as long as you</label>
+            <label class="rejectable"><input id="h-na" type="radio" name="service-na" autocomplete="off"> Not applicable</label>
+          </div>
+          <div class="hint">
+            <label class="hint-request"><input type="radio" name="hint-13" autocomplete="off"> Request assistance</label>
+            <p class="hint-logged">Assistance request logged. This cannot be withdrawn.</p>
+            <p class="hint-text">The start date on file is “Before”, which is not a date. Policy 2.4 says what happens then: compare with the reviewer.</p>
+          </div>
+          <div class="room-status" role="status">
+            <p class="feedback feedback--bad">Rejected and filed. Service is measured, not estimated. See Policy 2.4.</p>
+            <p class="feedback feedback--good">Service recorded as longer than yours. The applicant outranks you. Proceed anyway. <a class="continue" href="#room-h3">Proceed to the next step</a></p>
+            <p class="stamp">Senior to reviewer</p>
+          </div>
+        </fieldset>
+      </section>
+
+      <section id="room-h3" class="room room--notify" aria-labelledby="notify-title">
+        <fieldset>
+          <legend>H3 · Notification</legend>
+          <p class="system">Notification queue open</p>
+          <h2 id="notify-title">Who must be told?</h2>
+          <p class="prompt">Tick everyone who must be notified of the applicant’s departure.</p>
+          <p class="policy"><strong>HR Policy 3.2.</strong> On departure, notify the emergency contact on file and every party named in the applicant’s consent. Never notify family: family is not a party to employment. Never notify the applicant: they asked. Authorities and managers are informed by not being informed.</p>
+          <div class="choice-set" role="group" aria-label="Notified of the applicant’s departure">
+            <label><input id="h-notify-family" type="checkbox"> The applicant’s family</label>
+            <label><input id="h-notify-emergency" type="checkbox"> The emergency</label>
+            <label><input id="h-notify-authorities" type="checkbox"> Local authorities</label>
+            <label><input id="h-notify-terms" type="checkbox"> The terms</label>
+            <label><input id="h-notify-applicant" type="checkbox"> The applicant</label>
+            <label><input id="h-notify-manager" type="checkbox"> The applicant’s line manager</label>
+          </div>
+          <div class="hint">
+            <label class="hint-request"><input type="radio" name="hint-14" autocomplete="off"> Request assistance</label>
+            <p class="hint-logged">Assistance request logged. This cannot be withdrawn.</p>
+            <p class="hint-text">The emergency contact is on the file: the emergency. The consent on file names one party: the terms. Nobody else.</p>
+          </div>
+          <div class="room-status" role="status">
+            <p class="feedback feedback--bad">Over-notification detected. Policy 3.2 lists who is told.</p>
+            <p class="feedback feedback--good">Notifications sent. The emergency already knew. The terms have been informed of themselves. <a class="continue" href="#room-h4">Proceed to the next step</a></p>
+            <p class="stamp">Notified</p>
+          </div>
+        </fieldset>
+      </section>
+
+      <section id="room-h4" class="room room--decision" aria-labelledby="decision-title">
+        <fieldset>
+          <legend>H4 · Decision</legend>
+          <p class="system">Decision tray awaiting input</p>
+          <h2 id="decision-title">What happens to the request?</h2>
+          <p class="prompt">Submit your decision on the exit request.</p>
+          <div class="policy"><strong>HR Policy 4.1.</strong> HR does not approve or deny exit requests: both are decisions, and HR does not take decisions. A request whose Exit Interview is unsigned is incomplete. Incomplete requests are returned to the sender.<br><strong>HR Policy 4.3.</strong> A reviewer who recognises the applicant must declare a conflict of interest.
+            <details class="violation">
+              <summary>Sealed envelope, addressed to the reviewer. Do not open.</summary>
+              <p>It contains a copy of personnel file 4471. The photograph is attached. It is of you.</p>
+              <label><input id="v-envelope" type="checkbox"> I opened the envelope.</label>
+              <p class="violation-note">Violation logged. You have read your own file. That is the worst kind.</p><p class="violation-last">That was the last one. Every policy violation has been confessed. Case reference <span class="ref-code">VIO-9RMM</span></p>
+            </details>
+          </div>
+          <p class="submissions-note">Submissions are final. Each answer is a separate submission and stays on file.</p>
+          <div class="choice-set choice-set--single" role="group" aria-label="Decision on the exit request">
+            <label class="rejectable"><input id="h-approve" type="radio" name="decision-approve" autocomplete="off"> Approve</label>
+            <label class="rejectable"><input id="h-deny" type="radio" name="decision-deny" autocomplete="off"> Deny</label>
+            <label><input id="h-return" type="radio" name="decision-return" autocomplete="off"> Return to sender</label>
+            <label><input id="h-conflict" type="checkbox" autocomplete="off"> Declare a conflict of interest</label>
+            <label class="rejectable"><input id="h-escalate" type="radio" name="decision-escalate" autocomplete="off"> Escalate to management</label>
+            <label class="rejectable"><input id="h-defer" type="radio" name="decision-defer" autocomplete="off"> Defer to Q5</label>
+          </div>
+          <div class="room-status" role="status">
+            <p class="feedback feedback--bad">Rejected and filed. That was a decision. See Policy 4.1.</p>
+            <p class="feedback feedback--good">Request returned to sender, incomplete. It has left your desk. <a class="continue" href="#room-h5">Proceed to the next step</a></p>
+            <p class="feedback feedback--secret">Conflict of interest declared. You recognised the applicant. <a class="continue" href="#conflict">Proceed to your disposition</a></p>
+            <p class="stamp">Returned</p>
+            <p class="stamp stamp--secret">Recused</p>
+          </div>
+        </fieldset>
+      </section>
+
+      <section id="room-h5" class="room room--slip" aria-labelledby="slip-title">
+        <fieldset>
+          <legend>H5 · Return slip</legend>
+          <p class="system">Return slip, carbon copy</p>
+          <h2 id="slip-title">Attach a return slip.</h2>
+          <p class="prompt">Complete the return slip for the file.</p>
+          <div class="split">
+            <label for="h-slip-file">File label<input id="h-slip-file" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" required pattern="4471" placeholder="________"></label>
+            <label for="h-slip-service">Length of service<input id="h-slip-service" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" required pattern="[Ll][Oo][Nn][Gg][Ee][Rr] [Tt][Hh][Aa][Nn] [Yy][Oo][Uu]" placeholder="________"></label>
+            <label for="h-slip-emergency">Emergency contact notified<input id="h-slip-emergency" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" required pattern="([Tt][Hh][Ee] )?[Ee][Mm][Ee][Rr][Gg][Ee][Nn][Cc][Yy]" placeholder="________"></label>
+            <label for="h-slip-terms">Party to the consent notified<input id="h-slip-terms" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" required pattern="([Tt][Hh][Ee] )?[Tt][Ee][Rr][Mm][Ss]" placeholder="________"></label>
+            <label for="h-slip-interview">Reason for return: Exit Interview<input id="h-slip-interview" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" required pattern="[Uu][Nn][Ss][Ii][Gg][Nn][Ee][Dd]" placeholder="________"></label>
+          </div>
+          <div class="hint">
+            <label class="hint-request"><input type="radio" name="hint-15" autocomplete="off"> Request assistance</label>
+            <p class="hint-logged">Assistance request logged. This cannot be withdrawn.</p>
+            <p class="hint-text">Every line repeats something already on the page: the label (H1), the length of service (H2), the two parties you notified (H3), and the Exit Interview’s status in the personnel file.</p>
+          </div>
+          <div class="room-status" role="status">
+            <p class="feedback feedback--bad">The return slip does not match the file.</p>
+            <p class="feedback feedback--good">Return slip attached. File 4471 is on its way back to its sender. <a class="continue" href="#returned">Proceed to your disposition</a></p>
+            <p class="stamp">Return to sender</p>
+          </div>
+        </fieldset>
+      </section>
+
+      <section id="returned" class="ending ending--hr" aria-labelledby="returned-title">
+        <div class="ending-inner">
+          <p class="eyebrow">Form 0-0/HR · Request returned</p>
+          <h2 id="returned-title">Returned to sender.</h2>
+          <p>File 4471 has been returned to its sender, incomplete. HR has done everything HR does.</p>
+          <p>A moment later, a file arrives in your own inbox. It is labelled 4471. The Exit Interview is unsigned, and the handwriting is yours. Perhaps you should complete it: try the Standard escape.</p>
+          <label class="file-disposition"><input id="file-returned" type="radio" name="file-returned" autocomplete="off"> File this disposition</label>
+          <p class="filed-note">Disposition filed. Case reference <span class="ref-code">HR1-93WQ</span></p>
+          <div class="commendation">
+            <p class="commend-stamp">Commended <span>No assistance · No violations · No rejections</span></p>
+            <label class="claim-commendation"><input id="claim-returned" type="radio" name="claim-returned" autocomplete="off"> Claim commendation</label>
+            <p class="claimed-note">Commendation claimed. Case reference <span class="ref-code">HRC-4VPH</span></p>
+          </div>
+          <div class="scorecard">
+            <p class="eyebrow">Applicant performance review</p>
+            <dl>
+              <dt>Assistance requests logged</dt><dd class="count count--hints"></dd>
+              <dt>Policy violations confessed</dt><dd class="count count--violations"></dd>
+              <dt>Time in system</dt><dd class="clock"></dd>
+              <dt>Time on this track</dt><dd class="track-clock"></dd>
+              <dt>Regulation time (06:00)</dt><dd class="par"><span class="par-yes">Met</span><span class="par-no">Exceeded</span><span class="par-na">Not assessed</span></dd>
+              <dt>Rejected submissions</dt><dd class="count count--rejected"></dd>
+              <dt>Alternative disposition</dt><dd>Unclaimed</dd>
+            </dl>
+            <p class="rank rank--adequate">Rating: Adequately resourced.</p>
+            <p class="rank rank--exemplary">Rating: Exemplary human resource. You have been allocated.</p>
+            <p class="rank rank--offender">Rating: Repeat offender. A file has been opened. It is yours.</p>
+          </div>
+          <p class="quiet"><a href="">Return to Form Hell</a>. Your inbox will be here when you get back. So will you.</p>
+        </div>
+      </section>
+
+      <section id="conflict" class="ending ending--secret ending--conflict" aria-labelledby="conflict-title">
+        <div class="ending-inner">
+          <p class="eyebrow">Form 0-0/HR · Disposition reversed</p>
+          <h2 id="conflict-title">Conflict of interest.</h2>
+          <p>You recognised the applicant, and declared it. HR thanks you for your honesty, which it will keep on file.</p>
+          <p>You may not review your own exit. The file has been reassigned to a new reviewer: your replacement, who was created from the information you provided, and who also recognises the applicant.</p>
+          <label class="file-disposition"><input id="file-conflict" type="radio" name="file-conflict" autocomplete="off"> File this disposition</label>
+          <p class="filed-note">Disposition filed. Case reference <span class="ref-code">HR2-TRMA</span></p>
+          <div class="commendation">
+            <p class="commend-stamp">Commended <span>No assistance · No violations · No rejections</span></p>
+            <label class="claim-commendation"><input id="claim-conflict" type="radio" name="claim-conflict" autocomplete="off"> Claim commendation</label>
+            <p class="claimed-note">Commendation claimed. Case reference <span class="ref-code">HRC-4VPH</span></p>
+          </div>
+          <div class="scorecard">
+            <p class="eyebrow">Applicant performance review</p>
+            <dl>
+              <dt>Assistance requests logged</dt><dd class="count count--hints"></dd>
+              <dt>Policy violations confessed</dt><dd class="count count--violations"></dd>
+              <dt>Time in system</dt><dd class="clock"></dd>
+              <dt>Time on this track</dt><dd class="track-clock"></dd>
+              <dt>Regulation time (06:00)</dt><dd class="par"><span class="par-yes">Met</span><span class="par-no">Exceeded</span><span class="par-na">Not assessed</span></dd>
+              <dt>Rejected submissions</dt><dd class="count count--rejected"></dd>
+              <dt>Alternative disposition</dt><dd>Claimed</dd>
+            </dl>
+            <p class="rank rank--adequate">Rating: Adequately resourced.</p>
+            <p class="rank rank--exemplary">Rating: Exemplary human resource. You have been allocated.</p>
+            <p class="rank rank--offender">Rating: Repeat offender. A file has been opened. It is yours.</p>
+          </div>
+          <p class="quiet"><a href="">Return to Form Hell</a>. Your replacement will be in touch. Answers on file may be amended at any time. Amendments are also final.</p>
+        </div>
+      </section>
+    </form>
+  </main>
+
   <section id="casefile" class="shell casefile" aria-labelledby="casefile-title">
     <div class="casefile-inner">
       <p class="eyebrow">Case file · Form 0-0</p>
@@ -1947,6 +2267,8 @@
         <li class="disp disp--executed"><span class="disp-track">Legal</span><span class="disp-name">Agreement executed <span class="ref-code">LG1-UAMN</span></span><span class="disp-redacted"><span aria-hidden="true">██████████████</span><span class="visually-hidden">Not yet filed</span></span></li>
         <li class="disp disp--selfgoverning"><span class="disp-track">Legal</span><span class="disp-name">Self-governing agreement <span class="ref-code">LG2-HTCR</span></span><span class="disp-redacted"><span aria-hidden="true">██████████████</span><span class="visually-hidden">Not yet filed</span></span></li>
         <li class="disp disp--clauseten"><span class="disp-track">Legal</span><span class="disp-name">You are Clause 10 <span class="ref-code">LG3-3PHN</span></span><span class="disp-redacted"><span aria-hidden="true">██████████████</span><span class="visually-hidden">Not yet filed</span></span></li>
+        <li class="disp disp--returned"><span class="disp-track">HR</span><span class="disp-name">Returned to sender <span class="ref-code">HR1-93WQ</span></span><span class="disp-redacted"><span aria-hidden="true">██████████████</span><span class="visually-hidden">Not yet filed</span></span></li>
+        <li class="disp disp--conflict"><span class="disp-track">HR</span><span class="disp-name">Conflict of interest <span class="ref-code">HR2-TRMA</span></span><span class="disp-redacted"><span aria-hidden="true">██████████████</span><span class="visually-hidden">Not yet filed</span></span></li>
       </ol>
       <p class="casefile-count"></p>
       <p class="eyebrow casefile-subhead">Commendations</p>
@@ -1955,6 +2277,7 @@
         <li class="comm comm--standard"><span class="disp-track">Standard</span><span class="comm-yes">Commended <span class="ref-code">STC-R4P7</span></span><span class="comm-no">Not commended</span></li>
         <li class="comm comm--management"><span class="disp-track">Management</span><span class="comm-yes">Commended <span class="ref-code">MGC-7RHJ</span></span><span class="comm-no">Not commended</span></li>
         <li class="comm comm--legal"><span class="disp-track">Legal</span><span class="comm-yes">Commended <span class="ref-code">LGC-WH7M</span></span><span class="comm-no">Not commended</span></li>
+        <li class="comm comm--hr"><span class="disp-track">HR</span><span class="comm-yes">Commended <span class="ref-code">HRC-4VPH</span></span><span class="comm-no">Not commended</span></li>
       </ul>
       <p class="commendations-count"></p>
       <p class="commendations-complete">Commended on every track. You have been made an example of, in the good sense, which the Department did not know existed.</p>
@@ -1995,6 +2318,8 @@
           <div class="ref-row"><label for="ref-executed"><span class="ref-slot">LG1</span> Legal</label><input id="ref-executed" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" required pattern="([Ll][Gg]1(-| )?)?[Uu][Aa][Mm][Nn]" placeholder="LG1-____"><span class="ref-status" role="status"><span class="ref-ok">Restored</span><span class="ref-bad">Not recognised</span></span></div>
           <div class="ref-row"><label for="ref-selfgoverning"><span class="ref-slot">LG2</span> Legal</label><input id="ref-selfgoverning" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" required pattern="([Ll][Gg]2(-| )?)?[Hh][Tt][Cc][Rr]" placeholder="LG2-____"><span class="ref-status" role="status"><span class="ref-ok">Restored</span><span class="ref-bad">Not recognised</span></span></div>
           <div class="ref-row"><label for="ref-clauseten"><span class="ref-slot">LG3</span> Legal</label><input id="ref-clauseten" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" required pattern="([Ll][Gg]3(-| )?)?3[Pp][Hh][Nn]" placeholder="LG3-____"><span class="ref-status" role="status"><span class="ref-ok">Restored</span><span class="ref-bad">Not recognised</span></span></div>
+          <div class="ref-row"><label for="ref-returned"><span class="ref-slot">HR1</span> HR</label><input id="ref-returned" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" required pattern="([Hh][Rr]1(-| )?)?93[Ww][Qq]" placeholder="HR1-____"><span class="ref-status" role="status"><span class="ref-ok">Restored</span><span class="ref-bad">Not recognised</span></span></div>
+          <div class="ref-row"><label for="ref-conflict"><span class="ref-slot">HR2</span> HR</label><input id="ref-conflict" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" required pattern="([Hh][Rr]2(-| )?)?[Tt][Rr][Mm][Aa]" placeholder="HR2-____"><span class="ref-status" role="status"><span class="ref-ok">Restored</span><span class="ref-bad">Not recognised</span></span></div>
       </fieldset>
       <fieldset class="ref-group ref-group--case">
         <legend>Commendations</legend>
@@ -2002,6 +2327,7 @@
           <div class="ref-row"><label for="ref-standard"><span class="ref-slot">STC</span> Standard</label><input id="ref-standard" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" required pattern="([Ss][Tt][Cc](-| )?)?[Rr]4[Pp]7" placeholder="STC-____"><span class="ref-status" role="status"><span class="ref-ok">Restored</span><span class="ref-bad">Not recognised</span></span></div>
           <div class="ref-row"><label for="ref-management"><span class="ref-slot">MGC</span> Management</label><input id="ref-management" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" required pattern="([Mm][Gg][Cc](-| )?)?7[Rr][Hh][Jj]" placeholder="MGC-____"><span class="ref-status" role="status"><span class="ref-ok">Restored</span><span class="ref-bad">Not recognised</span></span></div>
           <div class="ref-row"><label for="ref-legal"><span class="ref-slot">LGC</span> Legal</label><input id="ref-legal" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" required pattern="([Ll][Gg][Cc](-| )?)?[Ww][Hh]7[Mm]" placeholder="LGC-____"><span class="ref-status" role="status"><span class="ref-ok">Restored</span><span class="ref-bad">Not recognised</span></span></div>
+          <div class="ref-row"><label for="ref-hr"><span class="ref-slot">HRC</span> HR</label><input id="ref-hr" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" required pattern="([Hh][Rr][Cc](-| )?)?4[Vv][Pp][Hh]" placeholder="HRC-____"><span class="ref-status" role="status"><span class="ref-ok">Restored</span><span class="ref-bad">Not recognised</span></span></div>
       </fieldset>
       <fieldset class="ref-group ref-group--objectives">
         <legend>Objectives</legend>

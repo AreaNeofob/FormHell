@@ -43,7 +43,7 @@ Escape / ending
 
 Every room appears only when *all* earlier rooms are solved, so un-solving an earlier room hides everything after it. It is still one document; it unfolds vertically as the player succeeds.
 
-The page holds four tracks (Intern, Standard, Management and Legal, see below) and a final disposition for finishing the three main ones (Standard, Management and Legal).
+The page holds five tracks (Intern, Standard, Management, Legal and HR, see below) and a final disposition for finishing the three main ones (Standard, Management and Legal).
 
 ## Visual direction
 
@@ -67,7 +67,7 @@ Copy:
 Below the copy:
 
 - A "Processing exit request" loading bar that counts up to 99% and stays there.
-- The track choice: **Standard escape** or **Management track**.
+- The track choice: five cards (Intern, Standard escape, Management, Legal, HR). On screens at least 46rem wide they sit three across, then two wider cards; narrower screens use as many columns as fit.
 - A Begin anchor that matches the chosen track: `BEGIN COMPLIANCE` scrolls to Room 1, `BEGIN MANAGEMENT ONBOARDING` to M1.
 - The `*Terms apply.` fine print, which hides the first policy violation.
 
@@ -399,6 +399,28 @@ A tutorial track for first-time players. Its card is **first** on the opening sc
 - **Hints:** in I1, I2 and I5 (`hint-10` … `hint-12`). They're deliberately explicit, since this is a tutorial.
 - **Ratings:** `Adequately oriented`, `Exemplary intern. You will be given more coffee to fetch.` and `Repeat offender. Promising.`
 
+## HR Track
+
+An optional track, like Intern, for players who have played the Standard escape. Its card is **last** on the opening screen ("For applicants who would rather process someone else. Medium. Best after the Standard escape, whose answers it uses."). You are the HR reviewer of applicant 4471, whose personnel file holds the Standard track's answers, and the twist is that the applicant is you. IDs start with `h-`, conditions with `HR_`, and the rooms are `#room-h1` … `#room-h5`. It has a plum ending style.
+
+The track opens with an always-visible **personnel file** (`#hr-file`, styled like the Legal Agreement): Name UNASSIGNED, Start date Before, Emergency contact The emergency, Consent on file ("I am the terms." "I acknowledge that this acknowledgment is non-binding."), Exit Interview Unsigned, Photograph "Not attached. Please refer to the nearest reflective surface.", Line manager The reviewer, Reviewer You.
+
+| Room | Policy | Answer |
+|---|---|---|
+| H1 File label | 1.1: files are labelled with the name; "UNASSIGNED" is a status, so a nameless file is labelled with its number | **`4471`** (text) |
+| H2 Length of service | 2.4: if the start date isn't a date, compare with the reviewer's; Before means longer than whoever reviews them | **Longer than you** (rejected submissions: 0 years, 30 years, Since 21 August 1996, Exactly as long as you, Not applicable) |
+| H3 Notification | 3.2: notify the emergency contact and every party named in the consent; never family, never the applicant | **The emergency + The terms** (checkboxes; family, local authorities, the applicant and the line manager are forbidden) |
+| H4 Decision | 4.1: HR doesn't approve or deny (both are decisions); an unsigned Exit Interview makes the request incomplete, and incomplete requests go back to the sender | **Return to sender** (rejected submissions: Approve, Deny, Escalate to management, Defer to Q5) |
+| H5 Return slip | Recap | **`4471` / `LONGER THAN YOU` / `THE EMERGENCY` / `THE TERMS` / `UNSIGNED`** ("the" is optional) |
+
+- **Alternative disposition — Conflict of interest** (H4, *Declare a conflict of interest*, an amendable checkbox): Policy 4.3 says a reviewer who recognises the applicant must declare it, and the file (reviewer: you; photograph: the nearest mirror) is yours. The file is reassigned to your replacement.
+- **Normal ending — Returned to sender** (plum): the file comes straight back to your own inbox, unsigned, in your handwriting. "Perhaps you should complete it: try the Standard escape."
+- **Violations:** the masthead `#v-clause` (shared), `#v-reason` (the personnel file's confidential "Reason for leaving: the reviewer") and `#v-envelope` (H4, a sealed envelope addressed to the reviewer, holding your own file).
+- **Hints:** in H2, H3 and H5 (`hint-13` … `hint-15`).
+- **Ratings:** `Adequately resourced`, `Exemplary human resource. You have been allocated.` and `Repeat offender. A file has been opened. It is yours.`
+- **Regulation time:** 6 minutes. HR is not part of the final disposition or the regulation-time objective.
+- **Case file and references:** two endings (`HR1`, `HR2`) and a commendation (`HRC`), listed last, in card order.
+
 ## File structure
 
 ```text
@@ -463,6 +485,7 @@ Some answers are wrong but philosophically consistent. Choosing one ends the tra
 | Management | M3 | Yourself | **Self-management achieved.** The task circulates between you forever. |
 | Legal | L3 | No law | **Self-governing agreement.** Clause 12 governs the Agreement if no law does, and now governs you. |
 | Legal | L4 | Clauses 3, 7, 9 and You | **You are Clause 10.** Only clauses survive termination, so you've been written into the Agreement. |
+| HR | H4 | Declare a conflict of interest | **Conflict of interest.** You recognised the applicant, who is you, so the file goes to your replacement. |
 | Intern | I4 | I have stopped asking | **Probation ended.** Probation lasts until you stop asking, so you're now an employee, and eligible to apply to leave. |
 
 Every alternative ending:
@@ -475,8 +498,8 @@ Every alternative ending:
 
 Every ending, normal or alternative, has a **File this disposition** button. Pressing it stamps the ending "Disposition filed" and adds it to the **case file**, a panel below the tracks that appears once anything has been filed:
 
-- It lists all twelve dispositions, grouped by track in the same order as the opening screen (Intern, Standard, Management, Legal), normal ending first. A test keeps the two orders in step. Unfiled ones are redacted (`██████████████`), so players can see how many remain without learning what they are.
-- It counts "n / 12 dispositions filed". When all twelve are filed, it adds "Case file complete. The Department has nothing left to learn about you, which it finds suspicious."
+- It lists all fourteen dispositions, grouped by track in the same order as the opening screen (Intern, Standard, Management, Legal, HR), normal ending first. A test keeps the two orders in step. Unfiled ones are redacted (`██████████████`), so players can see how many remain without learning what they are.
+- It counts "n / 14 dispositions filed". When all fourteen are filed, it adds "Case file complete. The Department has nothing left to learn about you, which it finds suspicious."
 - It says it's kept for the current visit only, which is true: a reload clears it, because no data is saved. Case references (below) can restore it.
 
 Implementation notes:
@@ -492,7 +515,7 @@ A track finished **flawlessly** earns a commendation. Flawless is the same rule 
 
 - Each ending has a stamp, "Commended · No assistance · No violations · No rejections", and a one-way **Claim commendation** button. Both show only while the track is flawless.
 - Claiming stamps the ending "Commendation claimed" and makes the case file appear, even if nothing has been filed yet. A claim is permanent for the visit: a later hint or violation doesn't take it back, and the stamp stays on that ending.
-- The case file has a **Commendations** list, one row per track in card order (Intern, Standard, Management, Legal), each "Commended" or "Not commended". It counts "n / 4 tracks commended". Claiming two endings on the same track counts once. When all four are commended, it adds "Commended on every track. You have been made an example of, in the good sense…".
+- The case file has a **Commendations** list, one row per track in card order (Intern, Standard, Management, Legal, HR), each "Commended" or "Not commended". It counts "n / 5 tracks commended". Claiming two endings on the same track counts once. When all five are commended, it adds "Commended on every track. You have been made an example of, in the good sense…".
 - Text answers aren't part of the rule. CSS can't tell a typo from a word that's still being typed, and it can't remember that a field was once wrong, so a commendation can't depend on typing.
 
 Implementation notes:
@@ -504,10 +527,10 @@ Implementation notes:
 
 The case file forgets everything on reload, because no data is saved. **Case references** let players carry it to a later visit, or another device, anyway. It's the classic video-game password save, in bureaucratic form: the player keeps the numbers ("Keep your case references: the Department will not").
 
-- There are 19 fixed references: one per ending (`IN1`–`IN2`, `ST1`–`ST4`, `MG1`–`MG3`, `LG1`–`LG3`, in case-file order), one per track's commendation (`INC`, `STC`, `MGC`, `LGC`), and three for departmental objectives (`FIN`, `VIO`, `PAR`, see below). Each is the slot code plus four random characters, e.g. `ST1-KFPC`, from an alphabet without look-alikes (no `0`/`O`, `1`/`I`, `5`/`S`).
+- There are 22 fixed references: one per ending (`IN1`–`IN2`, `ST1`–`ST4`, `MG1`–`MG3`, `LG1`–`LG3`, `HR1`–`HR2`, in case-file order), one per track's commendation (`INC`, `STC`, `MGC`, `LGC`, `HRC`), and three for departmental objectives (`FIN`, `VIO`, `PAR`, see below). Each is the slot code plus four random characters, e.g. `ST1-KFPC`, from an alphabet without look-alikes (no `0`/`O`, `1`/`I`, `5`/`S`).
 - A reference is shown on the "Disposition filed" or "Commendation claimed" stamp, and next to its entry in the case file, so all of them can be copied from one place.
 - **Returning applicant?**, a collapsed panel at the bottom of the form, has a text field for each reference, labelled with its slot code. A field accepts only its own reference: in any letter case, with a hyphen, a space or nothing after the slot code, or the four characters alone. Accepted fields say "Restored"; a wrong one says "Not recognised" once the player leaves the field.
-- A restored reference counts exactly like pressing the File or Claim button: it un-redacts the entry, counts toward "n / 12" and "n / 4", the complete messages, and makes the case file appear. An ending that is both filed and restored counts once. Restoring doesn't reach an ending, finish a track or unlock the final disposition.
+- A restored reference counts exactly like pressing the File or Claim button: it un-redacts the entry, counts toward "n / 14" and "n / 5", the complete messages, and makes the case file appear. An ending that is both filed and restored counts once. Restoring doesn't reach an ending, finish a track or unlock the final disposition.
 - Anyone who reads the source can find the references in the `pattern` attributes. That's fine: it's the same for every answer in the game.
 
 Implementation notes:
@@ -527,10 +550,10 @@ A collapsed **Departmental objectives** panel on the opening screen, below the B
 | Objective | Met when | Reference |
 |---|---|---|
 | Reach the final disposition. | The final disposition shows (an ending on each main track) | `FIN`, shown on the final disposition and next to the objective |
-| File all twelve dispositions. | The case file is complete | None: the twelve ending references restore it |
-| Be commended on every track. | All four commendations are in the case file | None: the four commendation references restore it |
+| File all fourteen dispositions. | The case file is complete | None: the fourteen ending references restore it |
+| Be commended on every track. | All five commendations are in the case file | None: the five commendation references restore it |
 | Finish the Standard, Management and Legal tracks within regulation time. | An ending on each main track, each reached within its track's regulation time (see Regulation times) | `PAR`, shown on the final disposition and next to the objective |
-| Confess every policy violation. | All nine violations are ticked | `VIO`, shown in the last violation's note ("That was the last one…") and next to the objective |
+| Confess every policy violation. | All eleven violations are ticked | `VIO`, shown in the last violation's note ("That was the last one…") and next to the objective |
 
 - Each objective has an empty box that becomes a ticked one, plus screen-reader text "Met" or "Not met". The ticks use `U+FE0E` so iOS shows them as text, not emoji.
 - The panel counts "n / 5 objectives met". With all five met, it adds "All objectives met. Your performance review has been cancelled for lack of anything to review."
@@ -538,7 +561,7 @@ A collapsed **Departmental objectives** panel on the opening screen, below the B
 
 Implementation notes:
 
-- The conditions are named in `src/conditions.js`: `ALL_FILED` and `ALL_COMMENDED` (also used by the case file's complete messages), `ALL_VIOLATIONS` (all nine actually confessed, used for the "last one" note), and `OBJ_FINAL`, `OBJ_VIOLATIONS` and `OBJ_ALL`. The `OBJ_` ones accept a restored reference through `:is(<real condition>, :has(#ref-…:valid))`.
+- The conditions are named in `src/conditions.js`: `ALL_FILED` and `ALL_COMMENDED` (also used by the case file's complete messages), `ALL_VIOLATIONS` (all eleven actually confessed, used for the "last one" note), and `OBJ_FINAL`, `OBJ_VIOLATIONS` and `OBJ_ALL`. The `OBJ_` ones accept a restored reference through `:is(<real condition>, :has(#ref-…:valid))`.
 - `counter-increment: objectives` sits on the met list items. The count is only visible while the panel is open, which is also when the items are rendered.
 
 ## Processing-time clock
@@ -562,7 +585,7 @@ Implementation notes:
 
 ### Regulation times
 
-Each track has a **regulation time** (par): Intern 3 minutes, Standard 5, Management 6, Legal 8. The main clock counts the whole visit, so each track also has its own timer.
+Each track has a **regulation time** (par): Intern 3 minutes, Standard 5, Management 6, Legal 8, HR 6. The main clock counts the whole visit, so each track also has its own timer.
 
 - A track's timer runs only while that track is selected and not showing one of its endings. Time spent on other tracks, or looking at an ending, doesn't count. Amending an answer on a finished track restarts its timer from where it stopped.
 - Every scorecard gets two rows: **Time on this track** (`MM:SS`) and **Regulation time (05:00)**, which says "Met" if the track's timer is under its regulation time and "Exceeded" from that minute on. A browser without style queries shows "Not assessed".
@@ -570,7 +593,7 @@ Each track has a **regulation time** (par): Intern 3 minutes, Standard 5, Manage
 
 Implementation notes:
 
-- `<body>` carries ten animations: `clock-s`, `clock-m`, then `track-<int|std|mgt|leg>-s` and `-m`, animating registered integers `--int-m`, `--int-s` and so on, like the main clock. `animation-play-state` is a list in that order. `body:has(#mode-<track>:checked)` sets "running" for the clock and the selected track's pair and "paused" for the others. The existing ending rules (`animation-play-state: paused`, one value) pause all ten. The reduced-motion rule restores all ten durations.
+- `<body>` carries twelve animations: `clock-s`, `clock-m`, then `track-<int|std|mgt|leg|hr>-s` and `-m`, animating registered integers `--int-m`, `--int-s` and so on, like the main clock. `animation-play-state` is a list in that order. `body:has(#mode-<track>:checked)` sets "running" for the clock and the selected track's pair and "paused" for the others. The existing ending rules (`animation-play-state: paused`, one value) pause all ten. The reduced-motion rule restores all twelve durations.
 - Animation names for the track timers must not start with `clock`: the tests find the main clock by that prefix.
 - CSS can't compare numbers, so the verdicts use container style queries with equality only: `@container style(--std-m: 0) or … or style(--std-m: 4)` shows "Met", and `@container not (…)` shows "Exceeded". Every element is a style container for custom properties, and the timers inherit from `<body>`, so no `container-type` is needed. A browser that doesn't understand the queries skips both rules, so "Not assessed" stays.
 - Style queries on custom properties need Chrome/Edge 111, Safari 18 or Firefox 151.
@@ -586,7 +609,7 @@ The section offers the one thing the tagline promised did not exist: a **Cancel*
 Implementation notes:
 
 - The gate is `body{{STD_ANY_ENDING}}{{MGT_ANY_ENDING}}{{LEG_ANY_ENDING}}` (each an `:is()` list of that track's endings), using the same flat ID conditions as the track gates. `:has()` may sit inside `:is()`; only `:has()` inside `:has()` is forbidden.
-- The section sits outside the four `<main>` elements, so it shows whichever track is selected, and it hides again if either track is un-solved.
+- The section sits outside the five `<main>` elements, so it shows whichever track is selected, and it hides again if either track is un-solved.
 - Cancel is a lone radio button, so it cannot be undone. `body:has(#cancel:checked) > :not(.withdrawn)` hides everything else, including the red-alert overlay.
 - The finale also has the `.shell` class, so its margin must keep `auto` on the sides (`margin: 0 auto 4rem`); otherwise it loses the centring.
 
@@ -600,7 +623,7 @@ The top-right corner of the opening screen shows `Control No. DEA-0-0-0001` in s
 
 - **Bump it by one in every pull request that changes the game** (`0001` → `0002` …), keeping four digits. Docs-only and test-only changes don't bump it.
 - The number lives in one place: `<p class="control-no">` in the masthead of `src/index.html`.
-- Version history: `0001` is the release after the processing-time clock (PR #13). `0002` introduced the build step. `0003` is the accessibility pass. `0004` adds the Legal track. `0005` removes printing from the endings. `0006` fixes the layout on iPhone Safari. `0007` makes the Legal track harder (Agreement panel, Schedules and amendments). `0008` adds rejected submissions to Legal L1 and L3. `0009` rolls them out to Rooms 2–3 and M2–M3. `0010` adds the Intern track. `0011` gives every single-answer room five or six options with identical markers. `0012` orders the case file like the track cards. `0013` adds commendations for flawless tracks. `0014` adds case references. `0015` adds departmental objectives. `0016` adds regulation (par) times.
+- Version history: `0001` is the release after the processing-time clock (PR #13). `0002` introduced the build step. `0003` is the accessibility pass. `0004` adds the Legal track. `0005` removes printing from the endings. `0006` fixes the layout on iPhone Safari. `0007` makes the Legal track harder (Agreement panel, Schedules and amendments). `0008` adds rejected submissions to Legal L1 and L3. `0009` rolls them out to Rooms 2–3 and M2–M3. `0010` adds the Intern track. `0011` gives every single-answer room five or six options with identical markers. `0012` orders the case file like the track cards. `0013` adds commendations for flawless tracks. `0014` adds case references. `0015` adds departmental objectives. `0016` adds regulation (par) times. `0017` adds the HR track.
 
 ## Rejected submissions
 
@@ -616,6 +639,8 @@ The top-right corner of the opening screen shows `Control No. DEA-0-0-0001` in s
 | L3 | Swedish law, the laws of the Department, the laws of this form, International law | The laws of Schedule A | No law |
 | I2 | Your manager, Yourself, The other interns, The newest employee, Human Resources | The coffee machine | — |
 | I4 | Yes, It ended on day one, It never started | Not yet | I have stopped asking |
+| H2 | 0 years, 30 years, Since 21 August 1996, Exactly as long as you, Not applicable | Longer than you | — |
+| H4 | Approve, Deny, Escalate to management, Defer to Q5 | Return to sender | Declare a conflict of interest |
 
 - **One-way:** each wrong option and each correct answer is its own **lone radio button** with a unique `name`, so once chosen it can never be unchosen, by click or keyboard.
 - **Wrong options** are `.rejectable` labels. Once chosen, they're stamped **REJECTED**: struck through, red, `pointer-events: none`. They stay on file after the room is solved.
@@ -652,14 +677,15 @@ body{{STD_ANY_ENDING}}{{MGT_ANY_ENDING}} .finale { display: block; }
 ## Accessibility
 
 - **Announcements:** each room's feedback messages and stamps sit together in one `<div class="room-status" role="status">`, a polite live region. Screen readers therefore announce the result of an answer, whether wrong-answer message, completion, alternative disposition or stamp, when it appears.
-- **Proceed links:** every completion message ends with a "Proceed to the next section ↓" link to the next room. Alternative answers link to their ending ("Proceed to your disposition"), and the last room links to the track's ending. Rooms have ids for this (`#room-1` … `#room-5`, `#room-m1` … `#room-m5`, `#room-l1` … `#room-l5`, `#room-i1` … `#room-i5`). Keyboard and screen-reader users can jump straight to newly revealed content.
+- **Proceed links:** every completion message ends with a "Proceed to the next section ↓" link to the next room. Alternative answers link to their ending ("Proceed to your disposition"), and the last room links to the track's ending. Rooms have ids for this (`#room-1` … `#room-5`, `#room-m1` … `#room-m5`, `#room-l1` … `#room-l5`, `#room-i1` … `#room-i5`, `#room-h1` … `#room-h5`). Keyboard and screen-reader users can jump straight to newly revealed content.
 - **Sibling selectors:** because feedback now sits inside the status region, feedback rules test the room with `:has()` (`.room--identity:has(.identity-input:valid) .feedback--good`) instead of using `~` from the input.
 - **Hidden text:** decorative or visual-only text has a screen-reader equivalent. The progress dots are `aria-hidden` (the "n / 5" count carries the information), the clock has a visually hidden "Time in system" label, and redacted case-file entries read as "Not yet filed" instead of a row of block characters. `.visually-hidden` hides text visually while keeping it readable.
 - **Labels:** `aria-label` only goes on elements with a role (landmarks, groups, radio groups, inputs). The Room 4 checkboxes are a `role="group"`.
 - **Withdrawn screen:** it's a `<main>` with an `<h1>`, because it is the whole page once everything else is hidden.
 - **Red alert flash:** two brightness peaks within 1.6 s, so at most two flashes in any second. That's within WCAG 2.3.1 (no more than three flashes per second). With reduced motion it is effectively off. A test checks the keyframes stay within the limit.
+- **Opened violations:** their heading turns red. Inside a track (on paper) that is a darker red, `#a3261d`; the bright `--red` is only for the dark masthead, where it has enough contrast.
 - **Deliberate exception:** the hidden violations are designed to be easy to overlook visually, but they're ordinary `<details>` elements, so keyboard and screen-reader users can reach them like anything else.
-- **Automated checks:** `tests/accessibility.spec.js` runs axe (`@axe-core/playwright`) on the opening screen, mid-game, a normal and an alternative ending with the case file, the final disposition, and the withdrawn screen, in all three browsers. It runs with reduced motion, so text isn't measured mid-fade.
+- **Automated checks:** `tests/accessibility.spec.js` runs axe (`@axe-core/playwright`) on the opening screen, mid-game (including an opened violation in a room and the HR personnel file), a normal and an alternative ending with the case file, the final disposition, and the withdrawn screen, in all three browsers. It runs with reduced motion, so text isn't measured mid-fade.
 - **Not yet done:** testing with real screen readers (VoiceOver, NVDA). See the roadmap.
 
 ## Testing
@@ -677,14 +703,15 @@ What the suite covers:
 | `static.spec.js` | Ground rules checked in the source: no JavaScript, no network loads, no `:has()` inside `:has()`, no `min`/`max`/`step` or number/date inputs, autocorrect off on text answers, the control number, unique one-way radios (hints, filing, commendation claims, cancel). |
 | `standard.spec.js` | Standard route, every wrong answer, letter case, un-solving, red alert. |
 | `management.spec.js` | Management route, every wrong answer, M4 date formats, arrow keys, un-solving. |
-| `dispositions.spec.js` | All twelve endings (rail, scorecard), alternative answers, amending, the case file. |
+| `dispositions.spec.js` | All fourteen endings (rail, scorecard), alternative answers, amending, the case file. |
 | `layout.spec.js` | At iPhone width (390 px): nothing is wider than the screen on the opening screen or on any track and its ending; the restore panel and the objectives; the case file follows an ending without a large gap; the loading percentage reaches 99. |
 | `rejections.spec.js` | Rejected submissions in Rooms 2–3 and M2–M3: permanent, counted, messages hide once solved; each alternative is free and can be taken back either way; Exemplary lost; hidden tracks not counted. |
+| `hr.spec.js` | HR route, the personnel file matching the Standard answers, H1/H3/H5 answers, the alternative ending, ratings. (Its rejected submissions are in `rejections.spec.js`.) |
 | `intern.spec.js` | Intern route, orientation notes, wrong answers, the alternative ending, ratings. (Its rejected submissions are in `rejections.spec.js`.) |
 | `legal.spec.js` | Legal route, the Agreement, every naive and wrong answer, accepted spellings, un-solving, rejected submissions (permanent, counted, cost Exemplary; "No law" stays free), the clock on a legal ending. |
 | `scoring.spec.js` | Hints (click and keyboard), violations, ratings per track, hidden-track counting. |
-| `commendations.spec.js` | The commendation stamp and claim on a flawless track; a hint, rejection or violation rules it out; claims are permanent, per track, counted once per track, listed in card order, and all four complete the set. |
-| `objectives.spec.js` | Departmental objectives: none met at the start; confessing all nine violations (and not eight) with its reference; the final disposition and its reference; filing and commendation objectives through the case file; objective references tick without unlocking anything; all four met. |
+| `commendations.spec.js` | The commendation stamp and claim on a flawless track; a hint, rejection or violation rules it out; claims are permanent, per track, counted once per track, listed in card order, and all five complete the set. |
+| `objectives.spec.js` | Departmental objectives: none met at the start; confessing all eleven violations (and not just one) with its reference; the final disposition and its reference; filing and commendation objectives through the case file; objective references tick without unlocking anything; all four met. |
 | `par.spec.js` | Regulation times: only the selected track's timer runs and endings pause it; each track's verdict when finished just under and at its regulation time; other tracks' time doesn't count; every ending has the rows; the objective needs all three main tracks within time; `PAR` restores the objective only; reduced motion. |
 | `references.spec.js` | Case references: unique, shown on stamps and in the case file; accepted spellings and wrong ones; "Not recognised" only after leaving a field; restoring one, all of them, and a filed-and-restored ending counting once; objective references don't open the case file; restoring finishes nothing. |
 | `finale.spec.js` | Final disposition for all 12 ending combinations, the both-alternatives line, un-solving, Cancel. |

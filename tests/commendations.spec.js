@@ -74,7 +74,7 @@ test('flaws are counted per track', async ({ page }) => {
   await expect(page.locator('#approved .commend-stamp')).toBeVisible();
 });
 
-test('two endings on one track count once; all four tracks complete the set', async ({ page }) => {
+test('two endings on one track count once; all five tracks complete the set', async ({ page }) => {
   test.slow();
   await reach(page, 'hired');
   await claim(page, 'hired');
@@ -83,16 +83,16 @@ test('two endings on one track count once; all four tracks complete the set', as
   await int.i4(page); await int.i5(page);
   await claim(page, 'oriented');
   expect(await commended(page)).toBe(1);
-  for (const ending of ['approved', 'severance', 'executed']) {
+  for (const ending of ['approved', 'severance', 'executed', 'returned']) {
     await reach(page, ending);
     await expect(page.locator('.commendations-complete')).toBeHidden();
     await claim(page, ending);
   }
-  expect(await commended(page)).toBe(4);
+  expect(await commended(page)).toBe(5);
   await expect(page.locator('.commendations-complete')).toBeVisible();
 });
 
 test('commendations are listed in card order', async ({ page }) => {
   const order = await page.locator('.casefile .comm').evaluateAll((els) => els.map((e) => e.className.match(/comm--(\w+)/)[1]));
-  expect(order).toEqual(['intern', 'standard', 'management', 'legal']);
+  expect(order).toEqual(['intern', 'standard', 'management', 'legal', 'hr']);
 });

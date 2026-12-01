@@ -36,19 +36,17 @@ Phone keyboards with long answers (`3-Q5-1996-REPLACEMENT`, `non-binding`) work 
 Still to do by hand:
 
 - Optional: Chrome or Samsung Internet on Android. The Google app uses Android's Chromium-based web view, so these are very likely fine.
-- Screen readers: play all four tracks with VoiceOver (macOS/iOS) and NVDA (Windows), checking that results are announced and the "Proceed" links land on the new room. The accessibility pass (see the build plan) was only checked with automated tools.
+- Screen readers: play all five tracks with VoiceOver (macOS/iOS) and NVDA (Windows), checking that results are announced and the "Proceed" links land on the new room. The accessibility pass (see the build plan) was only checked with automated tools.
 
 ## 2. New content
 
 ### More tracks
-The Legal and Intern tracks were built (see the build plan). One more theme from the original list:
-
-- **HR track:** processing *other* applicants, with the player's own earlier answers coming back as someone else's file. It works best for players who have finished the Standard track.
+The Legal, Intern and HR tracks were built (see the build plan). No further track is planned yet.
 
 Notes for adding a track:
-- **Final disposition:** it requires the three main tracks (Standard, Management, Legal); the Intern track is optional. An HR track would need a decision: a fourth requirement, or optional like Intern.
-- **Opening screen:** four cards fit side by side on desktop. A fifth would wrap to two rows.
-- **How:** follow the Legal or Intern track as the pattern. Conditions go in `src/conditions.js`, endings in `ENDINGS` in `tests/helpers.js`, and the case-file count, clock pause and ratings each need the new track.
+- **Final disposition:** it requires the three main tracks (Standard, Management, Legal); Intern and HR are optional.
+- **Opening screen:** five cards sit three across, then two. A sixth would fit as two rows of three: change the `.tracks` grid rule.
+- **How:** follow the HR or Intern track as the pattern. Conditions go in `src/conditions.js`, endings in `ENDINGS` in `tests/helpers.js`. The case file and its counts, commendations, case references, the track timers and regulation time, the clock pause, ratings and the objectives each need the new track.
 
 ### More hidden content
 - Easter-egg answers with their own feedback. For example, typing `CANCEL` in Room 1 could get "Cancellation is not a name. Yet." (a second `pattern`-matched input state).
@@ -62,7 +60,7 @@ The Legal track was reworked around cross-references and amendments (see the bui
 - **Vaguer hints:** Legal hints could just point to a clause or Schedule ("See Schedule C") instead of nearly giving the answer.
 
 ### A penalty for guessing ("rejected submissions")
-Built for every single-answer choice room in all four tracks (see "Rejected submissions" in the build plan). Still to decide or build:
+Built for every single-answer choice room in all five tracks (see "Rejected submissions" in the build plan). Still to decide or build:
 - **Multi-checkbox puzzles** (Room 4, L4): there, a penalty would mean any forbidden box ticked is logged permanently. This needs its own design, because the boxes must stay toggleable to reach the right combination and the alternative endings.
 - **Text rooms** can't count attempts without JavaScript, so they stay penalty-free.
 

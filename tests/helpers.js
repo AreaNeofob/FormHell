@@ -56,6 +56,17 @@ const int = {
   i5: async (p) => { await p.fill('#i-out-title', 'Intern'); await p.fill('#i-out-coffee', 'the coffee machine'); },
 };
 
+// ---- HR track ----
+const hr = {
+  h1: (p) => p.fill('#h-label', '4471'),
+  h2: (p) => p.check('#h-longer'),
+  h3: async (p) => { await p.check('#h-notify-emergency'); await p.check('#h-notify-terms'); },
+  h4: (p) => p.check('#h-return'),
+  h5: async (p) => {
+    for (const [id, v] of [['h-slip-file', '4471'], ['h-slip-service', 'Longer than you'], ['h-slip-emergency', 'the emergency'], ['h-slip-terms', 'TERMS'], ['h-slip-interview', 'unsigned']]) await p.fill(`#${id}`, v);
+  },
+};
+
 // Every ending, with the steps that reach it. Steps for the management track assume it is selected.
 const ENDINGS = {
   approved: { track: 'standard', alternative: false, reach: async (p) => { await std.r1(p); await std.r2(p); await std.r3(p); await std.r4(p); await std.r5(p); } },
@@ -70,8 +81,10 @@ const ENDINGS = {
   oriented: { track: 'intern', alternative: false, reach: async (p) => { await int.i1(p); await int.i2(p); await int.i3(p); await int.i4(p); await int.i5(p); } },
   hired: { track: 'intern', alternative: true, reach: async (p) => { await int.i1(p); await int.i2(p); await int.i3(p); await p.check('#i-stopped'); } },
   clauseten: { track: 'legal', alternative: true, reach: async (p) => { await leg.l1(p); await leg.l2(p); await leg.l3(p); await leg.l4(p); await p.check('#l-you'); } },
+  returned: { track: 'hr', alternative: false, reach: async (p) => { await hr.h1(p); await hr.h2(p); await hr.h3(p); await hr.h4(p); await hr.h5(p); } },
+  conflict: { track: 'hr', alternative: true, reach: async (p) => { await hr.h1(p); await hr.h2(p); await hr.h3(p); await p.check('#h-conflict'); } },
 };
-const MAIN = { standard: '#compliance', management: '#management', legal: '#legal', intern: '#intern' };
+const MAIN = { standard: '#compliance', management: '#management', legal: '#legal', intern: '#intern', hr: '#hr' };
 
 async function reach(page, ending) {
   const e = ENDINGS[ending];
@@ -109,4 +122,4 @@ function clockStates(page) {
     .map((a) => a.playState));
 }
 
-module.exports = { GAME_URL, open, selectTrack, std, mgt, leg, int, ENDINGS, MAIN, reach, countIncrements, clockValue, clockSettled, clockStates };
+module.exports = { GAME_URL, open, selectTrack, std, mgt, leg, int, hr, ENDINGS, MAIN, reach, countIncrements, clockValue, clockSettled, clockStates };
