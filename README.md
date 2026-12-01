@@ -87,6 +87,8 @@ npm run test:chromium    # quicker, Chromium only
 
 **After pulling changes, run `npm install` again whenever `package.json` or `package-lock.json` changed.** `git pull` updates the list of tools but doesn't download them, so a newly added test tool is missing until you do. The symptom is every test failing with `Error: Cannot find module '…'`.
 
+On Windows, `.gitattributes` makes Git check files out with LF line endings. A clone made before it was added still has CRLF files; the build copes with that, but to convert the files, run `git rm -r --cached -q .` and then `git reset --hard` (this discards uncommitted changes).
+
 On macOS 27, Playwright's Firefox can't start by default ("Could not find profile folder"); the test config works around this automatically. If a browser still fails to start (every test for that browser fails at `browserType.launch`), reinstall it with `npx playwright install --force firefox` (or `chromium`/`webkit`). To skip it locally, run the others, e.g. `npx playwright test --project=chromium --project=webkit`. CI always runs all three.
 
 The build script, tests and their tooling are separate from the game, which still has no dependencies.

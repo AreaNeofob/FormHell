@@ -21,10 +21,13 @@ function expand(text, conditions, used, stack = []) {
   });
 }
 
-function build() {
+// Windows checkouts may have CRLF line endings (Git's core.autocrlf). The output always uses LF.
+const toLF = (text) => text.replace(/\r\n/g, '\n');
+
+function build(source = fs.readFileSync(SRC, 'utf8')) {
   delete require.cache[require.resolve('../src/conditions.js')];
   const conditions = require('../src/conditions.js');
-  const source = fs.readFileSync(SRC, 'utf8');
+  source = toLF(source);
   const used = new Set();
   let html = expand(source, conditions, used);
 
@@ -41,7 +44,7 @@ function build() {
 if (require.main === module) {
   const html = build();
   if (process.argv.includes('--check')) {
-    const current = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : '';
+    const current = fs.existsSync(OUT) ? toLF(fs.readFileSync(OUT, 'utf8')) : '';
     if (current !== html) {
       console.error('index.html is out of date. Run `npm run build` and commit the result.');
       process.exit(1);
@@ -53,4 +56,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { build, expand };
+module.exports = { build, expand, toLF };

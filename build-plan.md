@@ -607,6 +607,7 @@ body{{STD_ANY_ENDING}}{{MGT_ANY_ENDING}} .finale { display: block; }
 - **Short room-local conditions stay inline** (for example `.room--budget:has(#q5:checked)`), where a name would add nothing.
 - **Adding a room or ending:** define its condition in `src/conditions.js`, use the name in the gates and rails, add it to the relevant `…_ANY_ENDING`/`…_ALT` lists, and add it to `ENDINGS` in `tests/helpers.js`.
 - The generated file starts with a comment saying it's generated.
+- **Line endings:** `.gitattributes` (`* text=auto eol=lf`) makes Git check files out with LF on every platform. Without it, Git on Windows converts to CRLF, and the build failed with "src/index.html must start with <!doctype html>". The build script also converts CRLF to LF itself, and `--check` compares with line endings ignored, so an old Windows checkout still builds. The output always uses LF.
 
 ## Accessibility
 
@@ -632,7 +633,7 @@ What the suite covers:
 | File | Covers |
 |---|---|
 | `accessibility.spec.js` | axe scans of key states (including a claimed commendation and the restore panel), status regions in every room, proceed links and their targets, readable text for the clock and case file, the red-flash limit. |
-| `build.spec.js` | `index.html` is up to date with `src/`, plus the build script's expansion and error handling. |
+| `build.spec.js` | `index.html` is up to date with `src/`, plus the build script's expansion and error handling, the same output from a CRLF (Windows) checkout, and `.gitattributes` forcing LF. |
 | `static.spec.js` | Ground rules checked in the source: no JavaScript, no network loads, no `:has()` inside `:has()`, no `min`/`max`/`step` or number/date inputs, autocorrect off on text answers, the control number, unique one-way radios (hints, filing, commendation claims, cancel). |
 | `standard.spec.js` | Standard route, every wrong answer, letter case, un-solving, red alert. |
 | `management.spec.js` | Management route, every wrong answer, M4 date formats, arrow keys, un-solving. |
