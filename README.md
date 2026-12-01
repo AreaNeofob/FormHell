@@ -32,12 +32,12 @@ There is more on the page than the main route:
 - **Alternative dispositions:** eight answers across the four tracks are wrong in exactly the right way, and each leads to its own ending. Amend your answers to find the others.
 - **A case file** collects every ending you file during your visit: twelve in total, redacted until found.
 - **Commendations:** finish a track with no assistance, no violations and no rejected submissions, and you can claim a commendation for your case file.
-- **Departmental objectives** on the opening screen list four optional goals to replay for.
+- **Departmental objectives** on the opening screen list five optional goals to replay for.
 - **Case references** on every filed ending, commendation and met objective restore your progress on a later visit. Nothing is saved: you keep the numbers.
 
 In choice rooms, submissions are final: a wrong answer is stamped REJECTED and stays on file. Answers that lead to alternative endings can always be taken back.
 
-Every ending shows a performance review with your assistance requests, confessed violations, time in system and a rating. The clock runs from the moment you open the form and stops whenever you reach an ending, so it's there for anyone who wants to speedrun.
+Every ending shows a performance review with your assistance requests, confessed violations, time in system and a rating. The clock runs from the moment you open the form and stops whenever you reach an ending, so it's there for anyone who wants to speedrun. Each track also has a regulation time (3 to 8 minutes), and the scorecard says whether you made it.
 
 Finish the Standard, Management and Legal tracks, and the form will finally have nothing left to ask you. (The Intern track is optional.)
 
