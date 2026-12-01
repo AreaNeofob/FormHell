@@ -1,6 +1,7 @@
 // Layout on a phone-sized screen: nothing may be wider than the viewport.
 const { test, expect } = require('@playwright/test');
 const { open, reach, selectTrack } = require('./helpers');
+const REF = require('./references.json');
 
 // Reduced motion: the "Disposition filed" stamp is briefly enlarged while it animates in.
 test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, reducedMotion: 'reduce' });
@@ -40,6 +41,13 @@ for (const [track, ending] of [['standard', 'approved'], ['management', 'severan
     await expectFitsScreen(page);
   });
 }
+
+test('the restore panel fits a phone, with feedback showing', async ({ page }) => {
+  await page.locator('#restore summary').click();
+  await page.fill('#ref-oriented', 'IN1-0000');
+  await page.fill('#ref-approved', REF.approved);
+  await expectFitsScreen(page);
+});
 
 test('the case file follows the ending without a large gap', async ({ page }) => {
   await reach(page, 'approved');

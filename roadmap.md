@@ -53,7 +53,7 @@ Notes for adding a track:
 ### More hidden content
 - Easter-egg answers with their own feedback. For example, typing `CANCEL` in Room 1 could get "Cancellation is not a name. Yet." (a second `pattern`-matched input state).
 - A fourth hidden violation per track, or one that only appears after another has been confessed.
-- Extend the case file with more achievements: every violation confessed, all tracks under par time. (Commendations for a flawless track are built.) Like the case file, they would only last for the current visit.
+- Extend the case file with more achievements: every violation confessed, all tracks under par time. (Commendations for a flawless track are built.) Case references would need to cover them too.
 
 ### Making the Legal track harder still
 The Legal track was reworked around cross-references and amendments (see the build plan). Further ideas, roughly in order:
@@ -76,27 +76,13 @@ Reward fast runs on top of the clock: "Processed within regulation time" on the 
 - **CSS "slot machine":** stack the revision labels and cycle them with a fast `steps()` animation. Whichever label is on top when the player clicks Begin gets selected, so the pick is effectively random.
 - **Daily form:** a scheduled GitHub Action republishes the site each day with that day's revision. The randomness happens at build time, and the game stays JS-free.
 
-### Remembering endings across visits
-The case file forgets everything on reload, because no data is saved. **Case reference numbers** would let players carry progress between visits without breaking that rule. It's the classic video-game password save, in bureaucratic form:
-
-- Filing an ending shows a reference number on its stamp, e.g. `REF 0-0/PO-4471`, one fixed number per ending.
-- The case file gets a "Restore from case references" area with twelve short text fields. Each field's `pattern` accepts only its own ending's reference.
-- A valid reference marks that ending as filed, exactly like pressing its File button. The redaction, the "n / 12" count and the "complete" message all count either one.
-- Works across devices and browsers, and needs no storage. The player keeps the numbers ("Keep your case references. The Department will not.").
-
-To build: each list item's condition becomes `body:is(:has(#file-x:checked), :has(#ref-x:valid))`. The references should be hard to guess but easy to type, and accepted in either letter case.
-
-Rejected alternatives:
-- **`:visited` links:** browsers limit `:visited` to colour changes, so it can't drive the count, and clearing history wipes it.
-- **`localStorage`:** needs JavaScript.
-
 ### Departmental objectives
 List challenge goals on the opening screen so players know what to replay for: confess every violation, file all twelve dispositions, finish the three main tracks under par time. The scorecards and case file already detect most of these (par time needs the "Par times" idea above). Finishing a track flawlessly is already rewarded with a commendation.
 
 ### New Game+ ("Reapply")
 After Cancel, a "Reapply" link opens a second version where the form recognises the player ("Welcome back, UNASSIGNED") and twists old answers (Room 1 now wants `PREVIOUSLY UNASSIGNED`). It needs a second HTML file, which bends the one-file rule.
 
-## 4. Sharing
+## 3. Sharing
 
 - **Link previews:** add Open Graph and Twitter meta tags with a title and description. A preview image needs a separate PNG, a small exception to the single-file rule (the game itself doesn't need it).
 - **Repo page:** add a screenshot or GIF of a room and an ending to the README.
@@ -108,4 +94,4 @@ These are deliberately out of scope because they break the ground rules:
 
 - Saved progress or high scores. These need storage or a server.
 - Analytics or tracking. These need network requests.
-- Random or daily puzzles. CSS can't generate randomness. (Several fixed variants as separate pages would still be possible.)
+- Puzzles generated at random while playing. CSS can't generate values. (Picking one of several fixed variants is possible; see "Form revisions".)

@@ -32,6 +32,7 @@ There is more on the page than the main route:
 - **Alternative dispositions:** eight answers across the four tracks are wrong in exactly the right way, and each leads to its own ending. Amend your answers to find the others.
 - **A case file** collects every ending you file during your visit: twelve in total, redacted until found.
 - **Commendations:** finish a track with no assistance, no violations and no rejected submissions, and you can claim a commendation for your case file.
+- **Case references** on every filed ending and commendation restore your case file on a later visit. Nothing is saved: you keep the numbers.
 
 In choice rooms, submissions are final: a wrong answer is stamped REJECTED and stays on file. Answers that lead to alternative endings can always be taken back.
 

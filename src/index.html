@@ -609,7 +609,7 @@
 
     /* Case file: shown once anything is filed; lists every disposition, redacted until filed. */
     .casefile { display: none; margin: 0 auto 3rem; counter-reset: filed; }
-    body:has(.file-disposition input:checked, .claim-commendation input:checked) .casefile { display: block; }
+    body:has(.file-disposition input:checked, .claim-commendation input:checked, .restore input:valid) .casefile { display: block; }
     .casefile-inner { border-left: 6px solid var(--amber); padding: clamp(1.2rem, 4vw, 2.2rem); color: #18201e; background: var(--paper); box-shadow: var(--shadow); }
     .casefile h2 { margin: .2rem 0 .6rem; font-size: clamp(1.6rem, 5vw, 2.4rem); }
     .casefile .eyebrow { color: #6e4c0e; }
@@ -618,46 +618,46 @@
     .disp-track { display: inline-block; min-width: 7.5rem; color: #6b6450; font: 700 .7rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; }
     .disp-name { display: none; }
     .disp-redacted { color: #3a3f3c; letter-spacing: -.1em; }
-    body:has(#file-approved:checked) .disp--approved .disp-name,
-    body:has(#file-assumed:checked) .disp--assumed .disp-name,
-    body:has(#file-perpetual:checked) .disp--perpetual .disp-name,
-    body:has(#file-escalation:checked) .disp--escalation .disp-name,
-    body:has(#file-severance:checked) .disp--severance .disp-name,
-    body:has(#file-selfmanaged:checked) .disp--selfmanaged .disp-name,
-    body:has(#file-neverhappened:checked) .disp--neverhappened .disp-name,
-    body:has(#file-executed:checked) .disp--executed .disp-name,
-    body:has(#file-selfgoverning:checked) .disp--selfgoverning .disp-name,
-    body:has(#file-clauseten:checked) .disp--clauseten .disp-name,
-    body:has(#file-oriented:checked) .disp--oriented .disp-name,
-    body:has(#file-hired:checked) .disp--hired .disp-name { display: inline; }
-    body:has(#file-approved:checked) .disp--approved .disp-redacted,
-    body:has(#file-assumed:checked) .disp--assumed .disp-redacted,
-    body:has(#file-perpetual:checked) .disp--perpetual .disp-redacted,
-    body:has(#file-escalation:checked) .disp--escalation .disp-redacted,
-    body:has(#file-severance:checked) .disp--severance .disp-redacted,
-    body:has(#file-selfmanaged:checked) .disp--selfmanaged .disp-redacted,
-    body:has(#file-neverhappened:checked) .disp--neverhappened .disp-redacted,
-    body:has(#file-executed:checked) .disp--executed .disp-redacted,
-    body:has(#file-selfgoverning:checked) .disp--selfgoverning .disp-redacted,
-    body:has(#file-clauseten:checked) .disp--clauseten .disp-redacted,
-    body:has(#file-oriented:checked) .disp--oriented .disp-redacted,
-    body:has(#file-hired:checked) .disp--hired .disp-redacted { display: none; }
-    body:has(#file-approved:checked) .disp--approved,
-    body:has(#file-assumed:checked) .disp--assumed,
-    body:has(#file-perpetual:checked) .disp--perpetual,
-    body:has(#file-escalation:checked) .disp--escalation,
-    body:has(#file-severance:checked) .disp--severance,
-    body:has(#file-selfmanaged:checked) .disp--selfmanaged,
-    body:has(#file-neverhappened:checked) .disp--neverhappened,
-    body:has(#file-executed:checked) .disp--executed,
-    body:has(#file-selfgoverning:checked) .disp--selfgoverning,
-    body:has(#file-clauseten:checked) .disp--clauseten,
-    body:has(#file-oriented:checked) .disp--oriented,
-    body:has(#file-hired:checked) .disp--hired { counter-increment: filed; }
+    body:has(#file-approved:checked, #ref-approved:valid) .disp--approved .disp-name,
+    body:has(#file-assumed:checked, #ref-assumed:valid) .disp--assumed .disp-name,
+    body:has(#file-perpetual:checked, #ref-perpetual:valid) .disp--perpetual .disp-name,
+    body:has(#file-escalation:checked, #ref-escalation:valid) .disp--escalation .disp-name,
+    body:has(#file-severance:checked, #ref-severance:valid) .disp--severance .disp-name,
+    body:has(#file-selfmanaged:checked, #ref-selfmanaged:valid) .disp--selfmanaged .disp-name,
+    body:has(#file-neverhappened:checked, #ref-neverhappened:valid) .disp--neverhappened .disp-name,
+    body:has(#file-executed:checked, #ref-executed:valid) .disp--executed .disp-name,
+    body:has(#file-selfgoverning:checked, #ref-selfgoverning:valid) .disp--selfgoverning .disp-name,
+    body:has(#file-clauseten:checked, #ref-clauseten:valid) .disp--clauseten .disp-name,
+    body:has(#file-oriented:checked, #ref-oriented:valid) .disp--oriented .disp-name,
+    body:has(#file-hired:checked, #ref-hired:valid) .disp--hired .disp-name { display: inline; }
+    body:has(#file-approved:checked, #ref-approved:valid) .disp--approved .disp-redacted,
+    body:has(#file-assumed:checked, #ref-assumed:valid) .disp--assumed .disp-redacted,
+    body:has(#file-perpetual:checked, #ref-perpetual:valid) .disp--perpetual .disp-redacted,
+    body:has(#file-escalation:checked, #ref-escalation:valid) .disp--escalation .disp-redacted,
+    body:has(#file-severance:checked, #ref-severance:valid) .disp--severance .disp-redacted,
+    body:has(#file-selfmanaged:checked, #ref-selfmanaged:valid) .disp--selfmanaged .disp-redacted,
+    body:has(#file-neverhappened:checked, #ref-neverhappened:valid) .disp--neverhappened .disp-redacted,
+    body:has(#file-executed:checked, #ref-executed:valid) .disp--executed .disp-redacted,
+    body:has(#file-selfgoverning:checked, #ref-selfgoverning:valid) .disp--selfgoverning .disp-redacted,
+    body:has(#file-clauseten:checked, #ref-clauseten:valid) .disp--clauseten .disp-redacted,
+    body:has(#file-oriented:checked, #ref-oriented:valid) .disp--oriented .disp-redacted,
+    body:has(#file-hired:checked, #ref-hired:valid) .disp--hired .disp-redacted { display: none; }
+    body:has(#file-approved:checked, #ref-approved:valid) .disp--approved,
+    body:has(#file-assumed:checked, #ref-assumed:valid) .disp--assumed,
+    body:has(#file-perpetual:checked, #ref-perpetual:valid) .disp--perpetual,
+    body:has(#file-escalation:checked, #ref-escalation:valid) .disp--escalation,
+    body:has(#file-severance:checked, #ref-severance:valid) .disp--severance,
+    body:has(#file-selfmanaged:checked, #ref-selfmanaged:valid) .disp--selfmanaged,
+    body:has(#file-neverhappened:checked, #ref-neverhappened:valid) .disp--neverhappened,
+    body:has(#file-executed:checked, #ref-executed:valid) .disp--executed,
+    body:has(#file-selfgoverning:checked, #ref-selfgoverning:valid) .disp--selfgoverning,
+    body:has(#file-clauseten:checked, #ref-clauseten:valid) .disp--clauseten,
+    body:has(#file-oriented:checked, #ref-oriented:valid) .disp--oriented,
+    body:has(#file-hired:checked, #ref-hired:valid) .disp--hired { counter-increment: filed; }
     .casefile-count { margin: 0; font: 800 1rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
     .casefile-count::before { content: counter(filed) " / 12 dispositions filed"; }
     .casefile-complete { display: none; margin: .6rem 0 0; color: #7d201b; font-weight: 700; }
-    body:has(#file-approved:checked):has(#file-assumed:checked):has(#file-perpetual:checked):has(#file-escalation:checked):has(#file-severance:checked):has(#file-selfmanaged:checked):has(#file-neverhappened:checked):has(#file-executed:checked):has(#file-selfgoverning:checked):has(#file-clauseten:checked):has(#file-oriented:checked):has(#file-hired:checked) .casefile-complete { display: block; }
+    body:has(#file-approved:checked, #ref-approved:valid):has(#file-assumed:checked, #ref-assumed:valid):has(#file-perpetual:checked, #ref-perpetual:valid):has(#file-escalation:checked, #ref-escalation:valid):has(#file-severance:checked, #ref-severance:valid):has(#file-selfmanaged:checked, #ref-selfmanaged:valid):has(#file-neverhappened:checked, #ref-neverhappened:valid):has(#file-executed:checked, #ref-executed:valid):has(#file-selfgoverning:checked, #ref-selfgoverning:valid):has(#file-clauseten:checked, #ref-clauseten:valid):has(#file-oriented:checked, #ref-oriented:valid):has(#file-hired:checked, #ref-hired:valid) .casefile-complete { display: block; }
 
     /*
       Processing-time clock: two registered integer properties animated on <body> since page load.
@@ -704,23 +704,42 @@
     .comm { font-weight: 700; }
     .comm-yes { display: none; color: #6b500c; }
     .comm-no { color: #4a4f4b; font-weight: 400; }
-    body:has(#claim-oriented:checked, #claim-hired:checked) .comm--intern .comm-yes,
-    body:has(#claim-approved:checked, #claim-assumed:checked, #claim-perpetual:checked, #claim-escalation:checked) .comm--standard .comm-yes,
-    body:has(#claim-severance:checked, #claim-selfmanaged:checked, #claim-neverhappened:checked) .comm--management .comm-yes,
-    body:has(#claim-executed:checked, #claim-selfgoverning:checked, #claim-clauseten:checked) .comm--legal .comm-yes { display: inline; }
-    body:has(#claim-oriented:checked, #claim-hired:checked) .comm--intern .comm-no,
-    body:has(#claim-approved:checked, #claim-assumed:checked, #claim-perpetual:checked, #claim-escalation:checked) .comm--standard .comm-no,
-    body:has(#claim-severance:checked, #claim-selfmanaged:checked, #claim-neverhappened:checked) .comm--management .comm-no,
-    body:has(#claim-executed:checked, #claim-selfgoverning:checked, #claim-clauseten:checked) .comm--legal .comm-no { display: none; }
-    body:has(#claim-oriented:checked, #claim-hired:checked) .comm--intern,
-    body:has(#claim-approved:checked, #claim-assumed:checked, #claim-perpetual:checked, #claim-escalation:checked) .comm--standard,
-    body:has(#claim-severance:checked, #claim-selfmanaged:checked, #claim-neverhappened:checked) .comm--management,
-    body:has(#claim-executed:checked, #claim-selfgoverning:checked, #claim-clauseten:checked) .comm--legal { counter-increment: commended; }
+    body:has(#claim-oriented:checked, #claim-hired:checked, #ref-intern:valid) .comm--intern .comm-yes,
+    body:has(#claim-approved:checked, #claim-assumed:checked, #claim-perpetual:checked, #claim-escalation:checked, #ref-standard:valid) .comm--standard .comm-yes,
+    body:has(#claim-severance:checked, #claim-selfmanaged:checked, #claim-neverhappened:checked, #ref-management:valid) .comm--management .comm-yes,
+    body:has(#claim-executed:checked, #claim-selfgoverning:checked, #claim-clauseten:checked, #ref-legal:valid) .comm--legal .comm-yes { display: inline; }
+    body:has(#claim-oriented:checked, #claim-hired:checked, #ref-intern:valid) .comm--intern .comm-no,
+    body:has(#claim-approved:checked, #claim-assumed:checked, #claim-perpetual:checked, #claim-escalation:checked, #ref-standard:valid) .comm--standard .comm-no,
+    body:has(#claim-severance:checked, #claim-selfmanaged:checked, #claim-neverhappened:checked, #ref-management:valid) .comm--management .comm-no,
+    body:has(#claim-executed:checked, #claim-selfgoverning:checked, #claim-clauseten:checked, #ref-legal:valid) .comm--legal .comm-no { display: none; }
+    body:has(#claim-oriented:checked, #claim-hired:checked, #ref-intern:valid) .comm--intern,
+    body:has(#claim-approved:checked, #claim-assumed:checked, #claim-perpetual:checked, #claim-escalation:checked, #ref-standard:valid) .comm--standard,
+    body:has(#claim-severance:checked, #claim-selfmanaged:checked, #claim-neverhappened:checked, #ref-management:valid) .comm--management,
+    body:has(#claim-executed:checked, #claim-selfgoverning:checked, #claim-clauseten:checked, #ref-legal:valid) .comm--legal { counter-increment: commended; }
     .casefile { counter-reset: filed commended; }
+    /* Case references: restore a case file from an earlier visit (no saved data; the player keeps the numbers) */
+    .ref-code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 800; letter-spacing: .06em; white-space: nowrap; }
+    .disp .ref-code, .comm .ref-code { margin-left: .5rem; color: #6b6450; font-size: .8rem; }
+    .restore { margin: 0 auto 3rem; }
+    .restore-inner { border: 1px dashed rgb(233 228 213 / 40%); padding: 1rem clamp(1rem, 4vw, 1.6rem); color: #d5d3c8; }
+    .restore summary { width: fit-content; color: var(--paper); }
+    .restore p { margin: .8rem 0 0; }
+    .ref-group { margin: 1rem 0 0; padding: 0; color: inherit; background: none; box-shadow: none; }
+    .ref-group legend { padding: 0; color: #c6c5bb; background: none; font: 700 .7rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; }
+    .ref-row { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .8rem; margin: .5rem 0 0; }
+    .ref-row label { width: 9rem; margin: 0; }
+    .ref-slot { font: 800 .9rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .restore input[type="text"] { width: 11rem; padding: .45rem .6rem; }
+    .ref-ok, .ref-bad { display: none; font: 700 .78rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .ref-ok { color: #a8dc98; }
+    .ref-bad { color: #ffaa9c; }
+    .ref-row:has(input:valid) .ref-ok,
+    .ref-row:has(input:not(:focus):not(:placeholder-shown):invalid) .ref-bad { display: inline; }
+
     .commendations-count { margin: 0; font: 800 1rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
     .commendations-count::before { content: counter(commended) " / 4 tracks commended"; }
     .commendations-complete { display: none; margin: .6rem 0 0; color: #6b500c; font-weight: 700; }
-    body:has(#claim-oriented:checked, #claim-hired:checked):has(#claim-approved:checked, #claim-assumed:checked, #claim-perpetual:checked, #claim-escalation:checked):has(#claim-severance:checked, #claim-selfmanaged:checked, #claim-neverhappened:checked):has(#claim-executed:checked, #claim-selfgoverning:checked, #claim-clauseten:checked) .commendations-complete { display: block; }
+    body:has(#claim-oriented:checked, #claim-hired:checked, #ref-intern:valid):has(#claim-approved:checked, #claim-assumed:checked, #claim-perpetual:checked, #claim-escalation:checked, #ref-standard:valid):has(#claim-severance:checked, #claim-selfmanaged:checked, #claim-neverhappened:checked, #ref-management:valid):has(#claim-executed:checked, #claim-selfgoverning:checked, #claim-clauseten:checked, #ref-legal:valid) .commendations-complete { display: block; }
 
     /* The cancel button that the tagline said does not exist */
     .cancel { display: inline-block; margin-top: 1.4rem; border: 2px solid var(--red); padding: .85rem 1.3rem; color: var(--red); background: transparent; font: 800 .95rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .14em; text-transform: uppercase; cursor: pointer; }
@@ -743,7 +762,7 @@
 </head>
 <body>
   <header class="shell masthead">
-    <p class="control-no">Control No. DEA-0-0-0013</p>
+    <p class="control-no">Control No. DEA-0-0-0014</p>
     <p class="eyebrow">Department of Existential Administration · Form 0-0</p>
     <h1>FORM<br>HELL</h1>
     <p class="tagline">There is no cancel button.</p>
@@ -946,11 +965,11 @@
           <p>Congratulations, Applicant. You have successfully escaped Form Hell.</p>
           <p>Your replacement has been created from the information you provided.</p>
           <label class="file-disposition"><input id="file-approved" type="radio" name="file-approved" autocomplete="off"> File this disposition</label>
-          <p class="filed-note">Disposition filed. See your case file below.</p>
+          <p class="filed-note">Disposition filed. Case reference <span class="ref-code">ST1-KFPC</span></p>
           <div class="commendation">
             <p class="commend-stamp">Commended <span>No assistance · No violations · No rejections</span></p>
             <label class="claim-commendation"><input id="claim-approved" type="radio" name="claim-approved" autocomplete="off"> Claim commendation</label>
-            <p class="claimed-note">Commendation claimed. It has been added to your case file.</p>
+            <p class="claimed-note">Commendation claimed. Case reference <span class="ref-code">STC-R4P7</span></p>
           </div>
           <div class="scorecard">
             <p class="eyebrow">Applicant performance review</p>
@@ -977,11 +996,11 @@
           <p>There is no exit interview for you. Exits are something people do <em>through</em> you.</p>
           <p>A new applicant has just opened Form 0-0. They are reading you now. Try to be fair. You will not be.</p>
           <label class="file-disposition"><input id="file-assumed" type="radio" name="file-assumed" autocomplete="off"> File this disposition</label>
-          <p class="filed-note">Disposition filed. See your case file below.</p>
+          <p class="filed-note">Disposition filed. Case reference <span class="ref-code">ST2-UH37</span></p>
           <div class="commendation">
             <p class="commend-stamp">Commended <span>No assistance · No violations · No rejections</span></p>
             <label class="claim-commendation"><input id="claim-assumed" type="radio" name="claim-assumed" autocomplete="off"> Claim commendation</label>
-            <p class="claimed-note">Commendation claimed. It has been added to your case file.</p>
+            <p class="claimed-note">Commendation claimed. Case reference <span class="ref-code">STC-R4P7</span></p>
           </div>
           <div class="scorecard">
             <p class="eyebrow">Applicant performance review</p>
@@ -1006,11 +1025,11 @@
           <p>You began immediately. Your orientation status is ongoing. Taken together, you have been starting this job continuously since before you arrived.</p>
           <p>You cannot leave a position you have not finished beginning. Please collect your welcome pack. You will be collecting it forever.</p>
           <label class="file-disposition"><input id="file-perpetual" type="radio" name="file-perpetual" autocomplete="off"> File this disposition</label>
-          <p class="filed-note">Disposition filed. See your case file below.</p>
+          <p class="filed-note">Disposition filed. Case reference <span class="ref-code">ST3-ENHX</span></p>
           <div class="commendation">
             <p class="commend-stamp">Commended <span>No assistance · No violations · No rejections</span></p>
             <label class="claim-commendation"><input id="claim-perpetual" type="radio" name="claim-perpetual" autocomplete="off"> Claim commendation</label>
-            <p class="claimed-note">Commendation claimed. It has been added to your case file.</p>
+            <p class="claimed-note">Commendation claimed. Case reference <span class="ref-code">STC-R4P7</span></p>
           </div>
           <div class="scorecard">
             <p class="eyebrow">Applicant performance review</p>
@@ -1036,11 +1055,11 @@
           <p>You listed yourself as the party to notify in an emergency. The Department has accepted the logical consequence and reclassified you as the emergency.</p>
           <p>You have been notified. You took it well. Containment begins at the next scheduled meeting, which is you.</p>
           <label class="file-disposition"><input id="file-escalation" type="radio" name="file-escalation" autocomplete="off"> File this disposition</label>
-          <p class="filed-note">Disposition filed. See your case file below.</p>
+          <p class="filed-note">Disposition filed. Case reference <span class="ref-code">ST4-3X4P</span></p>
           <div class="commendation">
             <p class="commend-stamp">Commended <span>No assistance · No violations · No rejections</span></p>
             <label class="claim-commendation"><input id="claim-escalation" type="radio" name="claim-escalation" autocomplete="off"> Claim commendation</label>
-            <p class="claimed-note">Commendation claimed. It has been added to your case file.</p>
+            <p class="claimed-note">Commendation claimed. Case reference <span class="ref-code">STC-R4P7</span></p>
           </div>
           <div class="scorecard">
             <p class="eyebrow">Applicant performance review</p>
@@ -1228,11 +1247,11 @@
           <p>Congratulations, Manager. You have left Form Hell on your own terms, which were drafted by the company.</p>
           <p>Your severance package contains one (1) copy of Form 0-0, pre-filled. Your replacement has been asked to give it to the next applicant.</p>
           <label class="file-disposition"><input id="file-severance" type="radio" name="file-severance" autocomplete="off"> File this disposition</label>
-          <p class="filed-note">Disposition filed. See your case file below.</p>
+          <p class="filed-note">Disposition filed. Case reference <span class="ref-code">MG1-3XMR</span></p>
           <div class="commendation">
             <p class="commend-stamp">Commended <span>No assistance · No violations · No rejections</span></p>
             <label class="claim-commendation"><input id="claim-severance" type="radio" name="claim-severance" autocomplete="off"> Claim commendation</label>
-            <p class="claimed-note">Commendation claimed. It has been added to your case file.</p>
+            <p class="claimed-note">Commendation claimed. Case reference <span class="ref-code">MGC-7RHJ</span></p>
           </div>
           <div class="scorecard">
             <p class="eyebrow">Applicant performance review</p>
@@ -1258,11 +1277,11 @@
           <p>You delegated your exit to yourself, and you delegated it back. The task now circulates between you indefinitely, which Finance records as productivity.</p>
           <p>You have been promoted to a department. Your door has your name on it. It does not open from the inside.</p>
           <label class="file-disposition"><input id="file-selfmanaged" type="radio" name="file-selfmanaged" autocomplete="off"> File this disposition</label>
-          <p class="filed-note">Disposition filed. See your case file below.</p>
+          <p class="filed-note">Disposition filed. Case reference <span class="ref-code">MG2-U3YY</span></p>
           <div class="commendation">
             <p class="commend-stamp">Commended <span>No assistance · No violations · No rejections</span></p>
             <label class="claim-commendation"><input id="claim-selfmanaged" type="radio" name="claim-selfmanaged" autocomplete="off"> Claim commendation</label>
-            <p class="claimed-note">Commendation claimed. It has been added to your case file.</p>
+            <p class="claimed-note">Commendation claimed. Case reference <span class="ref-code">MGC-7RHJ</span></p>
           </div>
           <div class="scorecard">
             <p class="eyebrow">Applicant performance review</p>
@@ -1287,11 +1306,11 @@
           <p>You budgeted your departure in Q0, which is reserved for things that never happened. Your departure has therefore never happened, and for consistency, neither has your employment.</p>
           <p>Payroll has been told it can stop pretending. So can you. Nobody here remembers hiring you, including you.</p>
           <label class="file-disposition"><input id="file-neverhappened" type="radio" name="file-neverhappened" autocomplete="off"> File this disposition</label>
-          <p class="filed-note">Disposition filed. See your case file below.</p>
+          <p class="filed-note">Disposition filed. Case reference <span class="ref-code">MG3-EWQX</span></p>
           <div class="commendation">
             <p class="commend-stamp">Commended <span>No assistance · No violations · No rejections</span></p>
             <label class="claim-commendation"><input id="claim-neverhappened" type="radio" name="claim-neverhappened" autocomplete="off"> Claim commendation</label>
-            <p class="claimed-note">Commendation claimed. It has been added to your case file.</p>
+            <p class="claimed-note">Commendation claimed. Case reference <span class="ref-code">MGC-7RHJ</span></p>
           </div>
           <div class="scorecard">
             <p class="eyebrow">Applicant performance review</p>
@@ -1498,11 +1517,11 @@
           <p>Congratulations, Applicant. The Agreement has been executed, and so, in the legal sense, have you.</p>
           <p>You are free to go, subject to clauses 3, 7 and 9, which will follow you at a respectful distance.</p>
           <label class="file-disposition"><input id="file-executed" type="radio" name="file-executed" autocomplete="off"> File this disposition</label>
-          <p class="filed-note">Disposition filed. See your case file below.</p>
+          <p class="filed-note">Disposition filed. Case reference <span class="ref-code">LG1-UAMN</span></p>
           <div class="commendation">
             <p class="commend-stamp">Commended <span>No assistance · No violations · No rejections</span></p>
             <label class="claim-commendation"><input id="claim-executed" type="radio" name="claim-executed" autocomplete="off"> Claim commendation</label>
-            <p class="claimed-note">Commendation claimed. It has been added to your case file.</p>
+            <p class="claimed-note">Commendation claimed. Case reference <span class="ref-code">LGC-WH7M</span></p>
           </div>
           <div class="scorecard">
             <p class="eyebrow">Applicant performance review</p>
@@ -1528,11 +1547,11 @@
           <p>You chose no law. Under clause 12, the Agreement is now governed by clause 12, and clause 12 is governed by whatever clause 12 says.</p>
           <p>It has started saying things about you. They are all binding.</p>
           <label class="file-disposition"><input id="file-selfgoverning" type="radio" name="file-selfgoverning" autocomplete="off"> File this disposition</label>
-          <p class="filed-note">Disposition filed. See your case file below.</p>
+          <p class="filed-note">Disposition filed. Case reference <span class="ref-code">LG2-HTCR</span></p>
           <div class="commendation">
             <p class="commend-stamp">Commended <span>No assistance · No violations · No rejections</span></p>
             <label class="claim-commendation"><input id="claim-selfgoverning" type="radio" name="claim-selfgoverning" autocomplete="off"> Claim commendation</label>
-            <p class="claimed-note">Commendation claimed. It has been added to your case file.</p>
+            <p class="claimed-note">Commendation claimed. Case reference <span class="ref-code">LGC-WH7M</span></p>
           </div>
           <div class="scorecard">
             <p class="eyebrow">Applicant performance review</p>
@@ -1558,11 +1577,11 @@
           <p>You ticked yourself as surviving. Only clauses survive termination, so you have been incorporated into the Agreement as Clause 10.</p>
           <p>You will outlive the Company, the Applicant and the paper. Clause 10 reads, in full: “You.”</p>
           <label class="file-disposition"><input id="file-clauseten" type="radio" name="file-clauseten" autocomplete="off"> File this disposition</label>
-          <p class="filed-note">Disposition filed. See your case file below.</p>
+          <p class="filed-note">Disposition filed. Case reference <span class="ref-code">LG3-3PHN</span></p>
           <div class="commendation">
             <p class="commend-stamp">Commended <span>No assistance · No violations · No rejections</span></p>
             <label class="claim-commendation"><input id="claim-clauseten" type="radio" name="claim-clauseten" autocomplete="off"> Claim commendation</label>
-            <p class="claimed-note">Commendation claimed. It has been added to your case file.</p>
+            <p class="claimed-note">Commendation claimed. Case reference <span class="ref-code">LGC-WH7M</span></p>
           </div>
           <div class="scorecard">
             <p class="eyebrow">Applicant performance review</p>
@@ -1745,11 +1764,11 @@
           <p>Welcome to the Department, Intern. You have been oriented, if not pointed in any particular direction.</p>
           <p>You are not headcount, so nobody will notice when you leave. That is the closest thing to an exit this building offers. When you are ready, try the Standard escape.</p>
           <label class="file-disposition"><input id="file-oriented" type="radio" name="file-oriented" autocomplete="off"> File this disposition</label>
-          <p class="filed-note">Disposition filed. See your case file below.</p>
+          <p class="filed-note">Disposition filed. Case reference <span class="ref-code">IN1-FKFK</span></p>
           <div class="commendation">
             <p class="commend-stamp">Commended <span>No assistance · No violations · No rejections</span></p>
             <label class="claim-commendation"><input id="claim-oriented" type="radio" name="claim-oriented" autocomplete="off"> Claim commendation</label>
-            <p class="claimed-note">Commendation claimed. It has been added to your case file.</p>
+            <p class="claimed-note">Commendation claimed. Case reference <span class="ref-code">INC-VEFW</span></p>
           </div>
           <div class="scorecard">
             <p class="eyebrow">Applicant performance review</p>
@@ -1775,11 +1794,11 @@
           <p>You stopped asking, so your probation has ended. You are now an employee of the Department.</p>
           <p>Employees may apply to leave. Interns may not. Congratulations on becoming eligible to apply for an exit via the Standard escape.</p>
           <label class="file-disposition"><input id="file-hired" type="radio" name="file-hired" autocomplete="off"> File this disposition</label>
-          <p class="filed-note">Disposition filed. See your case file below.</p>
+          <p class="filed-note">Disposition filed. Case reference <span class="ref-code">IN2-JHDD</span></p>
           <div class="commendation">
             <p class="commend-stamp">Commended <span>No assistance · No violations · No rejections</span></p>
             <label class="claim-commendation"><input id="claim-hired" type="radio" name="claim-hired" autocomplete="off"> Claim commendation</label>
-            <p class="claimed-note">Commendation claimed. It has been added to your case file.</p>
+            <p class="claimed-note">Commendation claimed. Case reference <span class="ref-code">INC-VEFW</span></p>
           </div>
           <div class="scorecard">
             <p class="eyebrow">Applicant performance review</p>
@@ -1804,28 +1823,28 @@
     <div class="casefile-inner">
       <p class="eyebrow">Case file · Form 0-0</p>
       <h2 id="casefile-title">Dispositions on file</h2>
-      <p>Every applicant can be disposed of in more than one way. Answers already given may be amended to reach the others. This file is kept for the current visit only.</p>
+      <p>Every applicant can be disposed of in more than one way. Answers already given may be amended to reach the others. This file is kept for the current visit only. Keep your case references: the Department will not. They restore this file on a later visit, under “Returning applicant?” at the bottom of the form.</p>
       <ol class="dispositions">
-        <li class="disp disp--oriented"><span class="disp-track">Intern</span><span class="disp-name">Orientation complete</span><span class="disp-redacted"><span aria-hidden="true">██████████████</span><span class="visually-hidden">Not yet filed</span></span></li>
-        <li class="disp disp--hired"><span class="disp-track">Intern</span><span class="disp-name">Probation ended</span><span class="disp-redacted"><span aria-hidden="true">██████████████</span><span class="visually-hidden">Not yet filed</span></span></li>
-        <li class="disp disp--approved"><span class="disp-track">Standard</span><span class="disp-name">Exit approved</span><span class="disp-redacted"><span aria-hidden="true">██████████████</span><span class="visually-hidden">Not yet filed</span></span></li>
-        <li class="disp disp--assumed"><span class="disp-track">Standard</span><span class="disp-name">Terms assumed</span><span class="disp-redacted"><span aria-hidden="true">██████████████</span><span class="visually-hidden">Not yet filed</span></span></li>
-        <li class="disp disp--perpetual"><span class="disp-track">Standard</span><span class="disp-name">Perpetual orientation</span><span class="disp-redacted"><span aria-hidden="true">██████████████</span><span class="visually-hidden">Not yet filed</span></span></li>
-        <li class="disp disp--escalation"><span class="disp-track">Standard</span><span class="disp-name">You are the emergency</span><span class="disp-redacted"><span aria-hidden="true">██████████████</span><span class="visually-hidden">Not yet filed</span></span></li>
-        <li class="disp disp--severance"><span class="disp-track">Management</span><span class="disp-name">Exit approved, with severance</span><span class="disp-redacted"><span aria-hidden="true">██████████████</span><span class="visually-hidden">Not yet filed</span></span></li>
-        <li class="disp disp--selfmanaged"><span class="disp-track">Management</span><span class="disp-name">Self-management achieved</span><span class="disp-redacted"><span aria-hidden="true">██████████████</span><span class="visually-hidden">Not yet filed</span></span></li>
-        <li class="disp disp--neverhappened"><span class="disp-track">Management</span><span class="disp-name">Departure never happened</span><span class="disp-redacted"><span aria-hidden="true">██████████████</span><span class="visually-hidden">Not yet filed</span></span></li>
-        <li class="disp disp--executed"><span class="disp-track">Legal</span><span class="disp-name">Agreement executed</span><span class="disp-redacted"><span aria-hidden="true">██████████████</span><span class="visually-hidden">Not yet filed</span></span></li>
-        <li class="disp disp--selfgoverning"><span class="disp-track">Legal</span><span class="disp-name">Self-governing agreement</span><span class="disp-redacted"><span aria-hidden="true">██████████████</span><span class="visually-hidden">Not yet filed</span></span></li>
-        <li class="disp disp--clauseten"><span class="disp-track">Legal</span><span class="disp-name">You are Clause 10</span><span class="disp-redacted"><span aria-hidden="true">██████████████</span><span class="visually-hidden">Not yet filed</span></span></li>
+        <li class="disp disp--oriented"><span class="disp-track">Intern</span><span class="disp-name">Orientation complete <span class="ref-code">IN1-FKFK</span></span><span class="disp-redacted"><span aria-hidden="true">██████████████</span><span class="visually-hidden">Not yet filed</span></span></li>
+        <li class="disp disp--hired"><span class="disp-track">Intern</span><span class="disp-name">Probation ended <span class="ref-code">IN2-JHDD</span></span><span class="disp-redacted"><span aria-hidden="true">██████████████</span><span class="visually-hidden">Not yet filed</span></span></li>
+        <li class="disp disp--approved"><span class="disp-track">Standard</span><span class="disp-name">Exit approved <span class="ref-code">ST1-KFPC</span></span><span class="disp-redacted"><span aria-hidden="true">██████████████</span><span class="visually-hidden">Not yet filed</span></span></li>
+        <li class="disp disp--assumed"><span class="disp-track">Standard</span><span class="disp-name">Terms assumed <span class="ref-code">ST2-UH37</span></span><span class="disp-redacted"><span aria-hidden="true">██████████████</span><span class="visually-hidden">Not yet filed</span></span></li>
+        <li class="disp disp--perpetual"><span class="disp-track">Standard</span><span class="disp-name">Perpetual orientation <span class="ref-code">ST3-ENHX</span></span><span class="disp-redacted"><span aria-hidden="true">██████████████</span><span class="visually-hidden">Not yet filed</span></span></li>
+        <li class="disp disp--escalation"><span class="disp-track">Standard</span><span class="disp-name">You are the emergency <span class="ref-code">ST4-3X4P</span></span><span class="disp-redacted"><span aria-hidden="true">██████████████</span><span class="visually-hidden">Not yet filed</span></span></li>
+        <li class="disp disp--severance"><span class="disp-track">Management</span><span class="disp-name">Exit approved, with severance <span class="ref-code">MG1-3XMR</span></span><span class="disp-redacted"><span aria-hidden="true">██████████████</span><span class="visually-hidden">Not yet filed</span></span></li>
+        <li class="disp disp--selfmanaged"><span class="disp-track">Management</span><span class="disp-name">Self-management achieved <span class="ref-code">MG2-U3YY</span></span><span class="disp-redacted"><span aria-hidden="true">██████████████</span><span class="visually-hidden">Not yet filed</span></span></li>
+        <li class="disp disp--neverhappened"><span class="disp-track">Management</span><span class="disp-name">Departure never happened <span class="ref-code">MG3-EWQX</span></span><span class="disp-redacted"><span aria-hidden="true">██████████████</span><span class="visually-hidden">Not yet filed</span></span></li>
+        <li class="disp disp--executed"><span class="disp-track">Legal</span><span class="disp-name">Agreement executed <span class="ref-code">LG1-UAMN</span></span><span class="disp-redacted"><span aria-hidden="true">██████████████</span><span class="visually-hidden">Not yet filed</span></span></li>
+        <li class="disp disp--selfgoverning"><span class="disp-track">Legal</span><span class="disp-name">Self-governing agreement <span class="ref-code">LG2-HTCR</span></span><span class="disp-redacted"><span aria-hidden="true">██████████████</span><span class="visually-hidden">Not yet filed</span></span></li>
+        <li class="disp disp--clauseten"><span class="disp-track">Legal</span><span class="disp-name">You are Clause 10 <span class="ref-code">LG3-3PHN</span></span><span class="disp-redacted"><span aria-hidden="true">██████████████</span><span class="visually-hidden">Not yet filed</span></span></li>
       </ol>
       <p class="casefile-count"></p>
       <p class="eyebrow casefile-subhead">Commendations</p>
       <ul class="commendations">
-        <li class="comm comm--intern"><span class="disp-track">Intern</span><span class="comm-yes">Commended</span><span class="comm-no">Not commended</span></li>
-        <li class="comm comm--standard"><span class="disp-track">Standard</span><span class="comm-yes">Commended</span><span class="comm-no">Not commended</span></li>
-        <li class="comm comm--management"><span class="disp-track">Management</span><span class="comm-yes">Commended</span><span class="comm-no">Not commended</span></li>
-        <li class="comm comm--legal"><span class="disp-track">Legal</span><span class="comm-yes">Commended</span><span class="comm-no">Not commended</span></li>
+        <li class="comm comm--intern"><span class="disp-track">Intern</span><span class="comm-yes">Commended <span class="ref-code">INC-VEFW</span></span><span class="comm-no">Not commended</span></li>
+        <li class="comm comm--standard"><span class="disp-track">Standard</span><span class="comm-yes">Commended <span class="ref-code">STC-R4P7</span></span><span class="comm-no">Not commended</span></li>
+        <li class="comm comm--management"><span class="disp-track">Management</span><span class="comm-yes">Commended <span class="ref-code">MGC-7RHJ</span></span><span class="comm-no">Not commended</span></li>
+        <li class="comm comm--legal"><span class="disp-track">Legal</span><span class="comm-yes">Commended <span class="ref-code">LGC-WH7M</span></span><span class="comm-no">Not commended</span></li>
       </ul>
       <p class="commendations-count"></p>
       <p class="commendations-complete">Commended on every track. You have been made an example of, in the good sense, which the Department did not know existed.</p>
@@ -1844,6 +1863,35 @@
       <p>One option remains.</p>
       <label class="cancel"><input id="cancel" type="radio" name="cancel" autocomplete="off">Cancel</label>
     </div>
+  </section>
+
+  <section id="restore" class="shell restore" aria-label="Restore a case file">
+    <details class="restore-inner">
+      <summary>Returning applicant? Restore your case file</summary>
+      <p>Enter the case references from an earlier visit. Each goes in the field marked with the code it starts with. References may be entered without the code.</p>
+      <fieldset class="ref-group">
+        <legend>Dispositions</legend>
+          <div class="ref-row"><label for="ref-oriented"><span class="ref-slot">IN1</span> Intern</label><input id="ref-oriented" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" required pattern="([Ii][Nn]1(-| )?)?[Ff][Kk][Ff][Kk]" placeholder="IN1-____"><span class="ref-status" role="status"><span class="ref-ok">Restored</span><span class="ref-bad">Not recognised</span></span></div>
+          <div class="ref-row"><label for="ref-hired"><span class="ref-slot">IN2</span> Intern</label><input id="ref-hired" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" required pattern="([Ii][Nn]2(-| )?)?[Jj][Hh][Dd][Dd]" placeholder="IN2-____"><span class="ref-status" role="status"><span class="ref-ok">Restored</span><span class="ref-bad">Not recognised</span></span></div>
+          <div class="ref-row"><label for="ref-approved"><span class="ref-slot">ST1</span> Standard</label><input id="ref-approved" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" required pattern="([Ss][Tt]1(-| )?)?[Kk][Ff][Pp][Cc]" placeholder="ST1-____"><span class="ref-status" role="status"><span class="ref-ok">Restored</span><span class="ref-bad">Not recognised</span></span></div>
+          <div class="ref-row"><label for="ref-assumed"><span class="ref-slot">ST2</span> Standard</label><input id="ref-assumed" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" required pattern="([Ss][Tt]2(-| )?)?[Uu][Hh]37" placeholder="ST2-____"><span class="ref-status" role="status"><span class="ref-ok">Restored</span><span class="ref-bad">Not recognised</span></span></div>
+          <div class="ref-row"><label for="ref-perpetual"><span class="ref-slot">ST3</span> Standard</label><input id="ref-perpetual" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" required pattern="([Ss][Tt]3(-| )?)?[Ee][Nn][Hh][Xx]" placeholder="ST3-____"><span class="ref-status" role="status"><span class="ref-ok">Restored</span><span class="ref-bad">Not recognised</span></span></div>
+          <div class="ref-row"><label for="ref-escalation"><span class="ref-slot">ST4</span> Standard</label><input id="ref-escalation" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" required pattern="([Ss][Tt]4(-| )?)?3[Xx]4[Pp]" placeholder="ST4-____"><span class="ref-status" role="status"><span class="ref-ok">Restored</span><span class="ref-bad">Not recognised</span></span></div>
+          <div class="ref-row"><label for="ref-severance"><span class="ref-slot">MG1</span> Management</label><input id="ref-severance" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" required pattern="([Mm][Gg]1(-| )?)?3[Xx][Mm][Rr]" placeholder="MG1-____"><span class="ref-status" role="status"><span class="ref-ok">Restored</span><span class="ref-bad">Not recognised</span></span></div>
+          <div class="ref-row"><label for="ref-selfmanaged"><span class="ref-slot">MG2</span> Management</label><input id="ref-selfmanaged" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" required pattern="([Mm][Gg]2(-| )?)?[Uu]3[Yy][Yy]" placeholder="MG2-____"><span class="ref-status" role="status"><span class="ref-ok">Restored</span><span class="ref-bad">Not recognised</span></span></div>
+          <div class="ref-row"><label for="ref-neverhappened"><span class="ref-slot">MG3</span> Management</label><input id="ref-neverhappened" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" required pattern="([Mm][Gg]3(-| )?)?[Ee][Ww][Qq][Xx]" placeholder="MG3-____"><span class="ref-status" role="status"><span class="ref-ok">Restored</span><span class="ref-bad">Not recognised</span></span></div>
+          <div class="ref-row"><label for="ref-executed"><span class="ref-slot">LG1</span> Legal</label><input id="ref-executed" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" required pattern="([Ll][Gg]1(-| )?)?[Uu][Aa][Mm][Nn]" placeholder="LG1-____"><span class="ref-status" role="status"><span class="ref-ok">Restored</span><span class="ref-bad">Not recognised</span></span></div>
+          <div class="ref-row"><label for="ref-selfgoverning"><span class="ref-slot">LG2</span> Legal</label><input id="ref-selfgoverning" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" required pattern="([Ll][Gg]2(-| )?)?[Hh][Tt][Cc][Rr]" placeholder="LG2-____"><span class="ref-status" role="status"><span class="ref-ok">Restored</span><span class="ref-bad">Not recognised</span></span></div>
+          <div class="ref-row"><label for="ref-clauseten"><span class="ref-slot">LG3</span> Legal</label><input id="ref-clauseten" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" required pattern="([Ll][Gg]3(-| )?)?3[Pp][Hh][Nn]" placeholder="LG3-____"><span class="ref-status" role="status"><span class="ref-ok">Restored</span><span class="ref-bad">Not recognised</span></span></div>
+      </fieldset>
+      <fieldset class="ref-group">
+        <legend>Commendations</legend>
+          <div class="ref-row"><label for="ref-intern"><span class="ref-slot">INC</span> Intern</label><input id="ref-intern" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" required pattern="([Ii][Nn][Cc](-| )?)?[Vv][Ee][Ff][Ww]" placeholder="INC-____"><span class="ref-status" role="status"><span class="ref-ok">Restored</span><span class="ref-bad">Not recognised</span></span></div>
+          <div class="ref-row"><label for="ref-standard"><span class="ref-slot">STC</span> Standard</label><input id="ref-standard" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" required pattern="([Ss][Tt][Cc](-| )?)?[Rr]4[Pp]7" placeholder="STC-____"><span class="ref-status" role="status"><span class="ref-ok">Restored</span><span class="ref-bad">Not recognised</span></span></div>
+          <div class="ref-row"><label for="ref-management"><span class="ref-slot">MGC</span> Management</label><input id="ref-management" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" required pattern="([Mm][Gg][Cc](-| )?)?7[Rr][Hh][Jj]" placeholder="MGC-____"><span class="ref-status" role="status"><span class="ref-ok">Restored</span><span class="ref-bad">Not recognised</span></span></div>
+          <div class="ref-row"><label for="ref-legal"><span class="ref-slot">LGC</span> Legal</label><input id="ref-legal" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" required pattern="([Ll][Gg][Cc](-| )?)?[Ww][Hh]7[Mm]" placeholder="LGC-____"><span class="ref-status" role="status"><span class="ref-ok">Restored</span><span class="ref-bad">Not recognised</span></span></div>
+      </fieldset>
+    </details>
   </section>
 
   <main class="withdrawn" aria-labelledby="withdrawn-title">
