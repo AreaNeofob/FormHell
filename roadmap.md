@@ -53,7 +53,6 @@ Notes for adding a track:
 ### More hidden content
 - Easter-egg answers with their own feedback. For example, typing `CANCEL` in Room 1 could get "Cancellation is not a name. Yet." (a second `pattern`-matched input state).
 - A fourth hidden violation per track, or one that only appears after another has been confessed.
-- Extend the case file with more achievements: every violation confessed, all tracks under par time. (Commendations for a flawless track are built.) Case references would need to cover them too.
 
 ### Making the Legal track harder still
 The Legal track was reworked around cross-references and amendments (see the build plan). Further ideas, roughly in order:
@@ -67,17 +66,11 @@ Built for every single-answer choice room in all four tracks (see "Rejected subm
 - **Multi-checkbox puzzles** (Room 4, L4): there, a penalty would mean any forbidden box ticked is logged permanently. This needs its own design, because the boxes must stay toggleable to reach the right combination and the alternative endings.
 - **Text rooms** can't count attempts without JavaScript, so they stay penalty-free.
 
-### Par times
-Reward fast runs on top of the clock: "Processed within regulation time" on the scorecard when a track is finished under, say, 5 minutes. CSS can't compare numbers in a selector, but container style queries can test a custom property's value. `@container style(--clock-m: 0)` through `style(--clock-m: 4)` would cover "under 5 minutes" with equality checks only. Browser support for style queries on custom properties needs checking first (Firefox especially). The clock's `--clock-m`/`--clock-s` properties already inherit, so any element can be the query container.
-
 ### Form revisions
 "Form 0-0, Rev. A / B / C": each revision swaps the clue documents and answers (a different birth date, headcount or quarter rule) while keeping the rooms and jokes, so solving one revision doesn't solve the others. Two ways to pick one without JavaScript:
 
 - **CSS "slot machine":** stack the revision labels and cycle them with a fast `steps()` animation. Whichever label is on top when the player clicks Begin gets selected, so the pick is effectively random.
 - **Daily form:** a scheduled GitHub Action republishes the site each day with that day's revision. The randomness happens at build time, and the game stays JS-free.
-
-### More departmental objectives
-The objectives panel is built (see the build plan). Once par times exist, add "Finish the three main tracks under par time" with its own case reference.
 
 ### New Game+ ("Reapply")
 After Cancel, a "Reapply" link opens a second version where the form recognises the player ("Welcome back, UNASSIGNED") and twists old answers (Room 1 now wants `PREVIOUSLY UNASSIGNED`). It needs a second HTML file, which bends the one-file rule.

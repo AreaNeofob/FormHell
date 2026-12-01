@@ -24,10 +24,10 @@ async function restore(page, id, value) {
 test.beforeEach(async ({ page }) => open(page));
 
 test('every ending and track has a unique reference, shown on its stamps and in the case file', async ({ page }) => {
-  expect(Object.keys(REF).sort()).toEqual([...Object.keys(ENDINGS), ...TRACKS, 'final', 'violations'].sort());
-  expect(new Set(Object.values(REF)).size).toBe(18);
-  expect(new Set(Object.values(REF).map((r) => r.split('-')[1])).size).toBe(18);
-  for (const ref of Object.values(REF)) expect(ref).toMatch(/^((IN|ST|MG|LG)[1-4C]|FIN|VIO)-[A-Z0-9]{4}$/);
+  expect(Object.keys(REF).sort()).toEqual([...Object.keys(ENDINGS), ...TRACKS, 'final', 'violations', 'par'].sort());
+  expect(new Set(Object.values(REF)).size).toBe(19);
+  expect(new Set(Object.values(REF).map((r) => r.split('-')[1])).size).toBe(19);
+  for (const ref of Object.values(REF)) expect(ref).toMatch(/^((IN|ST|MG|LG)[1-4C]|FIN|VIO|PAR)-[A-Z0-9]{4}$/);
   for (const ending of Object.keys(ENDINGS)) {
     await expect(page.locator(`#${ending} .filed-note .ref-code`)).toHaveText(REF[ending]);
     await expect(page.locator(`.disp--${ending} .disp-name .ref-code`)).toHaveText(REF[ending]);
@@ -36,7 +36,7 @@ test('every ending and track has a unique reference, shown on its stamps and in 
   }
   for (const track of TRACKS) await expect(page.locator(`.comm--${track} .comm-yes .ref-code`)).toHaveText(REF[track]);
   // Restore fields: one per reference, and empty fields don't count as restored
-  expect(html.match(/<input id="ref-/g).length).toBe(18);
+  expect(html.match(/<input id="ref-/g).length).toBe(19);
   for (const m of html.matchAll(/<input id="ref-[^>]*>/g)) expect(m[0]).toContain(' required ');
 });
 

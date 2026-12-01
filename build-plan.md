@@ -408,7 +408,7 @@ FormHell/
 │   ├── index.html  # Source of the game: markup, CSS with {{NAME}} conditions, favicon
 │   └── conditions.js  # The named CSS conditions, defined once
 ├── scripts/build.js   # Expands the conditions and writes index.html (no dependencies)
-├── tests/          # Playwright test suite (see Testing); references.json lists the case references
+├── tests/          # Playwright test suite (see Testing); references.json and par-times.json hold the case references and regulation times
 ├── .github/workflows/tests.yml  # Runs the tests in Chromium, Firefox and WebKit
 ├── package.json, playwright.config.js  # Build and test tooling only; the game has no dependencies
 ├── CLAUDE.md       # Working rules for AI assistants: tests, version bump, docs
@@ -504,7 +504,7 @@ Implementation notes:
 
 The case file forgets everything on reload, because no data is saved. **Case references** let players carry it to a later visit, or another device, anyway. It's the classic video-game password save, in bureaucratic form: the player keeps the numbers ("Keep your case references: the Department will not").
 
-- There are 18 fixed references: one per ending (`IN1`–`IN2`, `ST1`–`ST4`, `MG1`–`MG3`, `LG1`–`LG3`, in case-file order), one per track's commendation (`INC`, `STC`, `MGC`, `LGC`), and two for departmental objectives (`FIN`, `VIO`, see below). Each is the slot code plus four random characters, e.g. `ST1-KFPC`, from an alphabet without look-alikes (no `0`/`O`, `1`/`I`, `5`/`S`).
+- There are 19 fixed references: one per ending (`IN1`–`IN2`, `ST1`–`ST4`, `MG1`–`MG3`, `LG1`–`LG3`, in case-file order), one per track's commendation (`INC`, `STC`, `MGC`, `LGC`), and three for departmental objectives (`FIN`, `VIO`, `PAR`, see below). Each is the slot code plus four random characters, e.g. `ST1-KFPC`, from an alphabet without look-alikes (no `0`/`O`, `1`/`I`, `5`/`S`).
 - A reference is shown on the "Disposition filed" or "Commendation claimed" stamp, and next to its entry in the case file, so all of them can be copied from one place.
 - **Returning applicant?**, a collapsed panel at the bottom of the form, has a text field for each reference, labelled with its slot code. A field accepts only its own reference: in any letter case, with a hyphen, a space or nothing after the slot code, or the four characters alone. Accepted fields say "Restored"; a wrong one says "Not recognised" once the player leaves the field.
 - A restored reference counts exactly like pressing the File or Claim button: it un-redacts the entry, counts toward "n / 12" and "n / 4", the complete messages, and makes the case file appear. An ending that is both filed and restored counts once. Restoring doesn't reach an ending, finish a track or unlock the final disposition.
@@ -516,25 +516,25 @@ Implementation notes:
 - Every case-file condition takes both: `body:has(#file-approved:checked, #ref-approved:valid)` for endings, and the track's claim radios plus `#ref-<track>:valid` for commendations. These are selector lists inside one `:has()`, not nested `:has()`.
 - The references live in the markup only. `tests/references.json` holds the same list for the tests, which check that the two agree.
 
-- The objective references (`FIN`, `VIO`) are in their own "Objectives" group in the restore panel. They tick their objectives but don't make the case file appear: its visibility rule only looks at `.ref-group--case` fields.
+- The objective references (`FIN`, `VIO`, `PAR`) are in their own "Objectives" group in the restore panel. They tick their objectives but don't make the case file appear: its visibility rule only looks at `.ref-group--case` fields.
 
 Rejected alternatives: `:visited` links (browsers limit `:visited` to colour changes, so it can't drive a count, and clearing history wipes it) and `localStorage` (needs JavaScript).
 
 ### Departmental objectives
 
-A collapsed **Departmental objectives** panel on the opening screen, below the Begin button, lists four optional goals so players know what to replay for ("Optional, and therefore expected."):
+A collapsed **Departmental objectives** panel on the opening screen, below the Begin button, lists five optional goals so players know what to replay for ("Optional, and therefore expected."):
 
 | Objective | Met when | Reference |
 |---|---|---|
 | Reach the final disposition. | The final disposition shows (an ending on each main track) | `FIN`, shown on the final disposition and next to the objective |
 | File all twelve dispositions. | The case file is complete | None: the twelve ending references restore it |
 | Be commended on every track. | All four commendations are in the case file | None: the four commendation references restore it |
+| Finish the Standard, Management and Legal tracks within regulation time. | An ending on each main track, each reached within its track's regulation time (see Regulation times) | `PAR`, shown on the final disposition and next to the objective |
 | Confess every policy violation. | All nine violations are ticked | `VIO`, shown in the last violation's note ("That was the last one…") and next to the objective |
 
 - Each objective has an empty box that becomes a ticked one, plus screen-reader text "Met" or "Not met". The ticks use `U+FE0E` so iOS shows them as text, not emoji.
-- The panel counts "n / 4 objectives met". With all four met, it adds "All objectives met. Your performance review has been cancelled for lack of anything to review."
-- Objectives last for the visit, and the references restore them on a later one. Restoring `FIN` or `VIO` ticks the objective only: it doesn't show the final disposition or confess anything.
-- Par times aren't an objective yet (see the roadmap).
+- The panel counts "n / 5 objectives met". With all five met, it adds "All objectives met. Your performance review has been cancelled for lack of anything to review."
+- Objectives last for the visit, and the references restore them on a later one. Restoring `FIN`, `VIO` or `PAR` ticks the objective only: it doesn't show the final disposition or confess anything.
 
 Implementation notes:
 
@@ -560,7 +560,23 @@ Implementation notes:
 - Both animations pause and resume together, so minutes and seconds stay in step.
 - The reduced-motion rule (`animation-duration: .01ms !important` on everything) would fast-forward the clock to 99 minutes. A second reduced-motion rule restores `body { animation-duration: 60s, 5940s !important; }`; the clock isn't motion.
 
-## Final disposition
+### Regulation times
+
+Each track has a **regulation time** (par): Intern 3 minutes, Standard 5, Management 6, Legal 8. The main clock counts the whole visit, so each track also has its own timer.
+
+- A track's timer runs only while that track is selected and not showing one of its endings. Time spent on other tracks, or looking at an ending, doesn't count. Amending an answer on a finished track restarts its timer from where it stopped.
+- Every scorecard gets two rows: **Time on this track** (`MM:SS`) and **Regulation time (05:00)**, which says "Met" if the track's timer is under its regulation time and "Exceeded" from that minute on. A browser without style queries shows "Not assessed".
+- The departmental objective "Finish the Standard, Management and Legal tracks within regulation time" needs an ending on each main track, each within its regulation time. The final disposition then says "Processed within regulation time on every main track" with the `PAR` case reference. Intern has a regulation time on its scorecard but isn't part of the objective, as it isn't part of the final disposition.
+
+Implementation notes:
+
+- `<body>` carries ten animations: `clock-s`, `clock-m`, then `track-<int|std|mgt|leg>-s` and `-m`, animating registered integers `--int-m`, `--int-s` and so on, like the main clock. `animation-play-state` is a list in that order. `body:has(#mode-<track>:checked)` sets "running" for the clock and the selected track's pair and "paused" for the others. The existing ending rules (`animation-play-state: paused`, one value) pause all ten. The reduced-motion rule restores all ten durations.
+- Animation names for the track timers must not start with `clock`: the tests find the main clock by that prefix.
+- CSS can't compare numbers, so the verdicts use container style queries with equality only: `@container style(--std-m: 0) or … or style(--std-m: 4)` shows "Met", and `@container not (…)` shows "Exceeded". Every element is a style container for custom properties, and the timers inherit from `<body>`, so no `container-type` is needed. A browser that doesn't understand the queries skips both rules, so "Not assessed" stays.
+- Style queries on custom properties need Chrome/Edge 111, Safari 18 or Firefox 151.
+- The objective and the final-disposition line use one `@container` rule combining the three main tracks' conditions with `and`. The `PAR` reference ticks the objective outside it.
+- `tests/par-times.json` holds the regulation times for the tests.
+
 
 When the three main tracks (Standard, Management and Legal) have reached an ending, in any combination of their endings, a final section appears below the current track: **"Nothing further is required."** The form has nothing left to ask. If an alternative disposition is showing on every track, an extra red line reads "Alternative dispositions claimed on every track. The Department no longer knows what you are, and has filed you under “Other”."
 
@@ -583,7 +599,7 @@ The top-right corner of the opening screen shows `Control No. DEA-0-0-0001` in s
 
 - **Bump it by one in every pull request that changes the game** (`0001` → `0002` …), keeping four digits. Docs-only and test-only changes don't bump it.
 - The number lives in one place: `<p class="control-no">` in the masthead of `src/index.html`.
-- Version history: `0001` is the release after the processing-time clock (PR #13). `0002` introduced the build step. `0003` is the accessibility pass. `0004` adds the Legal track. `0005` removes printing from the endings. `0006` fixes the layout on iPhone Safari. `0007` makes the Legal track harder (Agreement panel, Schedules and amendments). `0008` adds rejected submissions to Legal L1 and L3. `0009` rolls them out to Rooms 2–3 and M2–M3. `0010` adds the Intern track. `0011` gives every single-answer room five or six options with identical markers. `0012` orders the case file like the track cards. `0013` adds commendations for flawless tracks. `0014` adds case references. `0015` adds departmental objectives.
+- Version history: `0001` is the release after the processing-time clock (PR #13). `0002` introduced the build step. `0003` is the accessibility pass. `0004` adds the Legal track. `0005` removes printing from the endings. `0006` fixes the layout on iPhone Safari. `0007` makes the Legal track harder (Agreement panel, Schedules and amendments). `0008` adds rejected submissions to Legal L1 and L3. `0009` rolls them out to Rooms 2–3 and M2–M3. `0010` adds the Intern track. `0011` gives every single-answer room five or six options with identical markers. `0012` orders the case file like the track cards. `0013` adds commendations for flawless tracks. `0014` adds case references. `0015` adds departmental objectives. `0016` adds regulation (par) times.
 
 ## Rejected submissions
 
@@ -668,6 +684,7 @@ What the suite covers:
 | `scoring.spec.js` | Hints (click and keyboard), violations, ratings per track, hidden-track counting. |
 | `commendations.spec.js` | The commendation stamp and claim on a flawless track; a hint, rejection or violation rules it out; claims are permanent, per track, counted once per track, listed in card order, and all four complete the set. |
 | `objectives.spec.js` | Departmental objectives: none met at the start; confessing all nine violations (and not eight) with its reference; the final disposition and its reference; filing and commendation objectives through the case file; objective references tick without unlocking anything; all four met. |
+| `par.spec.js` | Regulation times: only the selected track's timer runs and endings pause it; each track's verdict just under and at its regulation time; other tracks' time doesn't count; every ending has the rows; the objective needs all three main tracks within time; `PAR` restores the objective only; reduced motion. |
 | `references.spec.js` | Case references: unique, shown on stamps and in the case file; accepted spellings and wrong ones; "Not recognised" only after leaving a field; restoring one, all of them, and a filed-and-restored ending counting once; objective references don't open the case file; restoring finishes nothing. |
 | `finale.spec.js` | Final disposition for all 12 ending combinations, the both-alternatives line, un-solving, Cancel. |
 | `clock.spec.js` | Clock runs, freezes, resumes on amend and track switch, `MM:SS`, reduced motion. |

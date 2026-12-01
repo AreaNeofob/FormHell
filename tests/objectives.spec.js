@@ -41,11 +41,11 @@ async function confessAll(page) {
 
 test.beforeEach(async ({ page }) => open(page));
 
-test('four objectives, none met at the start', async ({ page }) => {
+test('five objectives, none met at the start', async ({ page }) => {
   await openObjectives(page);
-  await expect(page.locator('.objectives .obj')).toHaveCount(4);
+  await expect(page.locator('.objectives .obj')).toHaveCount(5);
   expect(await met(page)).toBe(0);
-  for (const name of ['final', 'filed', 'commended', 'violations']) await expectMet(page, name, false);
+  for (const name of ['final', 'filed', 'commended', 'violations', 'par']) await expectMet(page, name, false);
   await expect(page.locator('.objectives-count')).toBeVisible();
   await expect(page.locator('.objectives-complete')).toBeHidden();
 });
@@ -59,7 +59,7 @@ test('confessing every violation meets the objective and hands out its reference
   await openObjectives(page);
   await expectMet(page, 'violations', true);
   await expect(objective(page, 'violations').locator('.obj-ref')).toHaveText(REF.violations);
-  expect(await met(page)).toBe(2); // reaching the three main endings also reached the final disposition
+  expect(await met(page)).toBe(3); // the three main endings, reached quickly, also meet the final and regulation-time objectives
 });
 
 test('one violation short is not enough', async ({ page }) => {
@@ -104,6 +104,6 @@ test('filing and commendation objectives follow the case file, references includ
 test('all references meet every objective', async ({ page }) => {
   for (const [id, ref] of Object.entries(REF)) await restore(page, id, ref);
   await openObjectives(page);
-  expect(await met(page)).toBe(4);
+  expect(await met(page)).toBe(5);
   await expect(page.locator('.objectives-complete')).toBeVisible();
 });
