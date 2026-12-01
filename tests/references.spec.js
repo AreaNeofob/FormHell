@@ -5,7 +5,7 @@ const { test, expect } = require('@playwright/test');
 const { open, reach, countIncrements, ENDINGS } = require('./helpers');
 const REF = require('./references.json');
 
-const TRACKS = ['intern', 'standard', 'management', 'legal'];
+const TRACKS = ['intern', 'standard', 'management', 'legal', 'hr'];
 const html = fs.readFileSync(path.join(__dirname, '..', 'src', 'index.html'), 'utf8');
 
 const filed = (page) => countIncrements(page, '.casefile .disp', 'filed');
@@ -25,9 +25,9 @@ test.beforeEach(async ({ page }) => open(page));
 
 test('every ending and track has a unique reference, shown on its stamps and in the case file', async ({ page }) => {
   expect(Object.keys(REF).sort()).toEqual([...Object.keys(ENDINGS), ...TRACKS, 'final', 'violations', 'par'].sort());
-  expect(new Set(Object.values(REF)).size).toBe(19);
-  expect(new Set(Object.values(REF).map((r) => r.split('-')[1])).size).toBe(19);
-  for (const ref of Object.values(REF)) expect(ref).toMatch(/^((IN|ST|MG|LG)[1-4C]|FIN|VIO|PAR)-[A-Z0-9]{4}$/);
+  expect(new Set(Object.values(REF)).size).toBe(22);
+  expect(new Set(Object.values(REF).map((r) => r.split('-')[1])).size).toBe(22);
+  for (const ref of Object.values(REF)) expect(ref).toMatch(/^((IN|ST|MG|LG|HR)[1-4C]|FIN|VIO|PAR)-[A-Z0-9]{4}$/);
   for (const ending of Object.keys(ENDINGS)) {
     await expect(page.locator(`#${ending} .filed-note .ref-code`)).toHaveText(REF[ending]);
     await expect(page.locator(`.disp--${ending} .disp-name .ref-code`)).toHaveText(REF[ending]);
@@ -36,7 +36,7 @@ test('every ending and track has a unique reference, shown on its stamps and in 
   }
   for (const track of TRACKS) await expect(page.locator(`.comm--${track} .comm-yes .ref-code`)).toHaveText(REF[track]);
   // Restore fields: one per reference, and empty fields don't count as restored
-  expect(html.match(/<input id="ref-/g).length).toBe(19);
+  expect(html.match(/<input id="ref-/g).length).toBe(22);
   for (const m of html.matchAll(/<input id="ref-[^>]*>/g)) expect(m[0]).toContain(' required ');
 });
 
@@ -88,8 +88,8 @@ test('a wrong reference says so only after leaving the field', async ({ page }) 
 test('all references restore the complete case file', async ({ page }) => {
   await openPanel(page);
   for (const [id, ref] of Object.entries(REF)) await restore(page, id, ref);
-  expect(await filed(page)).toBe(12);
-  expect(await commended(page)).toBe(4);
+  expect(await filed(page)).toBe(14);
+  expect(await commended(page)).toBe(5);
   await expect(page.locator('.casefile-complete')).toBeVisible();
   await expect(page.locator('.commendations-complete')).toBeVisible();
 });

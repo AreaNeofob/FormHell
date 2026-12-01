@@ -1,6 +1,6 @@
 // Rejected submissions in every track's choice rooms (Legal has its own tests in legal.spec.js).
 const { test, expect } = require('@playwright/test');
-const { open, selectTrack, std, mgt, int, reach, countIncrements } = require('./helpers');
+const { open, selectTrack, std, mgt, int, hr, reach, countIncrements } = require('./helpers');
 
 const ROOMS = [
   // track, room, steps to reach it, wrong options, correct answer, alternative answer, its ending
@@ -9,9 +9,11 @@ const ROOMS = [
   { track: 'management', room: '#room-m2', before: [mgt.m1], wrong: ['q1', 'q2', 'q3', 'q4'], correct: 'q5', alt: 'q0', ending: 'neverhappened', next: '#room-m3' },
   { track: 'management', room: '#room-m3', before: [mgt.m1, mgt.m2], wrong: ['m-delegate-hr', 'm-delegate-manager', 'm-delegate-legal', 'm-delegate-previous'], correct: 'm-delegate-replacement', alt: 'm-delegate-self', ending: 'selfmanaged', next: '#room-m4' },
   { track: 'intern', room: '#room-i2', before: [int.i1], wrong: ['i-manager', 'i-self', 'i-interns', 'i-newest', 'i-hr'], correct: 'i-machine', alt: null, next: '#room-i3' },
+  { track: 'hr', room: '#room-h2', before: [hr.h1], wrong: ['h-zero', 'h-thirty', 'h-since', 'h-same', 'h-na'], correct: 'h-longer', alt: null, next: '#room-h3' },
+  { track: 'hr', room: '#room-h4', before: [hr.h1, hr.h2, hr.h3], wrong: ['h-approve', 'h-deny', 'h-escalate', 'h-defer'], correct: 'h-return', alt: 'h-conflict', ending: 'conflict', next: '#room-h5' },
   { track: 'intern', room: '#room-i4', before: [int.i1, int.i2, int.i3], wrong: ['i-yes', 'i-dayone', 'i-never'], correct: 'i-notyet', alt: 'i-stopped', ending: 'hired', next: '#room-i5' },
 ];
-const MAIN = { standard: '#compliance', management: '#management', intern: '#intern' };
+const MAIN = { standard: '#compliance', management: '#management', intern: '#intern', hr: '#hr' };
 
 test.beforeEach(async ({ page }) => open(page));
 
@@ -73,7 +75,7 @@ test('single-answer rooms have at least five options, and the answer is not alwa
     const last = inputs[inputs.length - 1];
     return { n: inputs.length, lastIsAnswer: !last.closest('.rejectable') && last.type === 'radio' };
   }));
-  expect(rooms.length).toBe(8);
+  expect(rooms.length).toBe(10);
   for (const r of rooms) expect(r.n).toBeGreaterThanOrEqual(5);
   expect(rooms.filter((r) => r.lastIsAnswer)).toEqual([]);
 });

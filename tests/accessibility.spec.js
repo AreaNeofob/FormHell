@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const { test, expect } = require('@playwright/test');
 const AxeBuilder = require('@axe-core/playwright').default;
-const { open, std, mgt, leg, reach, selectTrack } = require('./helpers');
+const { open, std, mgt, leg, reach, selectTrack, hr } = require('./helpers');
 const REF = require('./references.json');
 
 // Animations (fade-ins, stamps) would otherwise be measured mid-fade, giving false contrast failures.
@@ -61,6 +61,27 @@ test.describe('axe finds no violations', () => {
     await expectNoViolations(page);
   });
 
+  test('HR track mid-game with the personnel file and a violation opened', async ({ page }) => {
+    await selectTrack(page, 'hr');
+    await hr.h1(page);
+    await page.locator('#hr-file .violation summary').click();
+    await page.check('#h-same');
+    await expectNoViolations(page);
+  });
+
+  test('an opened violation in a room is readable on paper', async ({ page }) => {
+    await selectTrack(page, 'intern');
+    await page.fill('#i-title', 'intern');
+    await page.check('#i-machine');
+    await page.locator('#room-i3 .violation summary').click();
+    await expectNoViolations(page);
+  });
+
+  test('HR alternative ending', async ({ page }) => {
+    await reach(page, 'conflict');
+    await expectNoViolations(page);
+  });
+
   test('alternative ending', async ({ page }) => {
     await reach(page, 'perpetual');
     await expectNoViolations(page);
@@ -100,7 +121,7 @@ test.describe('screen readers', () => {
       regions: room.querySelectorAll('[role="status"]').length,
       outside: [...room.querySelectorAll('.feedback, .stamp')].filter((el) => !el.closest('[role="status"]')).length,
     })));
-    expect(rooms.length).toBe(20);
+    expect(rooms.length).toBe(25);
     for (const r of rooms) expect(r, r.id).toEqual({ id: r.id, regions: 1, outside: 0 });
   });
 
@@ -148,9 +169,18 @@ test.describe('proceed links', () => {
     }
   });
 
+  test('HR track: each solved room links to the next section', async ({ page }) => {
+    await selectTrack(page, 'hr');
+    const steps = [[hr.h1, '#room-h1', 'room-h2'], [hr.h2, '#room-h2', 'room-h3'], [hr.h3, '#room-h3', 'room-h4'], [hr.h4, '#room-h4', 'room-h5'], [hr.h5, '#room-h5', 'returned']];
+    for (const [step, room, target] of steps) {
+      await step(page);
+      await expectProceedTo(page, room, target);
+    }
+  });
+
   test('alternative answers link to their ending', async ({ page }) => {
-    test.slow(); // reaches seven endings
-    for (const [ending, room] of [['perpetual', '#room-2'], ['escalation', '#room-3'], ['assumed', '#room-4'], ['neverhappened', '#room-m2'], ['selfmanaged', '#room-m3'], ['selfgoverning', '#room-l3'], ['clauseten', '#room-l4']]) {
+    test.slow(); // reaches eight endings
+    for (const [ending, room] of [['perpetual', '#room-2'], ['escalation', '#room-3'], ['assumed', '#room-4'], ['neverhappened', '#room-m2'], ['selfmanaged', '#room-m3'], ['selfgoverning', '#room-l3'], ['clauseten', '#room-l4'], ['conflict', '#room-h4']]) {
       await reach(page, ending);
       await expectProceedTo(page, room, ending);
       await open(page);

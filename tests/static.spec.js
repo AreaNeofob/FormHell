@@ -68,6 +68,6 @@ test('has a version number disguised as a control number', () => {
 
 test('hints, filing and claim buttons are one-way radios with unique names', () => {
   const names = [...html.matchAll(/class="(?:hint-request|file-disposition|claim-commendation|cancel)"><input[^>]*type="radio" name="([^"]+)"/g)].map((m) => m[1]);
-  expect(names.length).toBe(12 + 12 + 12 + 1); // hints, filing buttons, commendation claims, cancel
+  expect(names.length).toBe(15 + 14 + 14 + 1); // hints, filing buttons, commendation claims, cancel
   expect(new Set(names).size).toBe(names.length);
 });

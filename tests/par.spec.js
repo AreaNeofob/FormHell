@@ -4,8 +4,8 @@ const { open, selectTrack, reach } = require('./helpers');
 const REF = require('./references.json');
 const PAR = require('./par-times.json'); // minutes per track
 
-const SHORT = { intern: 'int', standard: 'std', management: 'mgt', legal: 'leg' };
-const NORMAL = { intern: 'oriented', standard: 'approved', management: 'severance', legal: 'executed' };
+const SHORT = { intern: 'int', standard: 'std', management: 'mgt', legal: 'leg', hr: 'hr' };
+const NORMAL = { intern: 'oriented', standard: 'approved', management: 'severance', legal: 'executed', hr: 'returned' };
 
 // Set a track timer (both its animations) to `ms`. Works while paused, which is how an ending leaves it.
 function setTrackTime(page, track, ms) {
@@ -84,7 +84,7 @@ test('time spent on another track does not count', async ({ page }) => {
 
 test('every ending has the track time and regulation rows', async ({ page }) => {
   for (const track of Object.keys(PAR)) {
-    const main = { intern: '#intern', standard: '#compliance', management: '#management', legal: '#legal' }[track];
+    const main = { intern: '#intern', standard: '#compliance', management: '#management', legal: '#legal', hr: '#hr' }[track];
     const endings = await page.locator(`${main} .ending`).evaluateAll((els) => els.map((e) => e.id));
     expect(endings.length).toBeGreaterThan(0);
     for (const id of endings) {

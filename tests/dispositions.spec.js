@@ -70,7 +70,7 @@ test.describe('case file', () => {
     await expect(page.locator('.disp--perpetual .disp-name')).toBeVisible();
     await expect(page.locator('.disp--perpetual .disp-redacted')).toBeHidden();
     await expect(page.locator('.disp-name:visible')).toHaveCount(1);
-    await expect(page.locator('.disp-redacted:visible')).toHaveCount(11);
+    await expect(page.locator('.disp-redacted:visible')).toHaveCount(13);
     expect(await filedCount(page)).toBe(1);
   });
 
@@ -85,9 +85,9 @@ test.describe('case file', () => {
     expect(await filedCount(page)).toBe(1);
   });
 
-  test('is complete when all twelve are filed', async ({ page }) => {
+  test('is complete when all fourteen are filed', async ({ page }) => {
     test.slow(); // plays through every ending
-    const order = ['perpetual', 'escalation', 'assumed', 'approved', 'neverhappened', 'selfmanaged', 'severance', 'selfgoverning', 'clauseten', 'executed', 'hired', 'oriented'];
+    const order = ['perpetual', 'escalation', 'assumed', 'approved', 'neverhappened', 'selfmanaged', 'severance', 'selfgoverning', 'clauseten', 'executed', 'hired', 'oriented', 'conflict', 'returned'];
     for (const id of order) {
       await reach(page, id);
       await page.locator(`#${id} .file-disposition`).click();
@@ -99,8 +99,9 @@ test.describe('case file', () => {
       if (id === 'selfgoverning') { await page.uncheck('#lq-none'); await page.check('#lq-schedule'); }
       if (id === 'clauseten') await page.uncheck('#l-you');
       if (id === 'hired') await page.uncheck('#i-stopped');
+      if (id === 'conflict') await page.uncheck('#h-conflict');
     }
-    expect(await filedCount(page)).toBe(12);
+    expect(await filedCount(page)).toBe(14);
     await expect(page.locator('.casefile-complete')).toBeVisible();
     await expect(page.locator('.disp-redacted:visible')).toHaveCount(0);
   });

@@ -29,9 +29,9 @@ async function expectMet(page, name, yes) {
 
 // Confess every violation the way a player would: open the room's track, open the fine print, tick it.
 async function confessAll(page) {
-  for (const ending of ['approved', 'severance', 'executed', 'oriented']) await reach(page, ending);
+  for (const ending of ['approved', 'severance', 'executed', 'oriented', 'returned']) await reach(page, ending);
   const ids = await page.locator('.violation input').evaluateAll((els) => els.map((e) => ({ id: e.id, main: e.closest('main')?.id })));
-  expect(ids.length).toBe(9);
+  expect(ids.length).toBe(11);
   for (const { id, main } of ids) {
     if (main) await selectTrack(page, TRACK_OF_MAIN[main]);
     await page.locator(`.violation:has(#${id}) summary`).click();
@@ -95,9 +95,9 @@ test('filing and commendation objectives follow the case file, references includ
   await openObjectives(page);
   await expectMet(page, 'filed', true);
   await expectMet(page, 'commended', false);
-  for (const id of ['intern', 'standard', 'management']) await restore(page, id, REF[id]);
+  for (const id of ['intern', 'standard', 'management', 'legal']) await restore(page, id, REF[id]);
   await expectMet(page, 'commended', false);
-  await restore(page, 'legal', REF.legal);
+  await restore(page, 'hr', REF.hr);
   await expectMet(page, 'commended', true);
 });
 
