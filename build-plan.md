@@ -664,7 +664,7 @@ body{{STD_ANY_ENDING}}{{MGT_ANY_ENDING}} .finale { display: block; }
 
 ## Testing
 
-An automated Playwright test suite in `tests/` plays the game in real browsers. GitHub Actions (`.github/workflows/tests.yml`) runs it in Chromium, Firefox and WebKit (Safari's engine) on every pull request and every push to `main`. A failing run uploads an HTML report as an artifact.
+An automated Playwright test suite in `tests/` plays the game in real browsers. GitHub Actions (`.github/workflows/tests.yml`) runs it in Chromium, Firefox and WebKit (Safari's engine) on every pull request and every push to `main`. A failing run uploads an HTML report as an artifact. Each browser's job may take up to 30 minutes: WebKit's system packages sometimes take over ten minutes to install on GitHub's runners.
 
 **Rule: always expand the tests.** Every new feature, room, ending, rule or bug fix gets tests, and existing tests are updated when behaviour changes on purpose. A bug fix should come with a test that would have caught it. A pull request that changes the game without touching `tests/` needs a reason.
 
