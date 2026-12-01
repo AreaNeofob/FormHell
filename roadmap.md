@@ -75,8 +75,8 @@ After Cancel, a "Reapply" link opens a second version where the form recognises 
 
 ## 3. Sharing
 
-- **Link previews:** add Open Graph and Twitter meta tags with a title and description. A preview image needs a separate PNG, a small exception to the single-file rule (the game itself doesn't need it).
-- **Repo page:** add a screenshot or GIF of a room and an ending to the README.
+Link previews and README screenshots are built (see "Sharing" in the build plan).
+
 - **Short URL or custom domain** for the GitHub Pages site, if wanted.
 
 ## Non-goals
