@@ -42,6 +42,14 @@ for (const [track, ending] of [['standard', 'approved'], ['management', 'severan
   });
 }
 
+test('the objectives fit a phone, with references showing', async ({ page }) => {
+  await page.locator('#restore summary').click();
+  await page.fill('#ref-final', REF.final);
+  await page.fill('#ref-violations', REF.violations);
+  await page.locator('.objectives summary').click();
+  await expectFitsScreen(page);
+});
+
 test('the restore panel fits a phone, with feedback showing', async ({ page }) => {
   await page.locator('#restore summary').click();
   await page.fill('#ref-oriented', 'IN1-0000');

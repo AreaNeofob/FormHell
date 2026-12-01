@@ -504,7 +504,7 @@ Implementation notes:
 
 The case file forgets everything on reload, because no data is saved. **Case references** let players carry it to a later visit, or another device, anyway. It's the classic video-game password save, in bureaucratic form: the player keeps the numbers ("Keep your case references: the Department will not").
 
-- There are 16 fixed references: one per ending (`IN1`–`IN2`, `ST1`–`ST4`, `MG1`–`MG3`, `LG1`–`LG3`, in case-file order) and one per track's commendation (`INC`, `STC`, `MGC`, `LGC`). Each is the slot code plus four random characters, e.g. `ST1-KFPC`, from an alphabet without look-alikes (no `0`/`O`, `1`/`I`, `5`/`S`).
+- There are 18 fixed references: one per ending (`IN1`–`IN2`, `ST1`–`ST4`, `MG1`–`MG3`, `LG1`–`LG3`, in case-file order), one per track's commendation (`INC`, `STC`, `MGC`, `LGC`), and two for departmental objectives (`FIN`, `VIO`, see below). Each is the slot code plus four random characters, e.g. `ST1-KFPC`, from an alphabet without look-alikes (no `0`/`O`, `1`/`I`, `5`/`S`).
 - A reference is shown on the "Disposition filed" or "Commendation claimed" stamp, and next to its entry in the case file, so all of them can be copied from one place.
 - **Returning applicant?**, a collapsed panel at the bottom of the form, has a text field for each reference, labelled with its slot code. A field accepts only its own reference: in any letter case, with a hyphen, a space or nothing after the slot code, or the four characters alone. Accepted fields say "Restored"; a wrong one says "Not recognised" once the player leaves the field.
 - A restored reference counts exactly like pressing the File or Claim button: it un-redacts the entry, counts toward "n / 12" and "n / 4", the complete messages, and makes the case file appear. An ending that is both filed and restored counts once. Restoring doesn't reach an ending, finish a track or unlock the final disposition.
@@ -516,7 +516,30 @@ Implementation notes:
 - Every case-file condition takes both: `body:has(#file-approved:checked, #ref-approved:valid)` for endings, and the track's claim radios plus `#ref-<track>:valid` for commendations. These are selector lists inside one `:has()`, not nested `:has()`.
 - The references live in the markup only. `tests/references.json` holds the same list for the tests, which check that the two agree.
 
+- The objective references (`FIN`, `VIO`) are in their own "Objectives" group in the restore panel. They tick their objectives but don't make the case file appear: its visibility rule only looks at `.ref-group--case` fields.
+
 Rejected alternatives: `:visited` links (browsers limit `:visited` to colour changes, so it can't drive a count, and clearing history wipes it) and `localStorage` (needs JavaScript).
+
+### Departmental objectives
+
+A collapsed **Departmental objectives** panel on the opening screen, below the Begin button, lists four optional goals so players know what to replay for ("Optional, and therefore expected."):
+
+| Objective | Met when | Reference |
+|---|---|---|
+| Reach the final disposition. | The final disposition shows (an ending on each main track) | `FIN`, shown on the final disposition and next to the objective |
+| File all twelve dispositions. | The case file is complete | None: the twelve ending references restore it |
+| Be commended on every track. | All four commendations are in the case file | None: the four commendation references restore it |
+| Confess every policy violation. | All nine violations are ticked | `VIO`, shown in the last violation's note ("That was the last one…") and next to the objective |
+
+- Each objective has an empty box that becomes a ticked one, plus screen-reader text "Met" or "Not met". The ticks use `U+FE0E` so iOS shows them as text, not emoji.
+- The panel counts "n / 4 objectives met". With all four met, it adds "All objectives met. Your performance review has been cancelled for lack of anything to review."
+- Objectives last for the visit, and the references restore them on a later one. Restoring `FIN` or `VIO` ticks the objective only: it doesn't show the final disposition or confess anything.
+- Par times aren't an objective yet (see the roadmap).
+
+Implementation notes:
+
+- The conditions are named in `src/conditions.js`: `ALL_FILED` and `ALL_COMMENDED` (also used by the case file's complete messages), `ALL_VIOLATIONS` (all nine actually confessed, used for the "last one" note), and `OBJ_FINAL`, `OBJ_VIOLATIONS` and `OBJ_ALL`. The `OBJ_` ones accept a restored reference through `:is(<real condition>, :has(#ref-…:valid))`.
+- `counter-increment: objectives` sits on the met list items. The count is only visible while the panel is open, which is also when the items are rendered.
 
 ## Processing-time clock
 
@@ -560,7 +583,7 @@ The top-right corner of the opening screen shows `Control No. DEA-0-0-0001` in s
 
 - **Bump it by one in every pull request that changes the game** (`0001` → `0002` …), keeping four digits. Docs-only and test-only changes don't bump it.
 - The number lives in one place: `<p class="control-no">` in the masthead of `src/index.html`.
-- Version history: `0001` is the release after the processing-time clock (PR #13). `0002` introduced the build step. `0003` is the accessibility pass. `0004` adds the Legal track. `0005` removes printing from the endings. `0006` fixes the layout on iPhone Safari. `0007` makes the Legal track harder (Agreement panel, Schedules and amendments). `0008` adds rejected submissions to Legal L1 and L3. `0009` rolls them out to Rooms 2–3 and M2–M3. `0010` adds the Intern track. `0011` gives every single-answer room five or six options with identical markers. `0012` orders the case file like the track cards. `0013` adds commendations for flawless tracks. `0014` adds case references.
+- Version history: `0001` is the release after the processing-time clock (PR #13). `0002` introduced the build step. `0003` is the accessibility pass. `0004` adds the Legal track. `0005` removes printing from the endings. `0006` fixes the layout on iPhone Safari. `0007` makes the Legal track harder (Agreement panel, Schedules and amendments). `0008` adds rejected submissions to Legal L1 and L3. `0009` rolls them out to Rooms 2–3 and M2–M3. `0010` adds the Intern track. `0011` gives every single-answer room five or six options with identical markers. `0012` orders the case file like the track cards. `0013` adds commendations for flawless tracks. `0014` adds case references. `0015` adds departmental objectives.
 
 ## Rejected submissions
 
@@ -631,19 +654,20 @@ What the suite covers:
 
 | File | Covers |
 |---|---|
-| `accessibility.spec.js` | axe scans of key states (including a claimed commendation and the restore panel), status regions in every room, proceed links and their targets, readable text for the clock and case file, the red-flash limit. |
+| `accessibility.spec.js` | axe scans of key states (including a claimed commendation, the restore panel and the objectives), status regions in every room, proceed links and their targets, readable text for the clock and case file, the red-flash limit. |
 | `build.spec.js` | `index.html` is up to date with `src/`, plus the build script's expansion and error handling. |
 | `static.spec.js` | Ground rules checked in the source: no JavaScript, no network loads, no `:has()` inside `:has()`, no `min`/`max`/`step` or number/date inputs, autocorrect off on text answers, the control number, unique one-way radios (hints, filing, commendation claims, cancel). |
 | `standard.spec.js` | Standard route, every wrong answer, letter case, un-solving, red alert. |
 | `management.spec.js` | Management route, every wrong answer, M4 date formats, arrow keys, un-solving. |
 | `dispositions.spec.js` | All twelve endings (rail, scorecard), alternative answers, amending, the case file. |
-| `layout.spec.js` | At iPhone width (390 px): nothing is wider than the screen on the opening screen or on any track and its ending; the restore panel; the case file follows an ending without a large gap; the loading percentage reaches 99. |
+| `layout.spec.js` | At iPhone width (390 px): nothing is wider than the screen on the opening screen or on any track and its ending; the restore panel and the objectives; the case file follows an ending without a large gap; the loading percentage reaches 99. |
 | `rejections.spec.js` | Rejected submissions in Rooms 2–3 and M2–M3: permanent, counted, messages hide once solved; each alternative is free and can be taken back either way; Exemplary lost; hidden tracks not counted. |
 | `intern.spec.js` | Intern route, orientation notes, wrong answers, the alternative ending, ratings. (Its rejected submissions are in `rejections.spec.js`.) |
 | `legal.spec.js` | Legal route, the Agreement, every naive and wrong answer, accepted spellings, un-solving, rejected submissions (permanent, counted, cost Exemplary; "No law" stays free), the clock on a legal ending. |
 | `scoring.spec.js` | Hints (click and keyboard), violations, ratings per track, hidden-track counting. |
 | `commendations.spec.js` | The commendation stamp and claim on a flawless track; a hint, rejection or violation rules it out; claims are permanent, per track, counted once per track, listed in card order, and all four complete the set. |
-| `references.spec.js` | Case references: unique, shown on stamps and in the case file; accepted spellings and wrong ones; "Not recognised" only after leaving a field; restoring one, all sixteen, and a filed-and-restored ending counting once; restoring finishes nothing. |
+| `objectives.spec.js` | Departmental objectives: none met at the start; confessing all nine violations (and not eight) with its reference; the final disposition and its reference; filing and commendation objectives through the case file; objective references tick without unlocking anything; all four met. |
+| `references.spec.js` | Case references: unique, shown on stamps and in the case file; accepted spellings and wrong ones; "Not recognised" only after leaving a field; restoring one, all of them, and a filed-and-restored ending counting once; objective references don't open the case file; restoring finishes nothing. |
 | `finale.spec.js` | Final disposition for all 12 ending combinations, the both-alternatives line, un-solving, Cancel. |
 | `clock.spec.js` | Clock runs, freezes, resumes on amend and track switch, `MM:SS`, reduced motion. |
 | `tracks.spec.js` | Track switching, kept answers, red-alert replay, control number. |

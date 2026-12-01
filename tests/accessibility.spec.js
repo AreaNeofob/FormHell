@@ -53,6 +53,14 @@ test.describe('axe finds no violations', () => {
     await expectNoViolations(page);
   });
 
+  test('objectives with some met', async ({ page }) => {
+    await page.locator('#restore summary').click();
+    await page.fill('#ref-final', REF.final);
+    await page.fill('#ref-approved', REF.approved);
+    await page.locator('.objectives summary').click();
+    await expectNoViolations(page);
+  });
+
   test('alternative ending', async ({ page }) => {
     await reach(page, 'perpetual');
     await expectNoViolations(page);

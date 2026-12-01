@@ -76,8 +76,8 @@ Reward fast runs on top of the clock: "Processed within regulation time" on the 
 - **CSS "slot machine":** stack the revision labels and cycle them with a fast `steps()` animation. Whichever label is on top when the player clicks Begin gets selected, so the pick is effectively random.
 - **Daily form:** a scheduled GitHub Action republishes the site each day with that day's revision. The randomness happens at build time, and the game stays JS-free.
 
-### Departmental objectives
-List challenge goals on the opening screen so players know what to replay for: confess every violation, file all twelve dispositions, finish the three main tracks under par time. The scorecards and case file already detect most of these (par time needs the "Par times" idea above). Finishing a track flawlessly is already rewarded with a commendation.
+### More departmental objectives
+The objectives panel is built (see the build plan). Once par times exist, add "Finish the three main tracks under par time" with its own case reference.
 
 ### New Game+ ("Reapply")
 After Cancel, a "Reapply" link opens a second version where the form recognises the player ("Welcome back, UNASSIGNED") and twists old answers (Room 1 now wants `PREVIOUSLY UNASSIGNED`). It needs a second HTML file, which bends the one-file rule.
