@@ -70,4 +70,12 @@ module.exports = {
   INT_HIRED: '{{INT_123}}:has(#i-stopped:checked)', // I4, "I have stopped asking"
   INT_ALT: ':is({{INT_HIRED}})',
   INT_ANY_ENDING: ':is({{INT_DONE}}, {{INT_HIRED}})',
+
+  // ---- Case file and departmental objectives (a restored case reference counts like the real thing) ----
+  ALL_FILED: ':has(#file-approved:checked, #ref-approved:valid):has(#file-assumed:checked, #ref-assumed:valid):has(#file-perpetual:checked, #ref-perpetual:valid):has(#file-escalation:checked, #ref-escalation:valid):has(#file-severance:checked, #ref-severance:valid):has(#file-selfmanaged:checked, #ref-selfmanaged:valid):has(#file-neverhappened:checked, #ref-neverhappened:valid):has(#file-executed:checked, #ref-executed:valid):has(#file-selfgoverning:checked, #ref-selfgoverning:valid):has(#file-clauseten:checked, #ref-clauseten:valid):has(#file-oriented:checked, #ref-oriented:valid):has(#file-hired:checked, #ref-hired:valid)',
+  ALL_COMMENDED: ':has(#claim-oriented:checked, #claim-hired:checked, #ref-intern:valid):has(#claim-approved:checked, #claim-assumed:checked, #claim-perpetual:checked, #claim-escalation:checked, #ref-standard:valid):has(#claim-severance:checked, #claim-selfmanaged:checked, #claim-neverhappened:checked, #ref-management:valid):has(#claim-executed:checked, #claim-selfgoverning:checked, #claim-clauseten:checked, #ref-legal:valid)',
+  ALL_VIOLATIONS: ':has(#v-clause:checked):has(#v-redacted:checked):has(#v-footnote:checked):has(#v-interns:checked):has(#v-record:checked):has(#v-definition:checked):has(#v-dagger:checked):has(#v-handbook:checked):has(#v-salary:checked)', // every violation actually confessed
+  OBJ_FINAL: ':is({{STD_ANY_ENDING}}{{MGT_ANY_ENDING}}{{LEG_ANY_ENDING}}, :has(#ref-final:valid))',
+  OBJ_VIOLATIONS: ':is({{ALL_VIOLATIONS}}, :has(#ref-violations:valid))',
+  OBJ_ALL: '{{OBJ_FINAL}}{{ALL_FILED}}{{ALL_COMMENDED}}{{OBJ_VIOLATIONS}}',
 };
