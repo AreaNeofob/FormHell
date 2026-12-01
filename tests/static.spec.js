@@ -66,8 +66,8 @@ test('has a version number disguised as a control number', () => {
   expect(html).toMatch(/<p class="control-no">Control No\. DEA-0-0-\d{4}<\/p>/);
 });
 
-test('hints and filing buttons are one-way radios with unique names', () => {
-  const names = [...html.matchAll(/class="(?:hint-request|file-disposition|cancel)"><input[^>]*type="radio" name="([^"]+)"/g)].map((m) => m[1]);
-  expect(names.length).toBe(12 + 12 + 1); // hints, filing buttons, cancel
+test('hints, filing and claim buttons are one-way radios with unique names', () => {
+  const names = [...html.matchAll(/class="(?:hint-request|file-disposition|claim-commendation|cancel)"><input[^>]*type="radio" name="([^"]+)"/g)].map((m) => m[1]);
+  expect(names.length).toBe(12 + 12 + 12 + 1); // hints, filing buttons, commendation claims, cancel
   expect(new Set(names).size).toBe(names.length);
 });

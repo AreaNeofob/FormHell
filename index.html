@@ -610,7 +610,7 @@
 
     /* Case file: shown once anything is filed; lists every disposition, redacted until filed. */
     .casefile { display: none; margin: 0 auto 3rem; counter-reset: filed; }
-    body:has(.file-disposition input:checked) .casefile { display: block; }
+    body:has(.file-disposition input:checked, .claim-commendation input:checked) .casefile { display: block; }
     .casefile-inner { border-left: 6px solid var(--amber); padding: clamp(1.2rem, 4vw, 2.2rem); color: #18201e; background: var(--paper); box-shadow: var(--shadow); }
     .casefile h2 { margin: .2rem 0 .6rem; font-size: clamp(1.6rem, 5vw, 2.4rem); }
     .casefile .eyebrow { color: #6e4c0e; }
@@ -680,6 +680,49 @@
     .finale-time { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
     .finale-time .clock { color: var(--amber); font-weight: 800; }
 
+    /*
+      Commendation: a flawless track (no hints, no violations, no rejected submissions; the same rule as
+      "Exemplary") shows a stamp on its ending and a one-way "Claim commendation" button. A claim stays
+      in the case file for the visit, even if the track later stops being flawless.
+    */
+    .commendation { display: none; margin: 1.2rem 0 0; }
+    .commend-stamp { width: fit-content; margin: 0; border: 3px double #8a6a12; padding: .4rem .8rem; color: #6b500c; background: #fbf1d2; font: 800 .9rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .14em; text-transform: uppercase; transform: rotate(-1.5deg); }
+    .commend-stamp span { display: block; margin-top: .15rem; font-size: .66rem; letter-spacing: .08em; }
+    .claim-commendation { display: inline-block; margin: .8rem 0 0; border: 2px solid #8a6a12; padding: .55rem .9rem; color: #6b500c; font: 800 .78rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
+    .claim-commendation input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .claim-commendation:has(input:focus-visible) { outline: 3px solid var(--amber); outline-offset: 3px; }
+    .claim-commendation:has(input:checked) { display: none; }
+    .claimed-note { display: none; margin: .8rem 0 0; color: #6b500c; font: 700 .78rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .claim-commendation:has(input:checked) + .claimed-note { display: block; }
+    .commendation:has(input:checked),
+    body:not(:has(#intern .hint input:checked, #intern .violation input:checked, #intern .rejectable input:checked, #v-clause:checked)) #intern .commendation,
+    body:not(:has(#compliance .hint input:checked, #compliance .violation input:checked, #compliance .rejectable input:checked, #v-clause:checked)) #compliance .commendation,
+    body:not(:has(#management .hint input:checked, #management .violation input:checked, #management .rejectable input:checked, #v-clause:checked)) #management .commendation,
+    body:not(:has(#legal .hint input:checked, #legal .violation input:checked, #legal .rejectable input:checked, #v-clause:checked)) #legal .commendation { display: block; }
+
+    .casefile-subhead { margin: 1.4rem 0 0; }
+    .commendations { display: grid; gap: .35rem; margin: .6rem 0; padding-left: 0; list-style: none; counter-reset: none; }
+    .comm { font-weight: 700; }
+    .comm-yes { display: none; color: #6b500c; }
+    .comm-no { color: #4a4f4b; font-weight: 400; }
+    body:has(#claim-oriented:checked, #claim-hired:checked) .comm--intern .comm-yes,
+    body:has(#claim-approved:checked, #claim-assumed:checked, #claim-perpetual:checked, #claim-escalation:checked) .comm--standard .comm-yes,
+    body:has(#claim-severance:checked, #claim-selfmanaged:checked, #claim-neverhappened:checked) .comm--management .comm-yes,
+    body:has(#claim-executed:checked, #claim-selfgoverning:checked, #claim-clauseten:checked) .comm--legal .comm-yes { display: inline; }
+    body:has(#claim-oriented:checked, #claim-hired:checked) .comm--intern .comm-no,
+    body:has(#claim-approved:checked, #claim-assumed:checked, #claim-perpetual:checked, #claim-escalation:checked) .comm--standard .comm-no,
+    body:has(#claim-severance:checked, #claim-selfmanaged:checked, #claim-neverhappened:checked) .comm--management .comm-no,
+    body:has(#claim-executed:checked, #claim-selfgoverning:checked, #claim-clauseten:checked) .comm--legal .comm-no { display: none; }
+    body:has(#claim-oriented:checked, #claim-hired:checked) .comm--intern,
+    body:has(#claim-approved:checked, #claim-assumed:checked, #claim-perpetual:checked, #claim-escalation:checked) .comm--standard,
+    body:has(#claim-severance:checked, #claim-selfmanaged:checked, #claim-neverhappened:checked) .comm--management,
+    body:has(#claim-executed:checked, #claim-selfgoverning:checked, #claim-clauseten:checked) .comm--legal { counter-increment: commended; }
+    .casefile { counter-reset: filed commended; }
+    .commendations-count { margin: 0; font: 800 1rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .commendations-count::before { content: counter(commended) " / 4 tracks commended"; }
+    .commendations-complete { display: none; margin: .6rem 0 0; color: #6b500c; font-weight: 700; }
+    body:has(#claim-oriented:checked, #claim-hired:checked):has(#claim-approved:checked, #claim-assumed:checked, #claim-perpetual:checked, #claim-escalation:checked):has(#claim-severance:checked, #claim-selfmanaged:checked, #claim-neverhappened:checked):has(#claim-executed:checked, #claim-selfgoverning:checked, #claim-clauseten:checked) .commendations-complete { display: block; }
+
     /* The cancel button that the tagline said does not exist */
     .cancel { display: inline-block; margin-top: 1.4rem; border: 2px solid var(--red); padding: .85rem 1.3rem; color: var(--red); background: transparent; font: 800 .95rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .14em; text-transform: uppercase; cursor: pointer; }
     .cancel:hover { color: #080b0f; background: var(--red); }
@@ -701,7 +744,7 @@
 </head>
 <body>
   <header class="shell masthead">
-    <p class="control-no">Control No. DEA-0-0-0012</p>
+    <p class="control-no">Control No. DEA-0-0-0013</p>
     <p class="eyebrow">Department of Existential Administration · Form 0-0</p>
     <h1>FORM<br>HELL</h1>
     <p class="tagline">There is no cancel button.</p>
@@ -905,6 +948,11 @@
           <p>Your replacement has been created from the information you provided.</p>
           <label class="file-disposition"><input id="file-approved" type="radio" name="file-approved" autocomplete="off"> File this disposition</label>
           <p class="filed-note">Disposition filed. See your case file below.</p>
+          <div class="commendation">
+            <p class="commend-stamp">Commended <span>No assistance · No violations · No rejections</span></p>
+            <label class="claim-commendation"><input id="claim-approved" type="radio" name="claim-approved" autocomplete="off"> Claim commendation</label>
+            <p class="claimed-note">Commendation claimed. It has been added to your case file.</p>
+          </div>
           <div class="scorecard">
             <p class="eyebrow">Applicant performance review</p>
             <dl>
@@ -931,6 +979,11 @@
           <p>A new applicant has just opened Form 0-0. They are reading you now. Try to be fair. You will not be.</p>
           <label class="file-disposition"><input id="file-assumed" type="radio" name="file-assumed" autocomplete="off"> File this disposition</label>
           <p class="filed-note">Disposition filed. See your case file below.</p>
+          <div class="commendation">
+            <p class="commend-stamp">Commended <span>No assistance · No violations · No rejections</span></p>
+            <label class="claim-commendation"><input id="claim-assumed" type="radio" name="claim-assumed" autocomplete="off"> Claim commendation</label>
+            <p class="claimed-note">Commendation claimed. It has been added to your case file.</p>
+          </div>
           <div class="scorecard">
             <p class="eyebrow">Applicant performance review</p>
             <dl>
@@ -955,6 +1008,11 @@
           <p>You cannot leave a position you have not finished beginning. Please collect your welcome pack. You will be collecting it forever.</p>
           <label class="file-disposition"><input id="file-perpetual" type="radio" name="file-perpetual" autocomplete="off"> File this disposition</label>
           <p class="filed-note">Disposition filed. See your case file below.</p>
+          <div class="commendation">
+            <p class="commend-stamp">Commended <span>No assistance · No violations · No rejections</span></p>
+            <label class="claim-commendation"><input id="claim-perpetual" type="radio" name="claim-perpetual" autocomplete="off"> Claim commendation</label>
+            <p class="claimed-note">Commendation claimed. It has been added to your case file.</p>
+          </div>
           <div class="scorecard">
             <p class="eyebrow">Applicant performance review</p>
             <dl>
@@ -980,6 +1038,11 @@
           <p>You have been notified. You took it well. Containment begins at the next scheduled meeting, which is you.</p>
           <label class="file-disposition"><input id="file-escalation" type="radio" name="file-escalation" autocomplete="off"> File this disposition</label>
           <p class="filed-note">Disposition filed. See your case file below.</p>
+          <div class="commendation">
+            <p class="commend-stamp">Commended <span>No assistance · No violations · No rejections</span></p>
+            <label class="claim-commendation"><input id="claim-escalation" type="radio" name="claim-escalation" autocomplete="off"> Claim commendation</label>
+            <p class="claimed-note">Commendation claimed. It has been added to your case file.</p>
+          </div>
           <div class="scorecard">
             <p class="eyebrow">Applicant performance review</p>
             <dl>
@@ -1167,6 +1230,11 @@
           <p>Your severance package contains one (1) copy of Form 0-0, pre-filled. Your replacement has been asked to give it to the next applicant.</p>
           <label class="file-disposition"><input id="file-severance" type="radio" name="file-severance" autocomplete="off"> File this disposition</label>
           <p class="filed-note">Disposition filed. See your case file below.</p>
+          <div class="commendation">
+            <p class="commend-stamp">Commended <span>No assistance · No violations · No rejections</span></p>
+            <label class="claim-commendation"><input id="claim-severance" type="radio" name="claim-severance" autocomplete="off"> Claim commendation</label>
+            <p class="claimed-note">Commendation claimed. It has been added to your case file.</p>
+          </div>
           <div class="scorecard">
             <p class="eyebrow">Applicant performance review</p>
             <dl>
@@ -1192,6 +1260,11 @@
           <p>You have been promoted to a department. Your door has your name on it. It does not open from the inside.</p>
           <label class="file-disposition"><input id="file-selfmanaged" type="radio" name="file-selfmanaged" autocomplete="off"> File this disposition</label>
           <p class="filed-note">Disposition filed. See your case file below.</p>
+          <div class="commendation">
+            <p class="commend-stamp">Commended <span>No assistance · No violations · No rejections</span></p>
+            <label class="claim-commendation"><input id="claim-selfmanaged" type="radio" name="claim-selfmanaged" autocomplete="off"> Claim commendation</label>
+            <p class="claimed-note">Commendation claimed. It has been added to your case file.</p>
+          </div>
           <div class="scorecard">
             <p class="eyebrow">Applicant performance review</p>
             <dl>
@@ -1216,6 +1289,11 @@
           <p>Payroll has been told it can stop pretending. So can you. Nobody here remembers hiring you, including you.</p>
           <label class="file-disposition"><input id="file-neverhappened" type="radio" name="file-neverhappened" autocomplete="off"> File this disposition</label>
           <p class="filed-note">Disposition filed. See your case file below.</p>
+          <div class="commendation">
+            <p class="commend-stamp">Commended <span>No assistance · No violations · No rejections</span></p>
+            <label class="claim-commendation"><input id="claim-neverhappened" type="radio" name="claim-neverhappened" autocomplete="off"> Claim commendation</label>
+            <p class="claimed-note">Commendation claimed. It has been added to your case file.</p>
+          </div>
           <div class="scorecard">
             <p class="eyebrow">Applicant performance review</p>
             <dl>
@@ -1422,6 +1500,11 @@
           <p>You are free to go, subject to clauses 3, 7 and 9, which will follow you at a respectful distance.</p>
           <label class="file-disposition"><input id="file-executed" type="radio" name="file-executed" autocomplete="off"> File this disposition</label>
           <p class="filed-note">Disposition filed. See your case file below.</p>
+          <div class="commendation">
+            <p class="commend-stamp">Commended <span>No assistance · No violations · No rejections</span></p>
+            <label class="claim-commendation"><input id="claim-executed" type="radio" name="claim-executed" autocomplete="off"> Claim commendation</label>
+            <p class="claimed-note">Commendation claimed. It has been added to your case file.</p>
+          </div>
           <div class="scorecard">
             <p class="eyebrow">Applicant performance review</p>
             <dl>
@@ -1447,6 +1530,11 @@
           <p>It has started saying things about you. They are all binding.</p>
           <label class="file-disposition"><input id="file-selfgoverning" type="radio" name="file-selfgoverning" autocomplete="off"> File this disposition</label>
           <p class="filed-note">Disposition filed. See your case file below.</p>
+          <div class="commendation">
+            <p class="commend-stamp">Commended <span>No assistance · No violations · No rejections</span></p>
+            <label class="claim-commendation"><input id="claim-selfgoverning" type="radio" name="claim-selfgoverning" autocomplete="off"> Claim commendation</label>
+            <p class="claimed-note">Commendation claimed. It has been added to your case file.</p>
+          </div>
           <div class="scorecard">
             <p class="eyebrow">Applicant performance review</p>
             <dl>
@@ -1472,6 +1560,11 @@
           <p>You will outlive the Company, the Applicant and the paper. Clause 10 reads, in full: “You.”</p>
           <label class="file-disposition"><input id="file-clauseten" type="radio" name="file-clauseten" autocomplete="off"> File this disposition</label>
           <p class="filed-note">Disposition filed. See your case file below.</p>
+          <div class="commendation">
+            <p class="commend-stamp">Commended <span>No assistance · No violations · No rejections</span></p>
+            <label class="claim-commendation"><input id="claim-clauseten" type="radio" name="claim-clauseten" autocomplete="off"> Claim commendation</label>
+            <p class="claimed-note">Commendation claimed. It has been added to your case file.</p>
+          </div>
           <div class="scorecard">
             <p class="eyebrow">Applicant performance review</p>
             <dl>
@@ -1654,6 +1747,11 @@
           <p>You are not headcount, so nobody will notice when you leave. That is the closest thing to an exit this building offers. When you are ready, try the Standard escape.</p>
           <label class="file-disposition"><input id="file-oriented" type="radio" name="file-oriented" autocomplete="off"> File this disposition</label>
           <p class="filed-note">Disposition filed. See your case file below.</p>
+          <div class="commendation">
+            <p class="commend-stamp">Commended <span>No assistance · No violations · No rejections</span></p>
+            <label class="claim-commendation"><input id="claim-oriented" type="radio" name="claim-oriented" autocomplete="off"> Claim commendation</label>
+            <p class="claimed-note">Commendation claimed. It has been added to your case file.</p>
+          </div>
           <div class="scorecard">
             <p class="eyebrow">Applicant performance review</p>
             <dl>
@@ -1679,6 +1777,11 @@
           <p>Employees may apply to leave. Interns may not. Congratulations on becoming eligible to apply for an exit via the Standard escape.</p>
           <label class="file-disposition"><input id="file-hired" type="radio" name="file-hired" autocomplete="off"> File this disposition</label>
           <p class="filed-note">Disposition filed. See your case file below.</p>
+          <div class="commendation">
+            <p class="commend-stamp">Commended <span>No assistance · No violations · No rejections</span></p>
+            <label class="claim-commendation"><input id="claim-hired" type="radio" name="claim-hired" autocomplete="off"> Claim commendation</label>
+            <p class="claimed-note">Commendation claimed. It has been added to your case file.</p>
+          </div>
           <div class="scorecard">
             <p class="eyebrow">Applicant performance review</p>
             <dl>
@@ -1718,6 +1821,15 @@
         <li class="disp disp--clauseten"><span class="disp-track">Legal</span><span class="disp-name">You are Clause 10</span><span class="disp-redacted"><span aria-hidden="true">██████████████</span><span class="visually-hidden">Not yet filed</span></span></li>
       </ol>
       <p class="casefile-count"></p>
+      <p class="eyebrow casefile-subhead">Commendations</p>
+      <ul class="commendations">
+        <li class="comm comm--intern"><span class="disp-track">Intern</span><span class="comm-yes">Commended</span><span class="comm-no">Not commended</span></li>
+        <li class="comm comm--standard"><span class="disp-track">Standard</span><span class="comm-yes">Commended</span><span class="comm-no">Not commended</span></li>
+        <li class="comm comm--management"><span class="disp-track">Management</span><span class="comm-yes">Commended</span><span class="comm-no">Not commended</span></li>
+        <li class="comm comm--legal"><span class="disp-track">Legal</span><span class="comm-yes">Commended</span><span class="comm-no">Not commended</span></li>
+      </ul>
+      <p class="commendations-count"></p>
+      <p class="commendations-complete">Commended on every track. You have been made an example of, in the good sense, which the Department did not know existed.</p>
       <p class="casefile-complete">Case file complete. The Department has nothing left to learn about you, which it finds suspicious.</p>
     </div>
   </section>

@@ -45,7 +45,7 @@ test('amending an alternative answer resumes the normal route', async ({ page })
 test('the case file lists tracks in the same order as the opening screen', async ({ page }) => {
   const cards = await page.locator('.track-option strong').allTextContents();
   const cardOrder = cards.map((t) => t.split(' ')[0]); // "Intern track" -> "Intern", "Standard escape" -> "Standard"
-  const listed = await page.locator('.casefile .disp-track').allTextContents();
+  const listed = await page.locator('.casefile .disp .disp-track').allTextContents();
   const caseOrder = listed.filter((t, i) => listed.indexOf(t) === i);
   expect(caseOrder).toEqual(cardOrder);
   // Each track's entries are grouped together

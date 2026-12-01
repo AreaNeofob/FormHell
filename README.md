@@ -31,6 +31,7 @@ There is more on the page than the main route:
 - **Three policy violations** per track are hidden in places a careful applicant would not look.
 - **Alternative dispositions:** eight answers across the four tracks are wrong in exactly the right way, and each leads to its own ending. Amend your answers to find the others.
 - **A case file** collects every ending you file during your visit: twelve in total, redacted until found.
+- **Commendations:** finish a track with no assistance, no violations and no rejected submissions, and you can claim a commendation for your case file.
 
 In choice rooms, submissions are final: a wrong answer is stamped REJECTED and stays on file. Answers that lead to alternative endings can always be taken back.
 
@@ -45,7 +46,7 @@ Finish the Standard, Management and Legal tracks, and the form will finally have
 - Masthead radio buttons switch between the Intern, Standard, Management and Legal tracks.
 - CSS `:valid`, `:checked` and `:has()` control the progression, feedback, endings and progress rail.
 - `<details>` elements hold policy documents and hidden violations. Hints are radio buttons, so once requested they stay logged.
-- CSS counters show "n / 5" progress, tally hints and violations for the scorecard, and count filed dispositions in the case file.
+- CSS counters show "n / 5" progress, tally hints and violations for the scorecard, and count filed dispositions and commended tracks in the case file.
 - Filing an ending is a lone radio button, so it stays filed for the rest of the visit.
 - The clock is two registered `@property` integers animated on `<body>` and shown with counters. It pauses on endings with `animation-play-state`.
 - The favicon is an inline SVG, so the game stays a single file.
