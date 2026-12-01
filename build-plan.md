@@ -574,6 +574,7 @@ Implementation notes:
 - Animation names for the track timers must not start with `clock`: the tests find the main clock by that prefix.
 - CSS can't compare numbers, so the verdicts use container style queries with equality only: `@container style(--std-m: 0) or … or style(--std-m: 4)` shows "Met", and `@container not (…)` shows "Exceeded". Every element is a style container for custom properties, and the timers inherit from `<body>`, so no `container-type` is needed. A browser that doesn't understand the queries skips both rules, so "Not assessed" stays.
 - Style queries on custom properties need Chrome/Edge 111, Safari 18 or Firefox 151.
+- Firefox doesn't re-check a style query when an animated value changes under an element that is already displayed. That doesn't matter here: a track's timer is paused whenever its ending (or the final disposition) is visible, and newly displayed elements are evaluated fresh. The tests therefore set a timer before the ending is reached, never while it shows.
 - The objective and the final-disposition line use one `@container` rule combining the three main tracks' conditions with `and`. The `PAR` reference ticks the objective outside it.
 - `tests/par-times.json` holds the regulation times for the tests.
 
@@ -684,7 +685,7 @@ What the suite covers:
 | `scoring.spec.js` | Hints (click and keyboard), violations, ratings per track, hidden-track counting. |
 | `commendations.spec.js` | The commendation stamp and claim on a flawless track; a hint, rejection or violation rules it out; claims are permanent, per track, counted once per track, listed in card order, and all four complete the set. |
 | `objectives.spec.js` | Departmental objectives: none met at the start; confessing all nine violations (and not eight) with its reference; the final disposition and its reference; filing and commendation objectives through the case file; objective references tick without unlocking anything; all four met. |
-| `par.spec.js` | Regulation times: only the selected track's timer runs and endings pause it; each track's verdict just under and at its regulation time; other tracks' time doesn't count; every ending has the rows; the objective needs all three main tracks within time; `PAR` restores the objective only; reduced motion. |
+| `par.spec.js` | Regulation times: only the selected track's timer runs and endings pause it; each track's verdict when finished just under and at its regulation time; other tracks' time doesn't count; every ending has the rows; the objective needs all three main tracks within time; `PAR` restores the objective only; reduced motion. |
 | `references.spec.js` | Case references: unique, shown on stamps and in the case file; accepted spellings and wrong ones; "Not recognised" only after leaving a field; restoring one, all of them, and a filed-and-restored ending counting once; objective references don't open the case file; restoring finishes nothing. |
 | `finale.spec.js` | Final disposition for all 12 ending combinations, the both-alternatives line, un-solving, Cancel. |
 | `clock.spec.js` | Clock runs, freezes, resumes on amend and track switch, `MM:SS`, reduced motion. |

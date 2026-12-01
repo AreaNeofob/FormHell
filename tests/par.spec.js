@@ -44,20 +44,35 @@ test('only the selected track\'s timer runs, and an ending pauses it', async ({ 
   expect(Object.values(await playStates(page)).every((s) => s === 'paused')).toBe(true);
 });
 
+// Times are set before the ending is reached, as in real play: a track's timer is paused while its
+// ending shows. (Firefox doesn't re-check a style query when an animated value changes under an
+// ending that is already displayed, so changing the time afterwards wouldn't be a fair test.)
+async function finishAt(page, track, ms) {
+  await selectTrack(page, track);
+  await setTrackTime(page, track, ms);
+  await reach(page, NORMAL[track]);
+}
+
 for (const track of Object.keys(PAR)) {
-  test(`${track}: within regulation time, then exceeded at exactly ${PAR[track]} minutes`, async ({ page }) => {
+  test(`${track}: within regulation time just under ${PAR[track]} minutes`, async ({ page }) => {
     const ending = NORMAL[track];
     await expect(page.locator(`#${ending} dt:text-is("Regulation time (${String(PAR[track]).padStart(2, '0')}:00)")`)).toHaveCount(1);
-    await reach(page, ending);
-    await expectVerdict(page, ending, 'yes');
-    await setTrackTime(page, track, PAR[track] * 60000 - 1000);
+    await finishAt(page, track, PAR[track] * 60000 - 30000);
     expect(await trackMinutes(page, track)).toBe(PAR[track] - 1);
     await expectVerdict(page, ending, 'yes');
-    await setTrackTime(page, track, PAR[track] * 60000);
+  });
+
+  test(`${track}: exceeded at exactly ${PAR[track]} minutes`, async ({ page }) => {
+    await finishAt(page, track, PAR[track] * 60000);
     expect(await trackMinutes(page, track)).toBe(PAR[track]);
-    await expectVerdict(page, ending, 'no');
+    await expectVerdict(page, NORMAL[track], 'no');
   });
 }
+
+test('a quick run is within regulation time', async ({ page }) => {
+  await reach(page, 'approved');
+  await expectVerdict(page, 'approved', 'yes');
+});
 
 test('time spent on another track does not count', async ({ page }) => {
   await selectTrack(page, 'management');
@@ -79,7 +94,7 @@ test('every ending has the track time and regulation rows', async ({ page }) => 
   }
 });
 
-test('the regulation-time objective needs all three main tracks within par', async ({ page }) => {
+test('the regulation-time objective is met when all three main tracks are within time', async ({ page }) => {
   test.slow();
   for (const ending of ['approved', 'severance', 'executed']) await reach(page, ending);
   await expect(page.locator('.finale-par')).toBeVisible();
@@ -87,8 +102,15 @@ test('the regulation-time objective needs all three main tracks within par', asy
   await page.locator('.objectives summary').click();
   await expect(page.locator('.obj--par .obj-no')).toHaveCSS('display', 'none');
   await expect(page.locator('.obj--par .obj-ref')).toHaveText(REF.par);
-  await setTrackTime(page, 'legal', PAR.legal * 60000);
+});
+
+test('one main track over time misses the regulation-time objective', async ({ page }) => {
+  test.slow();
+  for (const ending of ['approved', 'severance']) await reach(page, ending);
+  await finishAt(page, 'legal', PAR.legal * 60000);
+  await expect(page.locator('#final')).toBeVisible();
   await expect(page.locator('.finale-par')).toBeHidden();
+  await page.locator('.objectives summary').click();
   await expect(page.locator('.obj--par .obj-yes')).toHaveCSS('display', 'none');
 });
 
