@@ -14,7 +14,7 @@ const SINGLE = [
   { track: 'intern', room: '#room-i2', before: [int.i1], wrong: ['i-manager', 'i-newest', 'i-self', 'i-interns', 'i-hr'] },
   { track: 'intern', room: '#room-i4', before: [int.i1, int.i2, int.i3], wrong: ['i-yes', 'i-dayone', 'i-never'] },
   { track: 'hr', room: '#room-h2', before: [hr.h1], wrong: ['h-zero', 'h-thirty', 'h-since', 'h-same', 'h-na'] },
-  { track: 'hr', room: '#room-h4', before: [hr.h1, hr.h2, hr.h3], wrong: ['h-approve', 'h-deny', 'h-escalate', 'h-defer'] },
+  { track: 'hr', room: '#room-h4', before: [hr.h1, hr.h2, hr.h3], wrong: ['h-approve', 'h-deny', 'h-linemanager', 'h-escalate', 'h-defer'] },
 ];
 
 // Checkbox rooms: forbidden boxes get a reply while ticked.
@@ -22,7 +22,7 @@ const CHECKS = [
   { track: 'standard', room: '#room-4', before: [std.r1, std.r2, std.r3], forbidden: ['read', 'understand', 'agree', 'waive'] },
   { track: 'legal', room: '#room-l4', before: [leg.l1, leg.l2, leg.l3], forbidden: ['l-c5', 'l-c15'] },
   { track: 'intern', room: '#room-i3', before: [int.i1, int.i2], forbidden: ['i-tag-name', 'i-tag-salary'] },
-  { track: 'hr', room: '#room-h3', before: [hr.h1, hr.h2], forbidden: ['h-notify-family', 'h-notify-authorities', 'h-notify-applicant', 'h-notify-manager'] },
+  { track: 'hr', room: '#room-h3', before: [hr.h1, hr.h2], forbidden: ['h-notify-family', 'h-notify-authorities', 'h-notify-terms', 'h-notify-applicant', 'h-notify-manager'] },
 ];
 
 const visibleReplies = (page, room) => page.locator(`${room} .feedback--bad:visible`).allTextContents();

@@ -35,30 +35,44 @@ test('rooms unlock in order and the ending appears', async ({ page }) => {
   expect(await clockStates(page)).toEqual(['paused', 'paused']);
 });
 
-test('H1 wants the file number, not the status', async ({ page }) => {
-  await page.fill('#h-label', 'unassigned');
-  await expect(page.locator('#room-h1 .feedback--bad:visible')).not.toHaveCount(0);
-  await expect(page.locator('#room-h2')).toBeHidden();
+test('the rooms send you to the Handbook instead of quoting it', async ({ page }) => {
+  const handbook = page.locator('#hr-handbook');
+  await expect(handbook).toBeVisible();
+  await expect(handbook.locator('details summary')).toHaveText(['Section 1 — Files', 'Section 2 — Service', 'Section 3 — Notification', 'Section 4 — Decisions', 'Section 5 — Return slips', 'Section 6 — Conduct', 'Section 9 — Amendments']);
+  for (const amendment of ['1.3a', '3.2a', '4.3a']) await expect(handbook).toContainText(amendment);
+  for (const room of ['#room-h1', '#room-h2', '#room-h3', '#room-h4']) {
+    await expect(page.locator(room)).toContainText('according to the Handbook');
+  }
+  await expect(page.locator('#hr .room')).not.toContainText(['HR Policy']);
+});
+
+test('H1 wants the file number, without the status or the prefix (1.3a)', async ({ page }) => {
+  await expect(page.locator('#hr-file-title')).toHaveText('Personnel file no. 0-0/4471');
+  for (const wrong of ['unassigned', '0-0/4471', '0-04471']) {
+    await page.fill('#h-label', wrong);
+    await expect(page.locator('#room-h1 .feedback--bad:visible')).not.toHaveCount(0);
+    await expect(page.locator('#room-h2')).toBeHidden();
+  }
   await page.fill('#h-label', '4471');
   await expect(page.locator('#room-h2')).toBeVisible();
 });
 
-test('H3 wants exactly the emergency and the terms', async ({ page }) => {
+test('H3 wants only the emergency: the terms are the applicant (3.2a), the line manager is processing it (3.5)', async ({ page }) => {
   await hr.h1(page); await hr.h2(page);
   await hr.h3(page);
   await expect(page.locator('#room-h4')).toBeVisible();
-  for (const id of ['h-notify-family', 'h-notify-authorities', 'h-notify-applicant', 'h-notify-manager']) {
+  for (const id of ['h-notify-family', 'h-notify-authorities', 'h-notify-terms', 'h-notify-applicant', 'h-notify-manager']) {
     await page.check(`#${id}`);
     await expect(page.locator('#room-h3 .feedback--bad:visible')).not.toHaveCount(0);
     await expect(page.locator('#room-h4')).toBeHidden();
     await page.uncheck(`#${id}`);
     await expect(page.locator('#room-h4')).toBeVisible();
   }
-  await page.uncheck('#h-notify-terms');
+  await page.uncheck('#h-notify-emergency');
   await expect(page.locator('#room-h4')).toBeHidden();
 });
 
-test('H5 accepts the earlier answers, with or without "the"', async ({ page }) => {
+test('H5 needs the return code from Policy 5.2 and accepts "the" or not', async ({ page }) => {
   for (const s of [hr.h1, hr.h2, hr.h3, hr.h4]) await s(page);
   await hr.h5(page);
   await expect(page.locator('#returned')).toBeVisible();
@@ -67,8 +81,16 @@ test('H5 accepts the earlier answers, with or without "the"', async ({ page }) =
   await expect(page.locator('#returned')).toBeHidden();
   await page.fill('#h-slip-interview', 'UNSIGNED');
   await page.fill('#h-slip-emergency', 'Emergency');
-  await page.fill('#h-slip-terms', 'the terms');
   await expect(page.locator('#returned')).toBeVisible();
+  // 4471 backwards, then one party notified
+  for (const wrong of ['4471', '1744', '17442', '44711']) {
+    await page.fill('#h-slip-code', wrong);
+    await expect(page.locator('#returned')).toBeHidden();
+  }
+  for (const right of ['17441', '1744 1', '1744-1']) {
+    await page.fill('#h-slip-code', right);
+    await expect(page.locator('#returned')).toBeVisible();
+  }
 });
 
 test('the alternative ending is "Conflict of interest"', async ({ page }) => {

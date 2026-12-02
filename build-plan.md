@@ -419,22 +419,27 @@ A tutorial track for first-time players. Its card is **first** on the opening sc
 
 ## HR Track
 
-An optional track, like Intern, for players who have played the Standard escape. Its card is **last** on the opening screen ("For applicants who would rather process someone else. Medium. Best after the Standard escape, whose answers it uses."). You are the HR reviewer of applicant 4471, whose personnel file holds the Standard track's answers, and the twist is that the applicant is you. IDs start with `h-`, conditions with `HR_`, and the rooms are `#room-h1` … `#room-h5`. It has a plum ending style.
+An optional track, like Intern, for players who have played the Standard escape. Its card is **last** on the opening screen ("For applicants who would rather process someone else. Hard: everything is in the Handbook. Best after the Standard escape, whose answers it uses."). You are the HR reviewer of applicant 4471, whose personnel file holds the Standard track's answers, and the twist is that the applicant is you. IDs start with `h-`, conditions with `HR_`, and the rooms are `#room-h1` … `#room-h5`. It has a plum ending style.
 
-The track opens with an always-visible **personnel file** (`#hr-file`, styled like the Legal Agreement): Name UNASSIGNED, Start date Before, Emergency contact The emergency, Consent on file ("I am the terms." "I acknowledge that this acknowledgment is non-binding."), Exit Interview Unsigned, Photograph "Not attached. Please refer to the nearest reflective surface.", Line manager The reviewer, Reviewer You.
+The track opens with two always-visible panels, styled like the Legal Agreement:
 
-| Room | Policy | Answer |
+- The **personnel file** (`#hr-file`), "Personnel file no. 0-0/4471": Name UNASSIGNED, Start date Before, Emergency contact The emergency, Consent on file ("I am the terms." "I acknowledge that this acknowledgment is non-binding."), Exit Interview Unsigned, Photograph "Not attached. Please refer to the nearest reflective surface.", Line manager The reviewer, Reviewer You.
+- The **HR Handbook** (`#hr-handbook`), in collapsible sections: 1 Files, 2 Service, 3 Notification, 4 Decisions, 5 Return slips, 6 Conduct (filler), and 9 Amendments. The amendments take precedence over the policies they amend: **1.3a** labels may not contain slashes, so write only what follows the last one; **3.2a** a party named in the consent who is the applicant counts as the applicant; **4.3a** where the line manager is the reviewer, incomplete requests go back to the sender.
+
+The rooms don't quote policies; each says "according to the Handbook". The difficulty is finding the right policy, noticing its amendment, and checking who each party really is against the file.
+
+| Room | Policies | Answer |
 |---|---|---|
-| H1 File label | 1.1: files are labelled with the name; "UNASSIGNED" is a status, so a nameless file is labelled with its number | **`4471`** (text) |
-| H2 Length of service | 2.4: if the start date isn't a date, compare with the reviewer's; Before means longer than whoever reviews them | **Longer than you** (rejected submissions: 0 years, 30 years, Since 21 August 1996, Exactly as long as you, Not applicable) |
-| H3 Notification | 3.2: notify the emergency contact and every party named in the consent; never family, never the applicant | **The emergency + The terms** (checkboxes; family, local authorities, the applicant and the line manager are forbidden) |
-| H4 Decision | 4.1: HR doesn't approve or deny (both are decisions); an unsigned Exit Interview makes the request incomplete, and incomplete requests go back to the sender | **Return to sender** (rejected submissions: Approve, Deny, Escalate to management, Defer to Q5) |
-| H5 Return slip | Recap | **`4471` / `LONGER THAN YOU` / `THE EMERGENCY` / `THE TERMS` / `UNSIGNED`** ("the" is optional) |
+| H1 File label | 1.2: "UNASSIGNED" is a status, not a name. 1.3: a nameless file is labelled with its file number. 1.3a: nothing up to the last slash | **`4471`** (text; `0-0/4471` is rejected) |
+| H2 Length of service | 2.2: if the start date isn't a date, compare with the reviewer's; Before means longer than whoever reviews them | **Longer than you** (rejected submissions: 0 years, 30 years, Since 21 August 1996, Exactly as long as you, Not applicable) |
+| H3 Notification | 3.1: the emergency contact. 3.2 + 3.2a + 3.4: the consent names the terms, but "I am the terms", so the terms are the applicant, who is never notified. 3.5: the line manager is the reviewer, who is processing the request. 3.3, 3.6: never family, authorities are "informed by not being informed" | **The emergency only** (checkboxes; family, local authorities, the terms, the applicant and the line manager are forbidden) |
+| H4 Decision | 4.1: no approving or denying. 4.2: an unsigned Exit Interview means incomplete. 4.3: incomplete requests go to the line manager, but 4.3a: the line manager is the reviewer, so they go to the sender. 4.5: escalating and deferring are decisions | **Return to sender** (rejected submissions: Approve, Deny, Return to the line manager, Escalate to management, Defer to Q5) |
+| H5 Return slip | 5.1: label, length of service, party notified, return code, reason. 5.2: the return code is the label backwards followed by the number of parties notified | **`4471` / `LONGER THAN YOU` / `THE EMERGENCY` / `17441` / `UNSIGNED`** ("the" is optional; the code may have a space or hyphen before the last digit) |
 
-- **Alternative disposition — Conflict of interest** (H4, *Declare a conflict of interest*, an amendable checkbox): Policy 4.3 says a reviewer who recognises the applicant must declare it, and the file (reviewer: you; photograph: the nearest mirror) is yours. The file is reassigned to your replacement.
+- **Alternative disposition — Conflict of interest** (H4, *Declare a conflict of interest*, an amendable checkbox): Policy 4.4 says a reviewer who recognises the applicant must declare it, and the file (reviewer: you; photograph: the nearest mirror) is yours. The file is reassigned to your replacement.
 - **Normal ending — Returned to sender** (plum): the file comes straight back to your own inbox, unsigned, in your handwriting. "Perhaps you should complete it: try the Standard escape."
 - **Violations:** the masthead `#v-clause` (shared), `#v-reason` (the personnel file's confidential "Reason for leaving: the reviewer") and `#v-envelope` (H4, a sealed envelope addressed to the reviewer, holding your own file).
-- **Hints:** in H2, H3 and H5 (`hint-13` … `hint-15`).
+- **Hints:** in H2, H3 and H5 (`hint-13` … `hint-15`). They only point the way: "Section 2. Is the start date on file a date?", "Section 3, then Section 9. Check who each party really is, using the file." and "Policy 5.2 builds the return code from two earlier answers."
 - **Ratings:** `Adequately resourced`, `Exemplary human resource. You have been allocated.` and `Repeat offender. A file has been opened. It is yours.`
 - **Regulation time:** 6 minutes. HR is not part of the final disposition or the regulation-time objective.
 - **Case file and references:** two endings (`HR1`, `HR2`) and a commendation (`HRC`), listed last, in card order.
@@ -657,7 +662,7 @@ The top-right corner of the opening screen shows `Control No. DEA-0-0-0001` in s
 
 - **Bump it by one in every pull request that changes the game** (`0001` → `0002` …), keeping four digits. Docs-only and test-only changes don't bump it.
 - The number lives in one place: `<p class="control-no">` in the masthead of `src/index.html`, followed by the "Complaints" link (see Sharing).
-- Version history: `0001` is the release after the processing-time clock (PR #13). `0002` introduced the build step. `0003` is the accessibility pass. `0004` adds the Legal track. `0005` removes printing from the endings. `0006` fixes the layout on iPhone Safari. `0007` makes the Legal track harder (Agreement panel, Schedules and amendments). `0008` adds rejected submissions to Legal L1 and L3. `0009` rolls them out to Rooms 2–3 and M2–M3. `0010` adds the Intern track. `0011` gives every single-answer room five or six options with identical markers. `0012` orders the case file like the track cards. `0013` adds commendations for flawless tracks. `0014` adds case references. `0015` adds departmental objectives. `0016` adds regulation (par) times. `0017` adds the HR track. `0018` adds link-preview tags. `0019` adds the links to the repository. `0020` gives every wrong option its own reply.
+- Version history: `0001` is the release after the processing-time clock (PR #13). `0002` introduced the build step. `0003` is the accessibility pass. `0004` adds the Legal track. `0005` removes printing from the endings. `0006` fixes the layout on iPhone Safari. `0007` makes the Legal track harder (Agreement panel, Schedules and amendments). `0008` adds rejected submissions to Legal L1 and L3. `0009` rolls them out to Rooms 2–3 and M2–M3. `0010` adds the Intern track. `0011` gives every single-answer room five or six options with identical markers. `0012` orders the case file like the track cards. `0013` adds commendations for flawless tracks. `0014` adds case references. `0015` adds departmental objectives. `0016` adds regulation (par) times. `0017` adds the HR track. `0018` adds link-preview tags. `0019` adds the links to the repository. `0020` gives every wrong option its own reply. `0021` makes the HR track harder (the Handbook).
 
 ## Rejected submissions
 
@@ -674,7 +679,7 @@ The top-right corner of the opening screen shows `Control No. DEA-0-0-0001` in s
 | I2 | Your manager, Yourself, The other interns, The newest employee, Human Resources | The coffee machine | — |
 | I4 | Yes, It ended on day one, It never started | Not yet | I have stopped asking |
 | H2 | 0 years, 30 years, Since 21 August 1996, Exactly as long as you, Not applicable | Longer than you | — |
-| H4 | Approve, Deny, Escalate to management, Defer to Q5 | Return to sender | Declare a conflict of interest |
+| H4 | Approve, Deny, Return to the line manager, Escalate to management, Defer to Q5 | Return to sender | Declare a conflict of interest |
 
 - **One-way:** each wrong option and each correct answer is its own **lone radio button** with a unique `name`, so once chosen it can never be unchosen, by click or keyboard.
 - **Wrong options** are `.rejectable` labels. Once chosen, they're stamped **REJECTED**: struck through, red, `pointer-events: none`. They stay on file after the room is solved.
@@ -741,7 +746,7 @@ What the suite covers:
 | `layout.spec.js` | At iPhone width (390 px): nothing is wider than the screen on the opening screen or on any track and its ending; the restore panel and the objectives; the case file follows an ending without a large gap; the loading percentage reaches 99. |
 | `replies.spec.js` | Every wrong option in a single-choice room has its own reply, and they add up; every forbidden box in a checkbox room has its own reply while ticked. |
 | `rejections.spec.js` | Rejected submissions in Rooms 2–3 and M2–M3: permanent, counted, messages hide once solved; each alternative is free and can be taken back either way; Exemplary lost; hidden tracks not counted. |
-| `hr.spec.js` | HR route, the personnel file matching the Standard answers, H1/H3/H5 answers, the alternative ending, ratings. (Its rejected submissions are in `rejections.spec.js`.) |
+| `hr.spec.js` | HR route, the personnel file matching the Standard answers, the Handbook (rooms don't quote it), H1 with amendment 1.3a, H3's emergency-only answer, H5's return code, the alternative ending, ratings. (Its rejected submissions are in `rejections.spec.js`.) |
 | `intern.spec.js` | Intern route, orientation notes, wrong answers, the alternative ending, ratings. (Its rejected submissions are in `rejections.spec.js`.) |
 | `legal.spec.js` | Legal route, the Agreement, every naive and wrong answer, accepted spellings, un-solving, rejected submissions (permanent, counted, cost Exemplary; "No law" stays free), the clock on a legal ending. |
 | `scoring.spec.js` | Hints (click and keyboard), violations, ratings per track, hidden-track counting. |

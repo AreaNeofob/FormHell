@@ -60,10 +60,10 @@ const int = {
 const hr = {
   h1: (p) => p.fill('#h-label', '4471'),
   h2: (p) => p.check('#h-longer'),
-  h3: async (p) => { await p.check('#h-notify-emergency'); await p.check('#h-notify-terms'); },
+  h3: (p) => p.check('#h-notify-emergency'),
   h4: (p) => p.check('#h-return'),
   h5: async (p) => {
-    for (const [id, v] of [['h-slip-file', '4471'], ['h-slip-service', 'Longer than you'], ['h-slip-emergency', 'the emergency'], ['h-slip-terms', 'TERMS'], ['h-slip-interview', 'unsigned']]) await p.fill(`#${id}`, v);
+    for (const [id, v] of [['h-slip-file', '4471'], ['h-slip-service', 'Longer than you'], ['h-slip-emergency', 'the emergency'], ['h-slip-code', '17441'], ['h-slip-interview', 'unsigned']]) await p.fill(`#${id}`, v);
   },
 };
 
