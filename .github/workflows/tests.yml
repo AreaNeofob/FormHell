@@ -12,6 +12,12 @@ jobs:
   test:
     name: ${{ matrix.browser }}
     runs-on: ubuntu-latest
+    # Playwright's own image has every browser and its system packages installed, so nothing is
+    # installed per run. Its tag must match @playwright/test in package.json (a test checks this).
+    # User 1001 is the runner's user, so the checked-out files stay writable.
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble
+      options: --user 1001
     timeout-minutes: 30
     strategy:
       fail-fast: false
@@ -26,7 +32,6 @@ jobs:
       - run: npm ci
       - name: Check index.html is built from src/
         run: npm run check
-      - run: npx playwright install --with-deps ${{ matrix.browser }}
       - run: npx playwright test --project=${{ matrix.browser }}
       - name: Upload test report
         if: failure()

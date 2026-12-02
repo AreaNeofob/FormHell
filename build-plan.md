@@ -729,7 +729,7 @@ body{{STD_ANY_ENDING}}{{MGT_ANY_ENDING}} .finale { display: block; }
 
 ## Testing
 
-An automated Playwright test suite in `tests/` plays the game in real browsers. GitHub Actions (`.github/workflows/tests.yml`) runs it in Chromium, Firefox and WebKit (Safari's engine) on every pull request and every push to `main`. A failing run uploads an HTML report as an artifact. Each browser's job may take up to 30 minutes: WebKit's system packages sometimes take over ten minutes to install on GitHub's runners.
+An automated Playwright test suite in `tests/` plays the game in real browsers. GitHub Actions (`.github/workflows/tests.yml`) runs it in Chromium, Firefox and WebKit (Safari's engine) on every pull request and every push to `main`. A failing run uploads an HTML report as an artifact. The jobs run inside Playwright's Docker image (`mcr.microsoft.com/playwright:v<version>-noble`), which has all three browsers and their system packages preinstalled; installing WebKit's packages on a plain runner used to take up to 17 minutes. The image tag must match the pinned `@playwright/test` version in `package.json`, and a test in `build.spec.js` fails if they differ, so updating Playwright means updating both. Each job may take up to 30 minutes.
 
 **Rule: always expand the tests.** Every new feature, room, ending, rule or bug fix gets tests, and existing tests are updated when behaviour changes on purpose. A bug fix should come with a test that would have caught it. A pull request that changes the game without touching `tests/` needs a reason.
 
@@ -738,7 +738,7 @@ What the suite covers:
 | File | Covers |
 |---|---|
 | `accessibility.spec.js` | axe scans of key states (including a claimed commendation, the restore panel and the objectives), status regions in every room, proceed links and their targets, readable text for the clock and case file, the red-flash limit. |
-| `build.spec.js` | `index.html` is up to date with `src/`, plus the build script's expansion and error handling, the same output from a CRLF (Windows) checkout, and `.gitattributes` forcing LF. |
+| `build.spec.js` | `index.html` is up to date with `src/`, plus the build script's expansion and error handling, the same output from a CRLF (Windows) checkout, and `.gitattributes` forcing LF, and the CI image matching the Playwright version. |
 | `static.spec.js` | Ground rules checked in the source: no JavaScript, no network loads, no `:has()` inside `:has()`, no `min`/`max`/`step` or number/date inputs, autocorrect off on text answers, the control number, outside links only to the repository, unique one-way radios (hints, filing, commendation claims, cancel), link-preview tags with a 1200 x 630 `preview.png`, and the README's screenshots existing. |
 | `standard.spec.js` | Standard route, every wrong answer, letter case, un-solving, red alert. |
 | `management.spec.js` | Management route, every wrong answer, M4 date formats, arrow keys, un-solving. |
