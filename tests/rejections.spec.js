@@ -10,7 +10,7 @@ const ROOMS = [
   { track: 'management', room: '#room-m3', before: [mgt.m1, mgt.m2], wrong: ['m-delegate-hr', 'm-delegate-manager', 'm-delegate-legal', 'm-delegate-previous'], correct: 'm-delegate-replacement', alt: 'm-delegate-self', ending: 'selfmanaged', next: '#room-m4' },
   { track: 'intern', room: '#room-i2', before: [int.i1], wrong: ['i-manager', 'i-self', 'i-interns', 'i-newest', 'i-hr'], correct: 'i-machine', alt: null, next: '#room-i3' },
   { track: 'hr', room: '#room-h2', before: [hr.h1], wrong: ['h-zero', 'h-thirty', 'h-since', 'h-same', 'h-na'], correct: 'h-longer', alt: null, next: '#room-h3' },
-  { track: 'hr', room: '#room-h4', before: [hr.h1, hr.h2, hr.h3], wrong: ['h-approve', 'h-deny', 'h-escalate', 'h-defer'], correct: 'h-return', alt: 'h-conflict', ending: 'conflict', next: '#room-h5' },
+  { track: 'hr', room: '#room-h4', before: [hr.h1, hr.h2, hr.h3], wrong: ['h-approve', 'h-deny', 'h-linemanager', 'h-escalate', 'h-defer'], correct: 'h-return', alt: 'h-conflict', ending: 'conflict', next: '#room-h5' },
   { track: 'intern', room: '#room-i4', before: [int.i1, int.i2, int.i3], wrong: ['i-yes', 'i-dayone', 'i-never'], correct: 'i-notyet', alt: 'i-stopped', ending: 'hired', next: '#room-i5' },
 ];
 const MAIN = { standard: '#compliance', management: '#management', intern: '#intern', hr: '#hr' };

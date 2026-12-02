@@ -72,8 +72,8 @@ module.exports = {
   INT_ANY_ENDING: ':is({{INT_DONE}}, {{INT_HIRED}})',
 
   // ---- HR track (optional, like Intern) ----
-  HR_NOTIFY_OK: ':has(#h-notify-emergency:checked):has(#h-notify-terms:checked):not(:has(#h-notify-family:checked, #h-notify-authorities:checked, #h-notify-applicant:checked, #h-notify-manager:checked))',
-  HR_SLIP_OK: ':has(#h-slip-file:valid):has(#h-slip-service:valid):has(#h-slip-emergency:valid):has(#h-slip-terms:valid):has(#h-slip-interview:valid)',
+  HR_NOTIFY_OK: ':has(#h-notify-emergency:checked):not(:has(#h-notify-family:checked, #h-notify-authorities:checked, #h-notify-terms:checked, #h-notify-applicant:checked, #h-notify-manager:checked))', // the terms are the applicant (3.2a)
+  HR_SLIP_OK: ':has(#h-slip-file:valid):has(#h-slip-service:valid):has(#h-slip-emergency:valid):has(#h-slip-code:valid):has(#h-slip-interview:valid)',
   HR_1: ':has(#h-label:valid)',
   HR_12: '{{HR_1}}:has(#h-longer:checked)',
   HR_123: '{{HR_12}}{{HR_NOTIFY_OK}}',

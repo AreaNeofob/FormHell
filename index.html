@@ -260,6 +260,7 @@
     .room--service:not(:has(#h-longer:checked)):has(#h-same:checked) .feedback--same,
     .room--service:not(:has(#h-longer:checked)):has(#h-na:checked) .feedback--na,
     .room--decision:not(:has(#h-return:checked, #h-conflict:checked)):has(#h-approve:checked) .feedback--approve,
+    .room--decision:not(:has(#h-return:checked, #h-conflict:checked)):has(#h-linemanager:checked) .feedback--linemanager,
     .room--decision:not(:has(#h-return:checked, #h-conflict:checked)):has(#h-deny:checked) .feedback--deny,
     .room--decision:not(:has(#h-return:checked, #h-conflict:checked)):has(#h-escalate:checked) .feedback--escalate,
     .room--decision:not(:has(#h-return:checked, #h-conflict:checked)):has(#h-defer:checked) .feedback--defer,
@@ -273,6 +274,7 @@
     .room--nametag:has(#i-tag-salary:checked) .feedback--salary,
     .room--notify:has(#h-notify-family:checked) .feedback--family,
     .room--notify:has(#h-notify-authorities:checked) .feedback--authorities,
+    .room--notify:has(#h-notify-terms:checked) .feedback--terms,
     .room--notify:has(#h-notify-applicant:checked) .feedback--applicant,
     .room--notify:has(#h-notify-manager:checked) .feedback--manager { display: block; animation: alarm .18s linear; }
     .room--temporal:not(:has(#temporal-before:checked, #temporal-immediately:checked)):has(#temporal-birth:checked) .feedback--birth,
@@ -653,36 +655,36 @@
     .room--label:has(#h-label:invalid:not(:placeholder-shown)) .feedback--bad,
     .room--slip:has(input:invalid:not(:placeholder-shown)) .feedback--bad { display: block; animation: alarm .18s linear; }
     .room--service:has(.rejectable input:checked) fieldset,
-    .room--notify:has(#h-notify-family:checked, #h-notify-authorities:checked, #h-notify-applicant:checked, #h-notify-manager:checked) fieldset,
+    .room--notify:has(#h-notify-family:checked, #h-notify-authorities:checked, #h-notify-terms:checked, #h-notify-applicant:checked, #h-notify-manager:checked) fieldset,
     .room--decision:has(.rejectable input:checked) fieldset { animation: jitter-3 .42s ease-out; }
     .room--label:has(#h-label:valid) .feedback--good,
     .room--label:has(#h-label:valid) .stamp,
     .room--service:has(#h-longer:checked) .feedback--good,
     .room--service:has(#h-longer:checked) .stamp,
-    .room--notify:has(#h-notify-emergency:checked):has(#h-notify-terms:checked):not(:has(#h-notify-family:checked, #h-notify-authorities:checked, #h-notify-applicant:checked, #h-notify-manager:checked)) .feedback--good,
-    .room--notify:has(#h-notify-emergency:checked):has(#h-notify-terms:checked):not(:has(#h-notify-family:checked, #h-notify-authorities:checked, #h-notify-applicant:checked, #h-notify-manager:checked)) .stamp,
+    .room--notify:has(#h-notify-emergency:checked):not(:has(#h-notify-family:checked, #h-notify-authorities:checked, #h-notify-terms:checked, #h-notify-applicant:checked, #h-notify-manager:checked)) .feedback--good,
+    .room--notify:has(#h-notify-emergency:checked):not(:has(#h-notify-family:checked, #h-notify-authorities:checked, #h-notify-terms:checked, #h-notify-applicant:checked, #h-notify-manager:checked)) .stamp,
     .room--decision:has(#h-return:checked):not(:has(#h-conflict:checked)) .feedback--good,
     .room--decision:has(#h-return:checked):not(:has(#h-conflict:checked)) .stamp:not(.stamp--secret),
     .room--decision:has(#h-conflict:checked) .feedback--secret,
     .room--decision:has(#h-conflict:checked) .stamp--secret,
-    .room--slip:has(#h-slip-file:valid):has(#h-slip-service:valid):has(#h-slip-emergency:valid):has(#h-slip-terms:valid):has(#h-slip-interview:valid) .feedback--good,
-    .room--slip:has(#h-slip-file:valid):has(#h-slip-service:valid):has(#h-slip-emergency:valid):has(#h-slip-terms:valid):has(#h-slip-interview:valid) .stamp { display: block; }
+    .room--slip:has(#h-slip-file:valid):has(#h-slip-service:valid):has(#h-slip-emergency:valid):has(#h-slip-code:valid):has(#h-slip-interview:valid) .feedback--good,
+    .room--slip:has(#h-slip-file:valid):has(#h-slip-service:valid):has(#h-slip-emergency:valid):has(#h-slip-code:valid):has(#h-slip-interview:valid) .stamp { display: block; }
 
     form:has(#h-label:valid) .room--service,
     form:has(#h-label:valid):has(#h-longer:checked) .room--notify,
-    form:has(#h-label:valid):has(#h-longer:checked):has(#h-notify-emergency:checked):has(#h-notify-terms:checked):not(:has(#h-notify-family:checked, #h-notify-authorities:checked, #h-notify-applicant:checked, #h-notify-manager:checked)) .room--decision,
-    form:has(#h-label:valid):has(#h-longer:checked):has(#h-notify-emergency:checked):has(#h-notify-terms:checked):not(:has(#h-notify-family:checked, #h-notify-authorities:checked, #h-notify-applicant:checked, #h-notify-manager:checked)):has(#h-return:checked):not(:has(#h-conflict:checked)) .room--slip,
-    form:has(#h-label:valid):has(#h-longer:checked):has(#h-notify-emergency:checked):has(#h-notify-terms:checked):not(:has(#h-notify-family:checked, #h-notify-authorities:checked, #h-notify-applicant:checked, #h-notify-manager:checked)):has(#h-return:checked):not(:has(#h-conflict:checked)):has(#h-slip-file:valid):has(#h-slip-service:valid):has(#h-slip-emergency:valid):has(#h-slip-terms:valid):has(#h-slip-interview:valid) .ending--hr,
-    form:has(#h-label:valid):has(#h-longer:checked):has(#h-notify-emergency:checked):has(#h-notify-terms:checked):not(:has(#h-notify-family:checked, #h-notify-authorities:checked, #h-notify-applicant:checked, #h-notify-manager:checked)):has(#h-conflict:checked) .ending--conflict { display: block; }
+    form:has(#h-label:valid):has(#h-longer:checked):has(#h-notify-emergency:checked):not(:has(#h-notify-family:checked, #h-notify-authorities:checked, #h-notify-terms:checked, #h-notify-applicant:checked, #h-notify-manager:checked)) .room--decision,
+    form:has(#h-label:valid):has(#h-longer:checked):has(#h-notify-emergency:checked):not(:has(#h-notify-family:checked, #h-notify-authorities:checked, #h-notify-terms:checked, #h-notify-applicant:checked, #h-notify-manager:checked)):has(#h-return:checked):not(:has(#h-conflict:checked)) .room--slip,
+    form:has(#h-label:valid):has(#h-longer:checked):has(#h-notify-emergency:checked):not(:has(#h-notify-family:checked, #h-notify-authorities:checked, #h-notify-terms:checked, #h-notify-applicant:checked, #h-notify-manager:checked)):has(#h-return:checked):not(:has(#h-conflict:checked)):has(#h-slip-file:valid):has(#h-slip-service:valid):has(#h-slip-emergency:valid):has(#h-slip-code:valid):has(#h-slip-interview:valid) .ending--hr,
+    form:has(#h-label:valid):has(#h-longer:checked):has(#h-notify-emergency:checked):not(:has(#h-notify-family:checked, #h-notify-authorities:checked, #h-notify-terms:checked, #h-notify-applicant:checked, #h-notify-manager:checked)):has(#h-conflict:checked) .ending--conflict { display: block; }
 
     body:has(#h-label:valid) #hr .steps .step:nth-child(1),
     body:has(#h-label:valid):has(#h-longer:checked) #hr .steps .step:nth-child(2),
-    body:has(#h-label:valid):has(#h-longer:checked):has(#h-notify-emergency:checked):has(#h-notify-terms:checked):not(:has(#h-notify-family:checked, #h-notify-authorities:checked, #h-notify-applicant:checked, #h-notify-manager:checked)) #hr .steps .step:nth-child(3),
-    body:has(#h-label:valid):has(#h-longer:checked):has(#h-notify-emergency:checked):has(#h-notify-terms:checked):not(:has(#h-notify-family:checked, #h-notify-authorities:checked, #h-notify-applicant:checked, #h-notify-manager:checked)):has(#h-return:checked):not(:has(#h-conflict:checked)) #hr .steps .step:nth-child(4),
-    body:has(#h-label:valid):has(#h-longer:checked):has(#h-notify-emergency:checked):has(#h-notify-terms:checked):not(:has(#h-notify-family:checked, #h-notify-authorities:checked, #h-notify-applicant:checked, #h-notify-manager:checked)):has(#h-return:checked):not(:has(#h-conflict:checked)):has(#h-slip-file:valid):has(#h-slip-service:valid):has(#h-slip-emergency:valid):has(#h-slip-terms:valid):has(#h-slip-interview:valid) #hr .steps .step:nth-child(5) { border-color: var(--green); background: var(--green); box-shadow: 0 0 12px var(--green); counter-increment: resolved; }
-    body:is(:has(#h-label:valid):has(#h-longer:checked):has(#h-notify-emergency:checked):has(#h-notify-terms:checked):not(:has(#h-notify-family:checked, #h-notify-authorities:checked, #h-notify-applicant:checked, #h-notify-manager:checked)):has(#h-conflict:checked)) #hr .steps .step { border-color: var(--red); background: var(--red); box-shadow: 0 0 12px var(--red); counter-increment: resolved; }
-    body:is(:has(#h-label:valid):has(#h-longer:checked):has(#h-notify-emergency:checked):has(#h-notify-terms:checked):not(:has(#h-notify-family:checked, #h-notify-authorities:checked, #h-notify-applicant:checked, #h-notify-manager:checked)):has(#h-conflict:checked)) #hr .progress-label--standard { display: none; }
-    body:is(:has(#h-label:valid):has(#h-longer:checked):has(#h-notify-emergency:checked):has(#h-notify-terms:checked):not(:has(#h-notify-family:checked, #h-notify-authorities:checked, #h-notify-applicant:checked, #h-notify-manager:checked)):has(#h-conflict:checked)) #hr .progress-label--secret { display: block; }
+    body:has(#h-label:valid):has(#h-longer:checked):has(#h-notify-emergency:checked):not(:has(#h-notify-family:checked, #h-notify-authorities:checked, #h-notify-terms:checked, #h-notify-applicant:checked, #h-notify-manager:checked)) #hr .steps .step:nth-child(3),
+    body:has(#h-label:valid):has(#h-longer:checked):has(#h-notify-emergency:checked):not(:has(#h-notify-family:checked, #h-notify-authorities:checked, #h-notify-terms:checked, #h-notify-applicant:checked, #h-notify-manager:checked)):has(#h-return:checked):not(:has(#h-conflict:checked)) #hr .steps .step:nth-child(4),
+    body:has(#h-label:valid):has(#h-longer:checked):has(#h-notify-emergency:checked):not(:has(#h-notify-family:checked, #h-notify-authorities:checked, #h-notify-terms:checked, #h-notify-applicant:checked, #h-notify-manager:checked)):has(#h-return:checked):not(:has(#h-conflict:checked)):has(#h-slip-file:valid):has(#h-slip-service:valid):has(#h-slip-emergency:valid):has(#h-slip-code:valid):has(#h-slip-interview:valid) #hr .steps .step:nth-child(5) { border-color: var(--green); background: var(--green); box-shadow: 0 0 12px var(--green); counter-increment: resolved; }
+    body:is(:has(#h-label:valid):has(#h-longer:checked):has(#h-notify-emergency:checked):not(:has(#h-notify-family:checked, #h-notify-authorities:checked, #h-notify-terms:checked, #h-notify-applicant:checked, #h-notify-manager:checked)):has(#h-conflict:checked)) #hr .steps .step { border-color: var(--red); background: var(--red); box-shadow: 0 0 12px var(--red); counter-increment: resolved; }
+    body:is(:has(#h-label:valid):has(#h-longer:checked):has(#h-notify-emergency:checked):not(:has(#h-notify-family:checked, #h-notify-authorities:checked, #h-notify-terms:checked, #h-notify-applicant:checked, #h-notify-manager:checked)):has(#h-conflict:checked)) #hr .progress-label--standard { display: none; }
+    body:is(:has(#h-label:valid):has(#h-longer:checked):has(#h-notify-emergency:checked):not(:has(#h-notify-family:checked, #h-notify-authorities:checked, #h-notify-terms:checked, #h-notify-applicant:checked, #h-notify-manager:checked)):has(#h-conflict:checked)) #hr .progress-label--secret { display: block; }
 
     .ending--hr .ending-inner { border-color: #6a3f78; color: #2a1830; background: #ece1f0; }
     .ending--hr h2 { color: #5a2f68; }
@@ -813,7 +815,7 @@
     body:has(#mode-management:checked):is(:has(#m-headcount:valid):has(#q5:checked):not(:has(#q0:checked)):has(#m-delegate-replacement:checked):not(:has(#m-delegate-self:checked)):has(#m-effective:valid):has(#m-code:valid), :has(#m-headcount:valid):has(#q5:checked):not(:has(#q0:checked)):has(#m-delegate-self:checked), :has(#m-headcount:valid):has(#q0:checked)),
     body:has(#mode-legal:checked):is(:has(#l-applicant:checked):has(#l-signature:valid):has(#lq-schedule:checked):not(:has(#lq-none:checked)):has(#l-c3:checked):has(#l-c7:checked):has(#l-c9:checked):not(:has(#l-c5:checked, #l-c15:checked, #l-you:checked)):has(#l-exec-name:valid):has(#l-exec-party:valid):has(#l-exec-law:valid), :has(#l-applicant:checked):has(#l-signature:valid):has(#lq-none:checked), :has(#l-applicant:checked):has(#l-signature:valid):has(#lq-schedule:checked):not(:has(#lq-none:checked)):has(#l-c3:checked):has(#l-c7:checked):has(#l-c9:checked):has(#l-you:checked):not(:has(#l-c5:checked, #l-c15:checked))),
     body:has(#mode-intern:checked):is(:has(#i-title:valid):has(#i-machine:checked):has(#i-tag-title:checked):has(#i-tag-start:checked):not(:has(#i-tag-name:checked, #i-tag-salary:checked)):has(#i-notyet:checked):not(:has(#i-stopped:checked)):has(#i-out-title:valid):has(#i-out-coffee:valid), :has(#i-title:valid):has(#i-machine:checked):has(#i-tag-title:checked):has(#i-tag-start:checked):not(:has(#i-tag-name:checked, #i-tag-salary:checked)):has(#i-stopped:checked)),
-    body:has(#mode-hr:checked):is(:has(#h-label:valid):has(#h-longer:checked):has(#h-notify-emergency:checked):has(#h-notify-terms:checked):not(:has(#h-notify-family:checked, #h-notify-authorities:checked, #h-notify-applicant:checked, #h-notify-manager:checked)):has(#h-return:checked):not(:has(#h-conflict:checked)):has(#h-slip-file:valid):has(#h-slip-service:valid):has(#h-slip-emergency:valid):has(#h-slip-terms:valid):has(#h-slip-interview:valid), :has(#h-label:valid):has(#h-longer:checked):has(#h-notify-emergency:checked):has(#h-notify-terms:checked):not(:has(#h-notify-family:checked, #h-notify-authorities:checked, #h-notify-applicant:checked, #h-notify-manager:checked)):has(#h-conflict:checked)) { animation-play-state: paused; }
+    body:has(#mode-hr:checked):is(:has(#h-label:valid):has(#h-longer:checked):has(#h-notify-emergency:checked):not(:has(#h-notify-family:checked, #h-notify-authorities:checked, #h-notify-terms:checked, #h-notify-applicant:checked, #h-notify-manager:checked)):has(#h-return:checked):not(:has(#h-conflict:checked)):has(#h-slip-file:valid):has(#h-slip-service:valid):has(#h-slip-emergency:valid):has(#h-slip-code:valid):has(#h-slip-interview:valid), :has(#h-label:valid):has(#h-longer:checked):has(#h-notify-emergency:checked):not(:has(#h-notify-family:checked, #h-notify-authorities:checked, #h-notify-terms:checked, #h-notify-applicant:checked, #h-notify-manager:checked)):has(#h-conflict:checked)) { animation-play-state: paused; }
     .clock::before { counter-reset: clock-m var(--clock-m) clock-s var(--clock-s); content: counter(clock-m, decimal-leading-zero) ":" counter(clock-s, decimal-leading-zero); }
     .progress-clock { margin: 0; color: var(--muted); font: 700 .72rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .08em; }
     .finale-time { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
@@ -965,7 +967,7 @@
 </head>
 <body>
   <header class="shell masthead">
-    <p class="control-no">Control No. DEA-0-0-0020 · <a href="https://github.com/AreaNeofob/FormHell/issues">Complaints</a></p>
+    <p class="control-no">Control No. DEA-0-0-0021 · <a href="https://github.com/AreaNeofob/FormHell/issues">Complaints</a></p>
     <p class="eyebrow">Department of Existential Administration · Form 0-0</p>
     <h1>FORM<br>HELL</h1>
     <p class="tagline">There is no cancel button.</p>
@@ -977,7 +979,7 @@
       <label class="track-option"><input id="mode-standard" type="radio" name="mode" checked autocomplete="off"><strong>Standard escape</strong><small>For applicants who wish to leave.</small></label>
       <label class="track-option"><input id="mode-management" type="radio" name="mode" autocomplete="off"><strong>Management track</strong><small>For applicants who would rather run the form. Harder. No prerequisites; management has never had any.</small></label>
       <label class="track-option"><input id="mode-legal" type="radio" name="mode" autocomplete="off"><strong>Legal track</strong><small>For applicants who would like to read the contract first. Hard. Everything is in writing.</small></label>
-      <label class="track-option"><input id="mode-hr" type="radio" name="mode" autocomplete="off"><strong>HR track</strong><small>For applicants who would rather process someone else. Medium. Best after the Standard escape, whose answers it uses.</small></label>
+      <label class="track-option"><input id="mode-hr" type="radio" name="mode" autocomplete="off"><strong>HR track</strong><small>For applicants who would rather process someone else. Hard: everything is in the Handbook. Best after the Standard escape, whose answers it uses.</small></label>
     </fieldset>
     <a class="button button--standard" href="#compliance">Begin compliance</a>
     <a class="button button--management" href="#management">Begin management onboarding</a>
@@ -2099,8 +2101,8 @@
       <section id="hr-file" class="agreement personnel-file" aria-labelledby="hr-file-title">
         <div class="agreement-inner">
           <p class="system">Form 0-0/HR · Exit request received for review</p>
-          <h2 id="hr-file-title">Personnel file no. 4471</h2>
-          <p class="prompt">You have been assigned an applicant’s exit request. Their file is below. Process it according to the HR Policies quoted in each step.</p>
+          <h2 id="hr-file-title">Personnel file no. 0-0/4471</h2>
+          <p class="prompt">You have been assigned an applicant’s exit request. Their file is below. Process it according to the HR Handbook, which follows it.</p>
           <dl>
             <dt>Name</dt><dd>UNASSIGNED</dd>
             <dt>Start date</dt><dd>Before</dd>
@@ -2122,17 +2124,52 @@
         </div>
       </section>
 
+      <section id="hr-handbook" class="agreement personnel-file" aria-labelledby="hr-handbook-title">
+        <div class="agreement-inner">
+          <p class="system">Form 0-0/HR-H · Human Resources Handbook, current edition</p>
+          <h2 id="hr-handbook-title">The HR Handbook</h2>
+          <p class="prompt">Every step below is processed according to this Handbook. Amendments are collected in Section 9 and take precedence over the policies they amend.</p>
+          <details class="policy">
+            <summary>Section 1 — Files</summary>
+            <p>1.1 Every file is labelled.<br>1.2 A file is labelled with the applicant’s name. “UNASSIGNED”, “PENDING” and “N/A” are statuses, not names.<br>1.3 A file whose applicant has no name is labelled with its file number.</p>
+          </details>
+          <details class="policy">
+            <summary>Section 2 — Service</summary>
+            <p>2.1 Length of service is counted from the start date on file.<br>2.2 Where the start date is not a date, service is compared with the reviewer’s instead: an applicant who started Before has served longer than whoever reviews them.</p>
+          </details>
+          <details class="policy">
+            <summary>Section 3 — Notification</summary>
+            <p>3.1 On departure, notify the emergency contact on file.<br>3.2 Notify every party named in the applicant’s consent.<br>3.3 Never notify family: family is not a party to employment.<br>3.4 Never notify the applicant: they asked.<br>3.5 Notify the applicant’s line manager, unless the line manager is processing the request.<br>3.6 Authorities are informed by not being informed.</p>
+          </details>
+          <details class="policy">
+            <summary>Section 4 — Decisions</summary>
+            <p>4.1 HR does not approve or deny exit requests: both are decisions, and HR does not take decisions.<br>4.2 A request whose Exit Interview is unsigned is incomplete.<br>4.3 Incomplete requests are returned to the applicant’s line manager.<br>4.4 A reviewer who recognises the applicant must declare a conflict of interest.<br>4.5 Escalating and deferring are decisions. See 4.1.</p>
+          </details>
+          <details class="policy">
+            <summary>Section 5 — Return slips</summary>
+            <p>5.1 Every returned file carries a return slip stating the file label, the length of service, the party notified, the return code and the reason for return.<br>5.2 The return code is the file label written backwards, followed by the number of parties notified.</p>
+          </details>
+          <details class="policy">
+            <summary>Section 6 — Conduct</summary>
+            <p>6.1 Reviewers may not take breaks during a review. Reviews are breaks.<br>6.2 Policies are numbered for convenience. Convenience is not guaranteed.</p>
+          </details>
+          <details class="policy">
+            <summary>Section 9 — Amendments</summary>
+            <p>9.1 Amendments take precedence over the policies they amend, and over common sense.<br>1.3a Labels may not contain slashes. Write only what follows the last slash.<br>3.2a A party named in the consent who is the applicant counts as the applicant (see 3.4).<br>4.3a Where the line manager is the reviewer, incomplete requests are returned to the sender instead.</p>
+          </details>
+        </div>
+      </section>
+
       <section id="room-h1" class="room room--label" aria-labelledby="label-title">
         <fieldset>
           <legend>H1 · File label</legend>
           <p class="system">Label printer ready</p>
           <h2 id="label-title">Label the file.</h2>
-          <p class="prompt">Enter what goes on the label of personnel file 4471.</p>
-          <p class="policy"><strong>HR Policy 1.1.</strong> Files are labelled with the applicant’s name. “UNASSIGNED” is a status, not a name. A file whose applicant has no name is labelled with its file number, in digits only.</p>
+          <p class="prompt">Enter what goes on the file’s label, according to the Handbook.</p>
           <label for="h-label">File label</label>
           <input class="answer" id="h-label" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Type here" required pattern="4471">
           <div class="room-status" role="status">
-            <p class="feedback feedback--bad">That is not a label HR can use. See Policy 1.1.</p>
+            <p class="feedback feedback--bad">That is not a label HR can use. See Section 1, as amended.</p>
             <p class="feedback feedback--good">File labelled 4471. It looks lonelier as a number. <a class="continue" href="#room-h2">Proceed to the next step</a></p>
             <p class="stamp">Labelled</p>
           </div>
@@ -2144,8 +2181,7 @@
           <legend>H2 · Length of service</legend>
           <p class="system">Service calculator engaged</p>
           <h2 id="service-title">How long has the applicant served?</h2>
-          <p class="prompt">Submit the applicant’s length of service.</p>
-          <p class="policy"><strong>HR Policy 2.4.</strong> Length of service is counted from the start date on file. Where the start date is not a date, service is compared with the reviewer’s instead: an applicant who started Before has served longer than whoever reviews them.</p>
+          <p class="prompt">Submit the applicant’s length of service, according to the Handbook.</p>
           <p class="submissions-note">Submissions are final. Each answer is a separate submission and stays on file.</p>
           <div class="choice-set choice-set--single" role="group" aria-label="Applicant’s length of service">
             <label class="rejectable"><input id="h-zero" type="radio" name="service-zero" autocomplete="off"> 0 years</label>
@@ -2158,7 +2194,7 @@
           <div class="hint">
             <label class="hint-request"><input type="radio" name="hint-13" autocomplete="off"> Request assistance</label>
             <p class="hint-logged">Assistance request logged. This cannot be withdrawn.</p>
-            <p class="hint-text">The start date on file is “Before”, which is not a date. Policy 2.4 says what happens then: compare with the reviewer.</p>
+            <p class="hint-text">Section 2. Is the start date on file a date?</p>
           </div>
           <div class="room-status" role="status">
             <p class="feedback feedback--bad feedback--zero">Zero years would mean the applicant has not started. They started Before.</p>
@@ -2177,8 +2213,7 @@
           <legend>H3 · Notification</legend>
           <p class="system">Notification queue open</p>
           <h2 id="notify-title">Who must be told?</h2>
-          <p class="prompt">Tick everyone who must be notified of the applicant’s departure.</p>
-          <p class="policy"><strong>HR Policy 3.2.</strong> On departure, notify the emergency contact on file and every party named in the applicant’s consent. Never notify family: family is not a party to employment. Never notify the applicant: they asked. Authorities and managers are informed by not being informed.</p>
+          <p class="prompt">Tick everyone who must be notified of the applicant’s departure, according to the Handbook.</p>
           <div class="choice-set" role="group" aria-label="Notified of the applicant’s departure">
             <label><input id="h-notify-family" type="checkbox"> The applicant’s family</label>
             <label><input id="h-notify-emergency" type="checkbox"> The emergency</label>
@@ -2190,14 +2225,15 @@
           <div class="hint">
             <label class="hint-request"><input type="radio" name="hint-14" autocomplete="off"> Request assistance</label>
             <p class="hint-logged">Assistance request logged. This cannot be withdrawn.</p>
-            <p class="hint-text">The emergency contact is on the file: the emergency. The consent on file names one party: the terms. Nobody else.</p>
+            <p class="hint-text">Section 3, then Section 9. Check who each party really is, using the file.</p>
           </div>
           <div class="room-status" role="status">
             <p class="feedback feedback--bad feedback--family">Family is not a party to employment. They have been notified of that instead.</p>
             <p class="feedback feedback--bad feedback--authorities">Local authorities are informed by not being informed. You have spoiled that.</p>
+            <p class="feedback feedback--bad feedback--terms">The terms are the applicant: see the consent on file. The applicant is not notified.</p>
             <p class="feedback feedback--bad feedback--applicant">The applicant asked not to be notified. That was a notification too.</p>
             <p class="feedback feedback--bad feedback--manager">The applicant’s line manager is the reviewer. You have notified yourself.</p>
-            <p class="feedback feedback--good">Notifications sent. The emergency already knew. The terms have been informed of themselves. <a class="continue" href="#room-h4">Proceed to the next step</a></p>
+            <p class="feedback feedback--good">Notification sent to the emergency, which already knew. Nobody else needed telling. <a class="continue" href="#room-h4">Proceed to the next step</a></p>
             <p class="stamp">Notified</p>
           </div>
         </fieldset>
@@ -2208,8 +2244,8 @@
           <legend>H4 · Decision</legend>
           <p class="system">Decision tray awaiting input</p>
           <h2 id="decision-title">What happens to the request?</h2>
-          <p class="prompt">Submit your decision on the exit request.</p>
-          <div class="policy"><strong>HR Policy 4.1.</strong> HR does not approve or deny exit requests: both are decisions, and HR does not take decisions. A request whose Exit Interview is unsigned is incomplete. Incomplete requests are returned to the sender.<br><strong>HR Policy 4.3.</strong> A reviewer who recognises the applicant must declare a conflict of interest.
+          <p class="prompt">Submit your decision on the exit request, according to the Handbook.</p>
+          <div class="policy"><strong>In your tray:</strong> the exit request, and something else.
             <details class="violation">
               <summary>Sealed envelope, addressed to the reviewer. Do not open.</summary>
               <p>It contains a copy of personnel file 4471. The photograph is attached. It is of you.</p>
@@ -2221,14 +2257,16 @@
           <div class="choice-set choice-set--single" role="group" aria-label="Decision on the exit request">
             <label class="rejectable"><input id="h-approve" type="radio" name="decision-approve" autocomplete="off"> Approve</label>
             <label class="rejectable"><input id="h-deny" type="radio" name="decision-deny" autocomplete="off"> Deny</label>
+            <label class="rejectable"><input id="h-linemanager" type="radio" name="decision-linemanager" autocomplete="off"> Return to the line manager</label>
             <label><input id="h-return" type="radio" name="decision-return" autocomplete="off"> Return to sender</label>
             <label><input id="h-conflict" type="checkbox" autocomplete="off"> Declare a conflict of interest</label>
             <label class="rejectable"><input id="h-escalate" type="radio" name="decision-escalate" autocomplete="off"> Escalate to management</label>
             <label class="rejectable"><input id="h-defer" type="radio" name="decision-defer" autocomplete="off"> Defer to Q5</label>
           </div>
           <div class="room-status" role="status">
-            <p class="feedback feedback--bad feedback--approve">Rejected and filed. Approval is a decision, and HR does not take decisions. See Policy 4.1.</p>
-            <p class="feedback feedback--bad feedback--deny">Rejected and filed. Denial is also a decision. See Policy 4.1.</p>
+            <p class="feedback feedback--bad feedback--approve">Rejected and filed. Approval is a decision, and HR does not take decisions.</p>
+            <p class="feedback feedback--bad feedback--linemanager">The applicant’s line manager is the reviewer. You have returned the file to yourself. See Section 9.</p>
+            <p class="feedback feedback--bad feedback--deny">Rejected and filed. Denial is also a decision.</p>
             <p class="feedback feedback--bad feedback--escalate">Management has de-escalated the request back to you.</p>
             <p class="feedback feedback--bad feedback--defer">Q5 is fully booked. Management saw to that.</p>
             <p class="feedback feedback--good">Request returned to sender, incomplete. It has left your desk. <a class="continue" href="#room-h5">Proceed to the next step</a></p>
@@ -2248,14 +2286,14 @@
           <div class="split">
             <label for="h-slip-file">File label<input id="h-slip-file" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" required pattern="4471" placeholder="________"></label>
             <label for="h-slip-service">Length of service<input id="h-slip-service" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" required pattern="[Ll][Oo][Nn][Gg][Ee][Rr] [Tt][Hh][Aa][Nn] [Yy][Oo][Uu]" placeholder="________"></label>
-            <label for="h-slip-emergency">Emergency contact notified<input id="h-slip-emergency" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" required pattern="([Tt][Hh][Ee] )?[Ee][Mm][Ee][Rr][Gg][Ee][Nn][Cc][Yy]" placeholder="________"></label>
-            <label for="h-slip-terms">Party to the consent notified<input id="h-slip-terms" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" required pattern="([Tt][Hh][Ee] )?[Tt][Ee][Rr][Mm][Ss]" placeholder="________"></label>
+            <label for="h-slip-emergency">Party notified<input id="h-slip-emergency" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" required pattern="([Tt][Hh][Ee] )?[Ee][Mm][Ee][Rr][Gg][Ee][Nn][Cc][Yy]" placeholder="________"></label>
+            <label for="h-slip-code">Return code<input id="h-slip-code" type="text" inputmode="numeric" autocapitalize="off" autocorrect="off" spellcheck="false" required pattern="1744[\- ]?1" placeholder="________"></label>
             <label for="h-slip-interview">Reason for return: Exit Interview<input id="h-slip-interview" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" required pattern="[Uu][Nn][Ss][Ii][Gg][Nn][Ee][Dd]" placeholder="________"></label>
           </div>
           <div class="hint">
             <label class="hint-request"><input type="radio" name="hint-15" autocomplete="off"> Request assistance</label>
             <p class="hint-logged">Assistance request logged. This cannot be withdrawn.</p>
-            <p class="hint-text">Every line repeats something already on the page: the label (H1), the length of service (H2), the two parties you notified (H3), and the Exit Interview’s status in the personnel file.</p>
+            <p class="hint-text">Policy 5.2 builds the return code from two earlier answers.</p>
           </div>
           <div class="room-status" role="status">
             <p class="feedback feedback--bad">The return slip does not match the file.</p>
