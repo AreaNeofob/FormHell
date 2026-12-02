@@ -28,7 +28,7 @@ test('alternative answers show a red stamp, not a wrong-answer message', async (
 
 test('Q0 is an alternative, not a wrong quarter', async ({ page }) => {
   await reach(page, 'neverhappened');
-  await expect(page.locator('.room--budget .feedback--bad')).toBeHidden();
+  await expect(page.locator('.room--budget .feedback--bad:visible')).toHaveCount(0);
   await expect(page.locator('.room--budget .stamp--secret')).toBeVisible();
   await expect(page.locator('.room--delegation')).toBeHidden();
 });

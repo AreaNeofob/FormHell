@@ -233,6 +233,48 @@
       transform: rotate(-3deg);
     }
     /* Wrong-answer messages for choice rooms */
+    /* Each wrong option has its own reply (the "easter eggs"); several can show at once, as rejections stay on file. */
+    .room--budget:not(:has(#q5:checked, #q0:checked)):has(#q1:checked) .feedback--q1,
+    .room--budget:not(:has(#q5:checked, #q0:checked)):has(#q2:checked) .feedback--q2,
+    .room--budget:not(:has(#q5:checked, #q0:checked)):has(#q3:checked) .feedback--q3,
+    .room--budget:not(:has(#q5:checked, #q0:checked)):has(#q4:checked) .feedback--q4,
+    .room--delegation:not(:has(#m-delegate-replacement:checked, #m-delegate-self:checked)):has(#m-delegate-hr:checked) .feedback--hr,
+    .room--delegation:not(:has(#m-delegate-replacement:checked, #m-delegate-self:checked)):has(#m-delegate-legal:checked) .feedback--legal,
+    .room--delegation:not(:has(#m-delegate-replacement:checked, #m-delegate-self:checked)):has(#m-delegate-manager:checked) .feedback--manager,
+    .room--delegation:not(:has(#m-delegate-replacement:checked, #m-delegate-self:checked)):has(#m-delegate-previous:checked) .feedback--previous,
+    .room--law:not(:has(#lq-schedule:checked)):not(:has(#lq-none:checked)):has(#lq-form:checked) .feedback--form,
+    .room--law:not(:has(#lq-schedule:checked)):not(:has(#lq-none:checked)):has(#lq-sweden:checked) .feedback--sweden,
+    .room--law:not(:has(#lq-schedule:checked)):not(:has(#lq-none:checked)):has(#lq-department:checked) .feedback--department,
+    .room--law:not(:has(#lq-schedule:checked)):not(:has(#lq-none:checked)):has(#lq-international:checked) .feedback--international,
+    .room--coffee:not(:has(#i-machine:checked)):has(#i-manager:checked) .feedback--manager,
+    .room--coffee:not(:has(#i-machine:checked)):has(#i-newest:checked) .feedback--newest,
+    .room--coffee:not(:has(#i-machine:checked)):has(#i-self:checked) .feedback--self,
+    .room--coffee:not(:has(#i-machine:checked)):has(#i-interns:checked) .feedback--interns,
+    .room--coffee:not(:has(#i-machine:checked)):has(#i-hr:checked) .feedback--hr,
+    .room--probation:not(:has(#i-notyet:checked, #i-stopped:checked)):has(#i-yes:checked) .feedback--yes,
+    .room--probation:not(:has(#i-notyet:checked, #i-stopped:checked)):has(#i-dayone:checked) .feedback--dayone,
+    .room--probation:not(:has(#i-notyet:checked, #i-stopped:checked)):has(#i-never:checked) .feedback--never,
+    .room--service:not(:has(#h-longer:checked)):has(#h-zero:checked) .feedback--zero,
+    .room--service:not(:has(#h-longer:checked)):has(#h-thirty:checked) .feedback--thirty,
+    .room--service:not(:has(#h-longer:checked)):has(#h-since:checked) .feedback--since,
+    .room--service:not(:has(#h-longer:checked)):has(#h-same:checked) .feedback--same,
+    .room--service:not(:has(#h-longer:checked)):has(#h-na:checked) .feedback--na,
+    .room--decision:not(:has(#h-return:checked, #h-conflict:checked)):has(#h-approve:checked) .feedback--approve,
+    .room--decision:not(:has(#h-return:checked, #h-conflict:checked)):has(#h-deny:checked) .feedback--deny,
+    .room--decision:not(:has(#h-return:checked, #h-conflict:checked)):has(#h-escalate:checked) .feedback--escalate,
+    .room--decision:not(:has(#h-return:checked, #h-conflict:checked)):has(#h-defer:checked) .feedback--defer,
+    .room--consent:has(#read:checked) .feedback--read,
+    .room--consent:has(#understand:checked) .feedback--understand,
+    .room--consent:has(#agree:checked) .feedback--agree,
+    .room--consent:has(#waive:checked) .feedback--waive,
+    .room--survival:has(#l-c5:checked) .feedback--c5,
+    .room--survival:has(#l-c15:checked) .feedback--c15,
+    .room--nametag:has(#i-tag-name:checked) .feedback--name,
+    .room--nametag:has(#i-tag-salary:checked) .feedback--salary,
+    .room--notify:has(#h-notify-family:checked) .feedback--family,
+    .room--notify:has(#h-notify-authorities:checked) .feedback--authorities,
+    .room--notify:has(#h-notify-applicant:checked) .feedback--applicant,
+    .room--notify:has(#h-notify-manager:checked) .feedback--manager { display: block; animation: alarm .18s linear; }
     .room--temporal:not(:has(#temporal-before:checked, #temporal-immediately:checked)):has(#temporal-birth:checked) .feedback--birth,
     .room--temporal:not(:has(#temporal-before:checked, #temporal-immediately:checked)):has(#temporal-fiscal:checked) .feedback--fiscal,
     .room--temporal:not(:has(#temporal-before:checked, #temporal-immediately:checked)):has(#temporal-tomorrow:checked) .feedback--tomorrow,
@@ -240,7 +282,6 @@
     .room--emergency:not(:has(#contact-emergency:checked, #contact-myself:checked)):has(#contact-authorities:checked) .feedback--authorities,
     .room--emergency:not(:has(#contact-emergency:checked, #contact-myself:checked)):has(#contact-manager:checked) .feedback--manager,
     .room--emergency:not(:has(#contact-emergency:checked, #contact-myself:checked)):has(#contact-hr:checked) .feedback--hr,
-    .room--consent:has(#read:checked, #understand:checked, #agree:checked, #waive:checked):not(:has(#read:checked):has(#understand:checked):has(#agree:checked):has(#terms:checked):has(#waive:checked):has(#nonbinding:checked)) .feedback--bad,
     .room--exit:has(input:invalid:not(:placeholder-shown)) .feedback--bad,
     .room--code:has(.answer:invalid:not(:placeholder-shown)) .feedback--bad { display: block; animation: alarm .18s linear; }
 
@@ -440,8 +481,6 @@
     /* Management track: room-local feedback here; gates use the MGT_ conditions from src/conditions.js. */
     .room--headcount:has(.answer:invalid:not(:placeholder-shown)) .feedback--bad,
     .room--effective:has(.answer:invalid:not(:placeholder-shown)) .feedback--bad { display: block; animation: alarm .18s linear; }
-    .room--budget:not(:has(#q5:checked, #q0:checked)):has(.rejectable input:checked) .feedback--bad,
-    .room--delegation:not(:has(#m-delegate-replacement:checked, #m-delegate-self:checked)):has(.rejectable input:checked) .feedback--bad { display: block; animation: alarm .18s linear; }
 
     .room--headcount:has(#m-headcount:valid) .feedback--good,
     .room--budget:has(#q5:checked):not(:has(#q0:checked)) .feedback--good,
@@ -515,9 +554,7 @@
     .room--definitions:not(:has(#l-applicant:checked)):has(#l-signsfirst:checked) .feedback--signsfirst,
     .room--definitions:not(:has(#l-applicant:checked)):has(#l-schedules:checked) .feedback--schedules,
     .room--signature:has(.answer:invalid:not(:placeholder-shown)) .feedback--bad,
-    .room--law:has(.rejectable input:checked):not(:has(#lq-schedule:checked)):not(:has(#lq-none:checked)) .feedback--bad,
-    .room--survival:has(#l-c5:checked, #l-c15:checked) .feedback--bad,
-    .room--survival:has(#l-you:checked):not(:has(#l-c3:checked):has(#l-c7:checked):has(#l-c9:checked)) .feedback--bad,
+    .room--survival:has(#l-you:checked):not(:has(#l-c3:checked):has(#l-c7:checked):has(#l-c9:checked)) .feedback--you,
     .room--execution:has(input:invalid:not(:placeholder-shown)) .feedback--bad { display: block; animation: alarm .18s linear; }
     .room--definitions:has(#l-company:checked) fieldset { animation: jitter-1 .42s ease-out; }
     .room--definitions:has(#l-both:checked) fieldset { animation: jitter-2 .42s ease-out; }
@@ -568,9 +605,6 @@
     .orientation { margin: .4rem 0 1rem; border: 1px dashed #3f8f8a; padding: .6rem .8rem; color: #1d4744; background: #e3f1ef; font-size: .92rem; }
     #i-title { width: min(100%, 16rem); }
     .room--orientation:has(.answer:invalid:not(:placeholder-shown)) .feedback--bad,
-    .room--coffee:not(:has(#i-machine:checked)):has(.rejectable input:checked) .feedback--bad,
-    .room--nametag:has(#i-tag-name:checked, #i-tag-salary:checked) .feedback--bad,
-    .room--probation:not(:has(#i-notyet:checked, #i-stopped:checked)):has(.rejectable input:checked) .feedback--bad,
     .room--signout:has(input:invalid:not(:placeholder-shown)) .feedback--bad { display: block; animation: alarm .18s linear; }
     .room--coffee:has(.rejectable input:checked) fieldset,
     .room--nametag:has(#i-tag-name:checked, #i-tag-salary:checked) fieldset,
@@ -617,9 +651,6 @@
     .personnel-file dd { margin: 0; font-weight: 700; }
     #h-label { width: min(100%, 12rem); }
     .room--label:has(#h-label:invalid:not(:placeholder-shown)) .feedback--bad,
-    .room--service:not(:has(#h-longer:checked)):has(.rejectable input:checked) .feedback--bad,
-    .room--notify:has(#h-notify-family:checked, #h-notify-authorities:checked, #h-notify-applicant:checked, #h-notify-manager:checked) .feedback--bad,
-    .room--decision:not(:has(#h-return:checked, #h-conflict:checked)):has(.rejectable input:checked) .feedback--bad,
     .room--slip:has(input:invalid:not(:placeholder-shown)) .feedback--bad { display: block; animation: alarm .18s linear; }
     .room--service:has(.rejectable input:checked) fieldset,
     .room--notify:has(#h-notify-family:checked, #h-notify-authorities:checked, #h-notify-applicant:checked, #h-notify-manager:checked) fieldset,
@@ -934,7 +965,7 @@
 </head>
 <body>
   <header class="shell masthead">
-    <p class="control-no">Control No. DEA-0-0-0019 · <a href="https://github.com/AreaNeofob/FormHell/issues">Complaints</a></p>
+    <p class="control-no">Control No. DEA-0-0-0020 · <a href="https://github.com/AreaNeofob/FormHell/issues">Complaints</a></p>
     <p class="eyebrow">Department of Existential Administration · Form 0-0</p>
     <h1>FORM<br>HELL</h1>
     <p class="tagline">There is no cancel button.</p>
@@ -1109,7 +1140,10 @@
             <p class="hint-text">Only statements that a document could truthfully make about itself are true. Exactly two qualify.</p>
           </div>
           <div class="room-status" role="status">
-            <p class="feedback feedback--bad">Over-consent detected. Some of these statements can only be made by a person, and the company does not recognize those.</p>
+            <p class="feedback feedback--bad feedback--read">You have not read the terms. Nobody has. Claiming otherwise is over-consent.</p>
+            <p class="feedback feedback--bad feedback--understand">Nobody understands the terms, including Legal. Claiming to is over-consent.</p>
+            <p class="feedback feedback--bad feedback--agree">Agreement requires a person, and the company does not recognise those.</p>
+            <p class="feedback feedback--bad feedback--waive">Only a person can waive the right to be one. The company does not recognise those.</p>
             <p class="feedback feedback--good">Consent has been extracted. Thank you for volunteering it. <a class="continue" href="#room-5">Proceed to the next section</a></p>
             <p class="feedback feedback--secret">All statements confirmed. The terms have read, understood and agreed to themselves. <a class="continue" href="#assumed">Proceed to your disposition</a></p>
             <p class="stamp">Personhood archived</p>
@@ -1342,7 +1376,10 @@
             <p class="hint-text">Every quarter that has a number you recognise is already spent. Count onward.</p>
           </div>
           <div class="room-status" role="status">
-            <p class="feedback feedback--bad">That quarter is fully allocated. Your departure has been deferred indefinitely.</p>
+            <p class="feedback feedback--bad feedback--q1">Q1 was allocated in Q4 of last year. You are late.</p>
+            <p class="feedback feedback--bad feedback--q2">Q2 is reserved for reorganising Q1.</p>
+            <p class="feedback feedback--bad feedback--q3">Q3 is when Finance is on holiday. Nothing leaves in Q3.</p>
+            <p class="feedback feedback--bad feedback--q4">Q4 is for spending what is left. You are not what is left. Yet.</p>
             <p class="feedback feedback--secret">Departure budgeted in Q0. It has been retroactively prevented. <a class="continue" href="#neverhappened">Proceed to your disposition</a></p>
             <p class="feedback feedback--good">Departure budgeted for Q5. Finance thanks you for your patience in advance. <a class="continue" href="#room-m3">Proceed to the next section</a></p>
             <p class="stamp">Funds encumbered</p>
@@ -1371,7 +1408,10 @@
             <label class="rejectable"><input id="m-delegate-previous" type="radio" name="delegate-previous" autocomplete="off"> The previous applicant</label>
           </div>
           <div class="room-status" role="status">
-            <p class="feedback feedback--bad">Delegation upward detected. Upward delegation is called “asking for help” and is not supported.</p>
+            <p class="feedback feedback--bad feedback--hr">Human Resources has delegated your departure back to you, with a note.</p>
+            <p class="feedback feedback--bad feedback--legal">Legal will need the delegation in writing. And the writing in writing.</p>
+            <p class="feedback feedback--bad feedback--manager">Delegation upward detected. Upward delegation is called “asking for help” and is not supported.</p>
+            <p class="feedback feedback--bad feedback--previous">The previous applicant has not left either. They send their regards.</p>
             <p class="feedback feedback--good">Delegated. Your replacement has accepted the task of removing you. <a class="continue" href="#room-m4">Proceed to the next section</a></p>
             <p class="feedback feedback--secret">Delegation accepted. You have been assigned to yourself. <a class="continue" href="#selfmanaged">Proceed to your disposition</a></p>
             <p class="stamp">Responsibility transferred</p>
@@ -1646,7 +1686,10 @@
             <p class="hint-text">Check whether clause 11 still says what it says.</p>
           </div>
           <div class="room-status" role="status">
-            <p class="feedback feedback--bad">Jurisdiction declined and filed. That place has never heard of you.</p>
+            <p class="feedback feedback--bad feedback--form">This form has no laws, only policies. Policies are worse.</p>
+            <p class="feedback feedback--bad feedback--sweden">Sweden has reviewed your case and would prefer not to be involved.</p>
+            <p class="feedback feedback--bad feedback--department">The Department is not governed by its laws. It governs with them.</p>
+            <p class="feedback feedback--bad feedback--international">International law applies between states. You are a state of mind.</p>
             <p class="feedback feedback--good">Governing law confirmed. Schedule A has very few laws, all of them about you. <a class="continue" href="#room-l4">Proceed to the next section</a></p>
             <p class="feedback feedback--secret">No law applies. Clause 12 has assumed jurisdiction. <a class="continue" href="#selfgoverning">Proceed to your disposition</a></p>
             <p class="stamp">Jurisdiction established</p>
@@ -1677,7 +1720,9 @@
             <label><input id="l-you" type="checkbox"> You</label>
           </div>
           <div class="room-status" role="status">
-            <p class="feedback feedback--bad">Survival claim rejected. Only clauses survive, and only some of them.</p>
+            <p class="feedback feedback--bad feedback--you">Survival claim rejected. Only clauses survive, and only some of them.</p>
+            <p class="feedback feedback--bad feedback--c5">Non-disparagement does not survive. The Company has said some things about you too.</p>
+            <p class="feedback feedback--bad feedback--c15">The survival clause does not survive. It only explains who does.</p>
             <p class="feedback feedback--good">Survival confirmed. Clauses 3, 7 and 9 will see you out, and you will repay your onboarding costs on the way. <a class="continue" href="#room-l5">Proceed to the next section</a></p>
             <p class="feedback feedback--secret">Survival confirmed for all, including you. Only clauses survive termination. Adjusting your classification. <a class="continue" href="#clauseten">Proceed to your disposition</a></p>
             <p class="stamp">Survival noted</p>
@@ -1878,7 +1923,11 @@
             <p class="hint-text">Seniority means who has been here longest. Section 4 names them, and it isn’t a person.</p>
           </div>
           <div class="room-status" role="status">
-            <p class="feedback feedback--bad">Rejected and filed. Seniority is not a matter of opinion.</p>
+            <p class="feedback feedback--bad feedback--manager">Your manager takes their coffee after the meeting about coffee.</p>
+            <p class="feedback feedback--bad feedback--newest">The newest employee is you. Nice try.</p>
+            <p class="feedback feedback--bad feedback--self">Interns do not drink coffee. They fetch it.</p>
+            <p class="feedback feedback--bad feedback--interns">The other interns are fetching coffee for each other. It has been going on for years.</p>
+            <p class="feedback feedback--bad feedback--hr">Human Resources drinks tea. This has been noted on your file.</p>
             <p class="feedback feedback--good">Correct. The coffee machine has been served. It did not say thank you. <a class="continue" href="#room-i3">Proceed to the next section</a></p>
             <p class="stamp">Served</p>
           </div>
@@ -1907,7 +1956,8 @@
             <label><input id="i-tag-salary" type="checkbox"> Your salary</label>
           </div>
           <div class="room-status" role="status">
-            <p class="feedback feedback--bad">Name tags are not for that. Section 7 lists what they are for.</p>
+            <p class="feedback feedback--bad feedback--name">Name tags are not for names. Section 7 lists what they are for.</p>
+            <p class="feedback feedback--bad feedback--salary">Salaries are confidential, especially on your chest.</p>
             <p class="feedback feedback--good">Name tag printed. It says INTERN and a date. That is enough. <a class="continue" href="#room-i4">Proceed to the next section</a></p>
             <p class="stamp">Badged</p>
           </div>
@@ -1931,7 +1981,9 @@
             <label class="rejectable"><input id="i-never" type="radio" name="probation-never" autocomplete="off"> It never started</label>
           </div>
           <div class="room-status" role="status">
-            <p class="feedback feedback--bad">Rejected and filed. Asking makes it longer.</p>
+            <p class="feedback feedback--bad feedback--yes">Rejected and filed. Asking makes it longer.</p>
+            <p class="feedback feedback--bad feedback--dayone">Day one is still in progress, for record-keeping purposes.</p>
+            <p class="feedback feedback--bad feedback--never">It started. You were not told. That is part of it.</p>
             <p class="feedback feedback--good">Noted. Probation continues. You are doing well, for an intern. <a class="continue" href="#room-i5">Proceed to the next section</a></p>
             <p class="feedback feedback--secret">You stopped asking. Probation has therefore ended. <a class="continue" href="#hired">Proceed to your disposition</a></p>
             <p class="stamp">Still on probation</p>
@@ -2109,7 +2161,11 @@
             <p class="hint-text">The start date on file is “Before”, which is not a date. Policy 2.4 says what happens then: compare with the reviewer.</p>
           </div>
           <div class="room-status" role="status">
-            <p class="feedback feedback--bad">Rejected and filed. Service is measured, not estimated. See Policy 2.4.</p>
+            <p class="feedback feedback--bad feedback--zero">Zero years would mean the applicant has not started. They started Before.</p>
+            <p class="feedback feedback--bad feedback--thirty">Thirty years is the applicant’s age. Their service is older.</p>
+            <p class="feedback feedback--bad feedback--since">That is the applicant’s date of birth. Service began before that.</p>
+            <p class="feedback feedback--bad feedback--same">Nobody has served exactly as long as you. Not even you.</p>
+            <p class="feedback feedback--bad feedback--na">Everything is applicable. That is what HR is for.</p>
             <p class="feedback feedback--good">Service recorded as longer than yours. The applicant outranks you. Proceed anyway. <a class="continue" href="#room-h3">Proceed to the next step</a></p>
             <p class="stamp">Senior to reviewer</p>
           </div>
@@ -2137,7 +2193,10 @@
             <p class="hint-text">The emergency contact is on the file: the emergency. The consent on file names one party: the terms. Nobody else.</p>
           </div>
           <div class="room-status" role="status">
-            <p class="feedback feedback--bad">Over-notification detected. Policy 3.2 lists who is told.</p>
+            <p class="feedback feedback--bad feedback--family">Family is not a party to employment. They have been notified of that instead.</p>
+            <p class="feedback feedback--bad feedback--authorities">Local authorities are informed by not being informed. You have spoiled that.</p>
+            <p class="feedback feedback--bad feedback--applicant">The applicant asked not to be notified. That was a notification too.</p>
+            <p class="feedback feedback--bad feedback--manager">The applicant’s line manager is the reviewer. You have notified yourself.</p>
             <p class="feedback feedback--good">Notifications sent. The emergency already knew. The terms have been informed of themselves. <a class="continue" href="#room-h4">Proceed to the next step</a></p>
             <p class="stamp">Notified</p>
           </div>
@@ -2168,7 +2227,10 @@
             <label class="rejectable"><input id="h-defer" type="radio" name="decision-defer" autocomplete="off"> Defer to Q5</label>
           </div>
           <div class="room-status" role="status">
-            <p class="feedback feedback--bad">Rejected and filed. That was a decision. See Policy 4.1.</p>
+            <p class="feedback feedback--bad feedback--approve">Rejected and filed. Approval is a decision, and HR does not take decisions. See Policy 4.1.</p>
+            <p class="feedback feedback--bad feedback--deny">Rejected and filed. Denial is also a decision. See Policy 4.1.</p>
+            <p class="feedback feedback--bad feedback--escalate">Management has de-escalated the request back to you.</p>
+            <p class="feedback feedback--bad feedback--defer">Q5 is fully booked. Management saw to that.</p>
             <p class="feedback feedback--good">Request returned to sender, incomplete. It has left your desk. <a class="continue" href="#room-h5">Proceed to the next step</a></p>
             <p class="feedback feedback--secret">Conflict of interest declared. You recognised the applicant. <a class="continue" href="#conflict">Proceed to your disposition</a></p>
             <p class="stamp">Returned</p>

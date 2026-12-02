@@ -27,7 +27,7 @@ test('every room has an orientation note explaining a mechanic', async ({ page }
 
 test('I1 accepts only the title from the Handbook', async ({ page }) => {
   await page.fill('#i-title', 'Jonas');
-  await expect(page.locator('#room-i1 .feedback--bad')).toBeVisible();
+  await expect(page.locator('#room-i1 .feedback--bad:visible')).not.toHaveCount(0);
   await expect(page.locator('#room-i2')).toBeHidden();
   await page.fill('#i-title', 'INTERN');
   await expect(page.locator('#room-i2')).toBeVisible();
@@ -36,7 +36,7 @@ test('I1 accepts only the title from the Handbook', async ({ page }) => {
 test('I3 wants exactly title and start date', async ({ page }) => {
   await int.i1(page); await int.i2(page);
   await page.check('#i-tag-name');
-  await expect(page.locator('#room-i3 .feedback--bad')).toBeVisible();
+  await expect(page.locator('#room-i3 .feedback--bad:visible')).not.toHaveCount(0);
   await int.i3(page);
   await expect(page.locator('#room-i4')).toBeHidden();
   await page.uncheck('#i-tag-name');
@@ -49,7 +49,7 @@ test('I5 accepts the earlier answers', async ({ page }) => {
   for (const s of [int.i1, int.i2, int.i3, int.i4]) await s(page);
   await page.fill('#i-out-title', 'intern');
   await page.fill('#i-out-coffee', 'my manager');
-  await expect(page.locator('#room-i5 .feedback--bad')).toBeVisible();
+  await expect(page.locator('#room-i5 .feedback--bad:visible')).not.toHaveCount(0);
   await page.fill('#i-out-coffee', 'Coffee machine');
   await expect(page.locator('#oriented')).toBeVisible();
 });

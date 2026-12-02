@@ -40,7 +40,7 @@ test('L2: only the amended name is accepted', async ({ page }) => {
   await leg.l1(page);
   for (const v of ['the applicant', 'Jonas', 'undersigned']) {
     await page.fill('#l-signature', v);
-    await expect(page.locator('#room-l2 .feedback--bad')).toBeVisible();
+    await expect(page.locator('#room-l2 .feedback--bad:visible')).not.toHaveCount(0);
     await expect(page.locator('#room-l3')).toBeHidden();
   }
   await page.fill('#l-signature', 'THE UNDERSIGNED');
@@ -51,7 +51,7 @@ test('L3: "this form" and other jurisdictions are wrong', async ({ page }) => {
   await leg.l1(page); await leg.l2(page);
   for (const v of ['form', 'sweden', 'department', 'international']) {
     await page.check(`#lq-${v}`);
-    await expect(page.locator('#room-l3 .feedback--bad')).toBeVisible();
+    await expect(page.locator('#room-l3 .feedback--bad:visible')).not.toHaveCount(0);
     await expect(page.locator('#room-l4')).toBeHidden();
   }
 });
@@ -61,13 +61,13 @@ test('L4: clause 5 no longer survives, clause 15 never did, "You" needs the righ
   for (const id of ['l-c3', 'l-c5', 'l-c9']) await page.check(`#${id}`);
   await expect(page.locator('#room-l5')).toBeHidden();
   await page.check('#l-you');
-  await expect(page.locator('#room-l4 .feedback--bad')).toBeVisible();
+  await expect(page.locator('#room-l4 .feedback--bad:visible')).not.toHaveCount(0);
   await expect(page.locator('#clauseten')).toBeHidden();
   await page.uncheck('#l-you'); await page.uncheck('#l-c5');
   await page.check('#l-c7');
   await expect(page.locator('#room-l5')).toBeVisible();
   await page.check('#l-c15');
-  await expect(page.locator('#room-l4 .feedback--bad')).toBeVisible();
+  await expect(page.locator('#room-l4 .feedback--bad:visible')).not.toHaveCount(0);
   await expect(page.locator('#room-l5')).toBeHidden();
 });
 
@@ -77,7 +77,7 @@ test('L5: the execution block uses the amended answers', async ({ page }) => {
   await page.fill('#l-exec-name', 'the applicant');
   await page.fill('#l-exec-party', 'the company');
   await page.fill('#l-exec-law', 'this form');
-  await expect(page.locator('#room-l5 .feedback--bad')).toBeVisible();
+  await expect(page.locator('#room-l5 .feedback--bad:visible')).not.toHaveCount(0);
   await expect(page.locator('#executed')).toBeHidden();
   await page.fill('#l-exec-name', 'the undersigned');
   await page.fill('#l-exec-party', 'the applicant');
@@ -120,10 +120,10 @@ test.describe('rejected submissions', () => {
     await page.check('#l-nobody');
     await leg.l1(page); await leg.l2(page);
     await page.check('#lq-form');
-    await expect(page.locator('#room-l3 .feedback--bad')).toBeVisible();
+    await expect(page.locator('#room-l3 .feedback--bad:visible')).not.toHaveCount(0);
     expect(await rejected(page)).toBe(3);
     await leg.l3(page);
-    await expect(page.locator('#room-l3 .feedback--bad')).toBeHidden();
+    await expect(page.locator('#room-l3 .feedback--bad:visible')).toHaveCount(0);
     await leg.l4(page); await leg.l5(page);
     await expect(page.locator('#executed .rank--adequate')).toBeVisible();
     await expect(page.locator('#executed .rank--exemplary')).toBeHidden();

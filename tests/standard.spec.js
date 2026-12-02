@@ -44,7 +44,7 @@ test('Room 3 wrong answers', async ({ page }) => {
   await std.r1(page); await std.r2(page);
   for (const [id, cls] of [['contact-family', 'family'], ['contact-authorities', 'authorities']]) {
     await page.check(`#${id}`);
-    await expect(page.locator(`.feedback--${cls}`)).toBeVisible();
+    await expect(page.locator(`.room--emergency .feedback--${cls}`)).toBeVisible();
     await expect(page.locator('.room--consent')).toBeHidden();
   }
 });
@@ -52,19 +52,19 @@ test('Room 3 wrong answers', async ({ page }) => {
 test('Room 4 rejects over-consent', async ({ page }) => {
   await std.r1(page); await std.r2(page); await std.r3(page);
   await page.check('#terms'); await page.check('#nonbinding'); await page.check('#read');
-  await expect(page.locator('.room--consent .feedback--bad')).toBeVisible();
+  await expect(page.locator('.room--consent .feedback--bad:visible')).not.toHaveCount(0);
   await expect(page.locator('.room--exit')).toBeHidden();
   await page.uncheck('#read');
-  await expect(page.locator('.room--consent .feedback--bad')).toBeHidden();
+  await expect(page.locator('.room--consent .feedback--bad:visible')).toHaveCount(0);
   await expect(page.locator('.room--exit')).toBeVisible();
 });
 
 test('Room 5 rejects a wrong statement', async ({ page }) => {
   await std.r1(page); await std.r2(page); await std.r3(page); await std.r4(page);
   await page.fill('#final-name', 'Jonas');
-  await expect(page.locator('.room--exit .feedback--bad')).toBeVisible();
+  await expect(page.locator('.room--exit .feedback--bad:visible')).not.toHaveCount(0);
   await std.r5(page);
-  await expect(page.locator('.room--exit .feedback--bad')).toBeHidden();
+  await expect(page.locator('.room--exit .feedback--bad:visible')).toHaveCount(0);
   await expect(page.locator('#approved')).toBeVisible();
 });
 

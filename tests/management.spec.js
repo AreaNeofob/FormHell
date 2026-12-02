@@ -21,7 +21,7 @@ test('rooms unlock in order and the ending appears', async ({ page }) => {
 test('M1 accepts 3 or three, rejects others', async ({ page }) => {
   for (const v of ['4', '33', 'two']) {
     await page.fill('#m-headcount', v);
-    await expect(page.locator('.room--headcount .feedback--bad')).toBeVisible();
+    await expect(page.locator('.room--headcount .feedback--bad:visible')).not.toHaveCount(0);
     await expect(page.locator('.room--budget')).toBeHidden();
   }
   for (const v of ['3', 'three', 'THREE']) {
@@ -44,7 +44,7 @@ test('M2 wrong quarters', async ({ page }) => {
   await mgt.m1(page);
   for (const q of ['q1', 'q2', 'q3', 'q4']) {
     await page.check(`#${q}`);
-    await expect(page.locator('.room--budget .feedback--bad')).toBeVisible();
+    await expect(page.locator('.room--budget .feedback--bad:visible')).not.toHaveCount(0);
     await expect(page.locator('.room--delegation')).toBeHidden();
   }
 });
@@ -53,7 +53,7 @@ test('M3 upward delegation is rejected', async ({ page }) => {
   await mgt.m1(page); await mgt.m2(page);
   for (const id of ['m-delegate-hr', 'm-delegate-manager']) {
     await page.check(`#${id}`);
-    await expect(page.locator('.room--delegation .feedback--bad')).toBeVisible();
+    await expect(page.locator('.room--delegation .feedback--bad:visible')).not.toHaveCount(0);
     await expect(page.locator('.room--effective')).toBeHidden();
   }
 });
@@ -68,14 +68,14 @@ test('M4 accepts the common date formats and nothing else', async ({ page }) => 
   for (const v of ['1996-08-22', '1996', '21/08/96', 'Before', '21 08 1996']) {
     await page.fill('#m-effective', v);
     expect(await valid(), v).toBe(false);
-    await expect(page.locator('.room--effective .feedback--bad')).toBeVisible();
+    await expect(page.locator('.room--effective .feedback--bad:visible')).not.toHaveCount(0);
   }
 });
 
 test('M5 rejects a wrong code', async ({ page }) => {
   await mgt.m1(page); await mgt.m2(page); await mgt.m3(page); await mgt.m4(page);
   await page.fill('#m-code', '3-Q4-1996-REPLACEMENT');
-  await expect(page.locator('.room--code .feedback--bad')).toBeVisible();
+  await expect(page.locator('.room--code .feedback--bad:visible')).not.toHaveCount(0);
   await expect(page.locator('#severance')).toBeHidden();
   await page.fill('#m-code', '3-q5-1996-replacement');
   await expect(page.locator('#severance')).toBeVisible();

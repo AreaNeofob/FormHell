@@ -369,7 +369,25 @@ Clause 15 as written lists clauses 3, 5 and 9, but C4 replaces 5 with 7. **Answe
 
 **Answers: `THE UNDERSIGNED` / `THE APPLICANT` / `SCHEDULE A`** (`THE LAWS OF SCHEDULE A` is also accepted). The pre-amendment answers are rejected.
 
-### Rejected submissions
+### Wrong-answer replies
+
+Every wrong option in a choice room has its own reply: the game's easter eggs. A few examples:
+
+- **M2:** "Q3 is when Finance is on holiday. Nothing leaves in Q3."
+- **L3:** "Sweden has reviewed your case and would prefer not to be involved."
+- **I2:** "Human Resources drinks tea. This has been noted on your file."
+- **H2:** "Nobody has served exactly as long as you. Not even you."
+- **H3:** "The applicant’s line manager is the reviewer. You have notified yourself."
+- **Room 4:** "You have not read the terms. Nobody has. Claiming otherwise is over-consent."
+
+How it works:
+
+- **Single-choice rooms** (Room 2, Room 3, M2, M3, L1, L3, I2, I4, H2, H4): each rejectable option has a `.feedback--bad.feedback--<slug>` message, shown by `.room--<room>:not(:has(<answer>)):has(#<option>:checked) .feedback--<slug>`. Rejections stay on file, so each further wrong answer adds its reply to the ones already showing. They all disappear once the room is solved.
+- **Checkbox rooms** (Room 4, L4, I3, H3): each forbidden box has its own reply while it is ticked. In L4, "You" without the right clauses keeps the general "Survival claim rejected" message (`.feedback--you`).
+- **Text rooms** have one reply for any wrong answer. CSS can't tell *which* wrong text was typed: a text box has one `pattern`, so it is only valid or invalid, and the `value` attribute CSS can match doesn't follow typing. A reply for, say, `CANCEL` in Room 1 would need JavaScript.
+- Reply classes are only unique within a room (Room 3 and M3 both have `.feedback--manager`), so CSS rules and tests always scope them to their room.
+
+## Rejected submissions
 
 L1 and L3 use rejected submissions; see "Rejected submissions" below.
 
@@ -639,7 +657,7 @@ The top-right corner of the opening screen shows `Control No. DEA-0-0-0001` in s
 
 - **Bump it by one in every pull request that changes the game** (`0001` → `0002` …), keeping four digits. Docs-only and test-only changes don't bump it.
 - The number lives in one place: `<p class="control-no">` in the masthead of `src/index.html`, followed by the "Complaints" link (see Sharing).
-- Version history: `0001` is the release after the processing-time clock (PR #13). `0002` introduced the build step. `0003` is the accessibility pass. `0004` adds the Legal track. `0005` removes printing from the endings. `0006` fixes the layout on iPhone Safari. `0007` makes the Legal track harder (Agreement panel, Schedules and amendments). `0008` adds rejected submissions to Legal L1 and L3. `0009` rolls them out to Rooms 2–3 and M2–M3. `0010` adds the Intern track. `0011` gives every single-answer room five or six options with identical markers. `0012` orders the case file like the track cards. `0013` adds commendations for flawless tracks. `0014` adds case references. `0015` adds departmental objectives. `0016` adds regulation (par) times. `0017` adds the HR track. `0018` adds link-preview tags. `0019` adds the links to the repository.
+- Version history: `0001` is the release after the processing-time clock (PR #13). `0002` introduced the build step. `0003` is the accessibility pass. `0004` adds the Legal track. `0005` removes printing from the endings. `0006` fixes the layout on iPhone Safari. `0007` makes the Legal track harder (Agreement panel, Schedules and amendments). `0008` adds rejected submissions to Legal L1 and L3. `0009` rolls them out to Rooms 2–3 and M2–M3. `0010` adds the Intern track. `0011` gives every single-answer room five or six options with identical markers. `0012` orders the case file like the track cards. `0013` adds commendations for flawless tracks. `0014` adds case references. `0015` adds departmental objectives. `0016` adds regulation (par) times. `0017` adds the HR track. `0018` adds link-preview tags. `0019` adds the links to the repository. `0020` gives every wrong option its own reply.
 
 ## Rejected submissions
 
@@ -721,6 +739,7 @@ What the suite covers:
 | `management.spec.js` | Management route, every wrong answer, M4 date formats, arrow keys, un-solving. |
 | `dispositions.spec.js` | All fourteen endings (rail, scorecard), alternative answers, amending, the case file. |
 | `layout.spec.js` | At iPhone width (390 px): nothing is wider than the screen on the opening screen or on any track and its ending; the restore panel and the objectives; the case file follows an ending without a large gap; the loading percentage reaches 99. |
+| `replies.spec.js` | Every wrong option in a single-choice room has its own reply, and they add up; every forbidden box in a checkbox room has its own reply while ticked. |
 | `rejections.spec.js` | Rejected submissions in Rooms 2–3 and M2–M3: permanent, counted, messages hide once solved; each alternative is free and can be taken back either way; Exemplary lost; hidden tracks not counted. |
 | `hr.spec.js` | HR route, the personnel file matching the Standard answers, H1/H3/H5 answers, the alternative ending, ratings. (Its rejected submissions are in `rejections.spec.js`.) |
 | `intern.spec.js` | Intern route, orientation notes, wrong answers, the alternative ending, ratings. (Its rejected submissions are in `rejections.spec.js`.) |
