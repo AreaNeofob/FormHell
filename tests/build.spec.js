@@ -45,3 +45,13 @@ test('every condition fragment is a :has/:is/:not chain', () => {
     expect(value, name).toMatch(/^(:has\(|:is\(|:not\(|\{\{)/);
   }
 });
+
+test('CI runs in the Playwright image that matches the installed @playwright/test', () => {
+  const root = path.join(__dirname, '..');
+  const version = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).devDependencies['@playwright/test'];
+  const workflow = fs.readFileSync(path.join(root, '.github', 'workflows', 'tests.yml'), 'utf8');
+  expect(version).toMatch(/^\d+\.\d+\.\d+$/); // pinned, so the image tag can match exactly
+  expect(workflow).toContain(`image: mcr.microsoft.com/playwright:v${version}-noble`);
+  expect(workflow).not.toContain('playwright install');
+});
+
