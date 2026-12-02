@@ -37,7 +37,7 @@ test('rooms unlock in order and the ending appears', async ({ page }) => {
 
 test('H1 wants the file number, not the status', async ({ page }) => {
   await page.fill('#h-label', 'unassigned');
-  await expect(page.locator('#room-h1 .feedback--bad')).toBeVisible();
+  await expect(page.locator('#room-h1 .feedback--bad:visible')).not.toHaveCount(0);
   await expect(page.locator('#room-h2')).toBeHidden();
   await page.fill('#h-label', '4471');
   await expect(page.locator('#room-h2')).toBeVisible();
@@ -49,7 +49,7 @@ test('H3 wants exactly the emergency and the terms', async ({ page }) => {
   await expect(page.locator('#room-h4')).toBeVisible();
   for (const id of ['h-notify-family', 'h-notify-authorities', 'h-notify-applicant', 'h-notify-manager']) {
     await page.check(`#${id}`);
-    await expect(page.locator('#room-h3 .feedback--bad')).toBeVisible();
+    await expect(page.locator('#room-h3 .feedback--bad:visible')).not.toHaveCount(0);
     await expect(page.locator('#room-h4')).toBeHidden();
     await page.uncheck(`#${id}`);
     await expect(page.locator('#room-h4')).toBeVisible();
@@ -63,7 +63,7 @@ test('H5 accepts the earlier answers, with or without "the"', async ({ page }) =
   await hr.h5(page);
   await expect(page.locator('#returned')).toBeVisible();
   await page.fill('#h-slip-interview', 'signed');
-  await expect(page.locator('#room-h5 .feedback--bad')).toBeVisible();
+  await expect(page.locator('#room-h5 .feedback--bad:visible')).not.toHaveCount(0);
   await expect(page.locator('#returned')).toBeHidden();
   await page.fill('#h-slip-interview', 'UNSIGNED');
   await page.fill('#h-slip-emergency', 'Emergency');

@@ -37,6 +37,7 @@ There is more on the page than the main route:
 
 - **Assistance** is available in some rooms. It is logged.
 - **Three policy violations** per track are hidden in places a careful applicant would not look.
+- **Wrong answers talk back:** every wrong option in a choice room gets its own reply.
 - **Alternative dispositions:** nine answers across the five tracks are wrong in exactly the right way, and each leads to its own ending. Amend your answers to find the others.
 - **A case file** collects every ending you file during your visit: fourteen in total, redacted until found.
 - **Commendations:** finish a track with no assistance, no violations and no rejected submissions, and you can claim a commendation for your case file.
