@@ -6,6 +6,8 @@
 
 No JavaScript, external assets, libraries, network requests, or saved data are used.
 
+Found a bug, a typo or a loophole? [File a complaint](https://github.com/AreaNeofob/FormHell/issues/new): the game's footer links here too.
+
 <p>
   <img src="docs/screenshot-room.png" alt="Room 1, Identity Verification: a wrong name is rejected with “No living identity found in our records.”" width="49%">
   <img src="docs/screenshot-ending.png" alt="The Intern track's ending, Orientation complete, with a commendation and the performance review" width="49%">

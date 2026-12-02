@@ -60,5 +60,11 @@ test('the red alert replays after switching back to the standard track', async (
 });
 
 test('the masthead shows the control number', async ({ page }) => {
-  await expect(page.locator('.control-no')).toHaveText(/^Control No\. DEA-0-0-\d{4}$/);
+  await expect(page.locator('.control-no')).toHaveText(/^Control No\. DEA-0-0-\d{4} · Complaints$/);
+});
+
+test('the repository is linked from the masthead corner and the footer', async ({ page }) => {
+  await expect(page.locator('.control-no a')).toBeVisible();
+  await expect(page.locator('.control-no a')).toHaveAttribute('href', 'https://github.com/AreaNeofob/FormHell/issues');
+  await expect(page.locator('.site-footer a', { hasText: 'File a complaint' })).toBeVisible();
 });

@@ -16,7 +16,16 @@ test('contains no JavaScript', () => {
 });
 
 test('loads nothing from the network', () => {
-  expect(html).not.toMatch(/\b(src|href)\s*=\s*"(https?:)?\/\//i);
+  // Plain <a> links are allowed: following one is the player's choice, not something the page loads.
+  const withoutLinks = html.replace(/<a\s[^>]*>/gi, '');
+  expect(withoutLinks).not.toMatch(/\b(src|href)\s*=\s*"(https?:)?\/\//i);
+});
+
+test('outside links only go to the game\'s own repository', () => {
+  const links = [...html.matchAll(/<a\s[^>]*href="(https?:[^"]*)"/gi)].map((m) => m[1]);
+  expect(links.length).toBeGreaterThanOrEqual(3);
+  for (const link of links) expect(link).toMatch(/^https:\/\/github\.com\/AreaNeofob\/FormHell(\/|$)/);
+  expect(links).toContain('https://github.com/AreaNeofob/FormHell/issues/new');
   expect(css).not.toMatch(/url\(\s*['"]?(https?:)?\/\//i);
   expect(css).not.toMatch(/@import/i);
 });
@@ -86,7 +95,7 @@ test('the README screenshots exist', () => {
 });
 
 test('has a version number disguised as a control number', () => {
-  expect(html).toMatch(/<p class="control-no">Control No\. DEA-0-0-\d{4}<\/p>/);
+  expect(html).toMatch(/<p class="control-no">Control No\. DEA-0-0-\d{4} · <a href="[^"]+">Complaints<\/a><\/p>/);
 });
 
 test('hints, filing and claim buttons are one-way radios with unique names', () => {

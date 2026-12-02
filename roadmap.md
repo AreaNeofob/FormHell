@@ -49,7 +49,7 @@ Notes for adding a track:
 - **How:** follow the HR or Intern track as the pattern. Conditions go in `src/conditions.js`, endings in `ENDINGS` in `tests/helpers.js`. The case file and its counts, commendations, case references, the track timers and regulation time, the clock pause, ratings and the objectives each need the new track.
 
 ### More hidden content
-- Easter-egg answers with their own feedback. For example, typing `CANCEL` in Room 1 could get "Cancellation is not a name. Yet." (a second `pattern`-matched input state).
+- Easter-egg answers with their own feedback, **in choice rooms**: each wrong option can have its own reply, since every option is its own element. Text answers can't do this: a text box has one `pattern`, so CSS only knows valid or invalid, not *which* wrong text was typed (the `value` attribute doesn't follow typing). A reply for `CANCEL` in Room 1 would need JavaScript.
 - A fourth hidden violation per track, or one that only appears after another has been confessed.
 
 ### Making the Legal track harder still

@@ -885,6 +885,14 @@
     .ref-code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-weight: 800; letter-spacing: .06em; white-space: nowrap; }
     .disp .ref-code, .comm .ref-code { margin-left: .5rem; color: #6b6450; font-size: .8rem; }
     .restore { margin: 0 auto 3rem; }
+    /* Links to the repository: a quiet one in the masthead corner, a fuller one in the footer */
+    .control-no a { color: #9aa5ac; }
+    .control-no a:hover { color: var(--paper); }
+    .site-footer { margin: 0 auto; padding: 1.4rem 0 2.6rem; border-top: 1px solid rgb(233 228 213 / 18%); color: #a9aea6; font-size: .86rem; }
+    .site-footer p { margin: 0; max-width: 46rem; }
+    .site-footer strong { color: #d5d3c8; }
+    .site-footer a { color: #d5d3c8; }
+    .site-footer a:hover { color: var(--amber); }
     .restore-inner { border: 1px dashed rgb(233 228 213 / 40%); padding: 1rem clamp(1rem, 4vw, 1.6rem); color: #d5d3c8; }
     .restore summary { width: fit-content; color: var(--paper); }
     .restore p { margin: .8rem 0 0; }
@@ -926,7 +934,7 @@
 </head>
 <body>
   <header class="shell masthead">
-    <p class="control-no">Control No. DEA-0-0-0018</p>
+    <p class="control-no">Control No. DEA-0-0-0019 · <a href="https://github.com/AreaNeofob/FormHell/issues">Complaints</a></p>
     <p class="eyebrow">Department of Existential Administration · Form 0-0</p>
     <h1>FORM<br>HELL</h1>
     <p class="tagline">There is no cancel button.</p>
@@ -2349,6 +2357,10 @@
       </fieldset>
     </details>
   </section>
+
+  <footer class="shell site-footer">
+    <p><strong>Complaints Department.</strong> Found a bug, a typo or a loophole? <a href="https://github.com/AreaNeofob/FormHell/issues/new">File a complaint</a>. Complaints are read, eventually. Form Hell is open source: <a href="https://github.com/AreaNeofob/FormHell">read the source</a>, at your own risk; it contains the answers.</p>
+  </footer>
 
   <main class="withdrawn" aria-labelledby="withdrawn-title">
     <div>

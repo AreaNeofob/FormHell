@@ -442,7 +442,7 @@ FormHell/
 └── README.md       # Player-facing overview
 ```
 
-The published `index.html` is self-contained: it works offline, uses no libraries, stores no data, makes no network requests and contains no JavaScript. `preview.png` is the one exception to "one file": it exists only for link previews (see Sharing), and the game never loads it.
+The published `index.html` is self-contained: it works offline, uses no libraries, stores no data, makes no network requests and contains no JavaScript. `preview.png` is the one exception to "one file": it exists only for link previews (see Sharing), and the game never loads it. Ordinary `<a>` links to the repository are allowed: following one is the player's choice, not something the page loads.
 
 The game is published with GitHub Pages from `main` (root folder) at <https://areaneofob.github.io/FormHell/>. Every merge to `main` redeploys it automatically. An empty `.nojekyll` file tells Pages to serve the files as they are, without running them through Jekyll, which would otherwise treat the double braces in `src/` and the docs as template code.
 
@@ -623,6 +623,10 @@ Implementation notes:
 - **Meta tags aren't network requests:** the page never fetches `og:image`; only the sites showing the link do. The "loads nothing from the network" test checks `src`/`href` attributes, which these tags don't use.
 - **README screenshots:** `docs/screenshot-room.png` (Room 1 rejecting a wrong name, so no answers are shown) and `docs/screenshot-ending.png` (the Intern ending, with the clock wound forward to a plausible time). They sit side by side at the top of the README.
 - **Regenerating:** `npm run screenshots` (`scripts/screenshots.js`) rebuilds all three images from the built `index.html` with reduced motion. It hides the sticky progress rail for the shots. Run it after visual changes to the opening screen, Room 1 or the endings.
+- **Links to the repository**, so players can report problems:
+  - In the masthead corner, after the control number: `Control No. DEA-0-0-NNNN · Complaints`, linking to the repository's issues.
+  - A **Complaints Department** footer at the bottom of the page: "Found a bug, a typo or a loophole? File a complaint" (links to a new issue). "Form Hell is open source: read the source, at your own risk; it contains the answers." The cancel ending hides it with everything else.
+  - Every outside link must go to `https://github.com/AreaNeofob/FormHell`; a test checks this.
 - **Caching:** preview services cache the image for a while, so a new `preview.png` can take days to show up in existing shares.
 
 ## Printing (removed)
@@ -634,8 +638,8 @@ Endings used to have a "View print-ready …" button and a print stylesheet that
 The top-right corner of the opening screen shows `Control No. DEA-0-0-0001` in small, muted monospace. To players it's one more piece of bureaucratic decoration, like the control numbers printed on real government forms. The last group is actually the game's version number, so the owner can check which version GitHub Pages is serving.
 
 - **Bump it by one in every pull request that changes the game** (`0001` → `0002` …), keeping four digits. Docs-only and test-only changes don't bump it.
-- The number lives in one place: `<p class="control-no">` in the masthead of `src/index.html`.
-- Version history: `0001` is the release after the processing-time clock (PR #13). `0002` introduced the build step. `0003` is the accessibility pass. `0004` adds the Legal track. `0005` removes printing from the endings. `0006` fixes the layout on iPhone Safari. `0007` makes the Legal track harder (Agreement panel, Schedules and amendments). `0008` adds rejected submissions to Legal L1 and L3. `0009` rolls them out to Rooms 2–3 and M2–M3. `0010` adds the Intern track. `0011` gives every single-answer room five or six options with identical markers. `0012` orders the case file like the track cards. `0013` adds commendations for flawless tracks. `0014` adds case references. `0015` adds departmental objectives. `0016` adds regulation (par) times. `0017` adds the HR track. `0018` adds link-preview tags.
+- The number lives in one place: `<p class="control-no">` in the masthead of `src/index.html`, followed by the "Complaints" link (see Sharing).
+- Version history: `0001` is the release after the processing-time clock (PR #13). `0002` introduced the build step. `0003` is the accessibility pass. `0004` adds the Legal track. `0005` removes printing from the endings. `0006` fixes the layout on iPhone Safari. `0007` makes the Legal track harder (Agreement panel, Schedules and amendments). `0008` adds rejected submissions to Legal L1 and L3. `0009` rolls them out to Rooms 2–3 and M2–M3. `0010` adds the Intern track. `0011` gives every single-answer room five or six options with identical markers. `0012` orders the case file like the track cards. `0013` adds commendations for flawless tracks. `0014` adds case references. `0015` adds departmental objectives. `0016` adds regulation (par) times. `0017` adds the HR track. `0018` adds link-preview tags. `0019` adds the links to the repository.
 
 ## Rejected submissions
 
@@ -712,7 +716,7 @@ What the suite covers:
 |---|---|
 | `accessibility.spec.js` | axe scans of key states (including a claimed commendation, the restore panel and the objectives), status regions in every room, proceed links and their targets, readable text for the clock and case file, the red-flash limit. |
 | `build.spec.js` | `index.html` is up to date with `src/`, plus the build script's expansion and error handling, the same output from a CRLF (Windows) checkout, and `.gitattributes` forcing LF. |
-| `static.spec.js` | Ground rules checked in the source: no JavaScript, no network loads, no `:has()` inside `:has()`, no `min`/`max`/`step` or number/date inputs, autocorrect off on text answers, the control number, unique one-way radios (hints, filing, commendation claims, cancel), link-preview tags with a 1200 x 630 `preview.png`, and the README's screenshots existing. |
+| `static.spec.js` | Ground rules checked in the source: no JavaScript, no network loads, no `:has()` inside `:has()`, no `min`/`max`/`step` or number/date inputs, autocorrect off on text answers, the control number, outside links only to the repository, unique one-way radios (hints, filing, commendation claims, cancel), link-preview tags with a 1200 x 630 `preview.png`, and the README's screenshots existing. |
 | `standard.spec.js` | Standard route, every wrong answer, letter case, un-solving, red alert. |
 | `management.spec.js` | Management route, every wrong answer, M4 date formats, arrow keys, un-solving. |
 | `dispositions.spec.js` | All fourteen endings (rail, scorecard), alternative answers, amending, the case file. |
