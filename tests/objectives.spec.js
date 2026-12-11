@@ -50,7 +50,7 @@ test('five objectives, none met at the start', async ({ page }) => {
   await expect(page.locator('.objectives-complete')).toBeHidden();
 });
 
-test('confessing every violation meets the objective and hands out its reference', async ({ page }) => {
+test('confessing every violation meets the objective and hands out its reference', { tag: '@long' }, async ({ page }) => {
   test.slow();
   await confessAll(page);
   // The last confession's note shows the reference
@@ -70,7 +70,7 @@ test('one violation short is not enough', async ({ page }) => {
   await expectMet(page, 'violations', false);
 });
 
-test('reaching the final disposition meets the objective and shows its reference', async ({ page }) => {
+test('reaching the final disposition meets the objective and shows its reference', { tag: '@long' }, async ({ page }) => {
   test.slow();
   for (const ending of ['approved', 'severance', 'executed']) await reach(page, ending);
   await expect(page.locator('#final .finale-ref .ref-code')).toHaveText(REF.final);

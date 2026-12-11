@@ -61,3 +61,16 @@ test('WebKit gets twice the default time per test (slow on Windows, issue #45)',
   expect(webkit.timeout).toBe(60_000);
   for (const name of ['chromium', 'firefox']) expect(config.projects.find((p) => p.name === name).timeout).toBeUndefined();
 });
+
+test('the long multi-track tests are tagged, and only WebKit on Windows skips them (issue #45)', () => {
+  const fs = require('fs');
+  const tagged = fs.readdirSync(__dirname).filter((f) => f.endsWith('.spec.js'))
+    .flatMap((f) => fs.readFileSync(path.join(__dirname, f), 'utf8').match(/\{ tag: '@long' \}/g) || []);
+  expect(tagged.length).toBe(7);
+  const config = require('../playwright.config.js');
+  const webkit = config.projects.find((p) => p.name === 'webkit');
+  if (process.platform === 'win32') expect(String(webkit.grepInvert)).toBe('/@long/');
+  else expect(webkit.grepInvert).toBeUndefined();
+  for (const name of ['chromium', 'firefox']) expect(config.projects.find((p) => p.name === name).grepInvert).toBeUndefined();
+});
+

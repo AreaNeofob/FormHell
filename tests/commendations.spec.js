@@ -74,7 +74,7 @@ test('flaws are counted per track', async ({ page }) => {
   await expect(page.locator('#approved .commend-stamp')).toBeVisible();
 });
 
-test('two endings on one track count once; all five tracks complete the set', async ({ page }) => {
+test('two endings on one track count once; all five tracks complete the set', { tag: '@long' }, async ({ page }) => {
   test.slow();
   await reach(page, 'hired');
   await claim(page, 'hired');
