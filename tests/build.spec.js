@@ -55,3 +55,9 @@ test('CI runs in the Playwright image that matches the installed @playwright/tes
   expect(workflow).not.toContain('playwright install');
 });
 
+test('WebKit gets twice the default time per test (slow on Windows, issue #45)', () => {
+  const config = require('../playwright.config.js');
+  const webkit = config.projects.find((p) => p.name === 'webkit');
+  expect(webkit.timeout).toBe(60_000);
+  for (const name of ['chromium', 'firefox']) expect(config.projects.find((p) => p.name === name).timeout).toBeUndefined();
+});
