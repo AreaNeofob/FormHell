@@ -100,6 +100,8 @@ npm run screenshots      # regenerate preview.png and the README screenshots in 
 
 On Windows, `.gitattributes` makes Git check files out with LF line endings. A clone made before it was added still has CRLF files; the build copes with that, but to convert the files, run `git rm -r --cached -q .` and then `git reset --hard` (this discards uncommitted changes).
 
+On a slower computer, if long WebKit tests time out, run fewer browsers at once: `npx playwright test --workers=2`. WebKit already gets twice the usual time per test.
+
 On macOS 27, Playwright's Firefox can't start by default ("Could not find profile folder"); the test config works around this automatically. If a browser still fails to start (every test for that browser fails at `browserType.launch`), reinstall it with `npx playwright install --force firefox` (or `chromium`/`webkit`). To skip it locally, run the others, e.g. `npx playwright test --project=chromium --project=webkit`. CI always runs all three.
 
 The build script, tests and their tooling are separate from the game, which still has no dependencies.

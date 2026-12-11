@@ -28,6 +28,8 @@ module.exports = defineConfig({
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'], viewport: { width: 1000, height: 900 }, ...localChromium } },
     { name: 'firefox', use: { ...devices['Desktop Firefox'], viewport: { width: 1000, height: 900 }, ...macFirefox } },
-    { name: 'webkit', use: { ...devices['Desktop Safari'], viewport: { width: 1000, height: 900 } } },
+    // WebKit gets twice the default 30 s per test. Playwright's WebKit is slow on Windows, and with
+    // many workers the longest tests (several whole tracks in a row) timed out there (issue #45).
+    { name: 'webkit', timeout: 60_000, use: { ...devices['Desktop Safari'], viewport: { width: 1000, height: 900 } } },
   ],
 });
