@@ -94,7 +94,7 @@ test('every ending has the track time and regulation rows', async ({ page }) => 
   }
 });
 
-test('the regulation-time objective is met when all three main tracks are within time', async ({ page }) => {
+test('the regulation-time objective is met when all three main tracks are within time', { tag: '@long' }, async ({ page }) => {
   test.slow();
   for (const ending of ['approved', 'severance', 'executed']) await reach(page, ending);
   await expect(page.locator('.finale-par')).toBeVisible();
@@ -104,7 +104,7 @@ test('the regulation-time objective is met when all three main tracks are within
   await expect(page.locator('.obj--par .obj-ref')).toHaveText(REF.par);
 });
 
-test('one main track over time misses the regulation-time objective', async ({ page }) => {
+test('one main track over time misses the regulation-time objective', { tag: '@long' }, async ({ page }) => {
   test.slow();
   for (const ending of ['approved', 'severance']) await reach(page, ending);
   await finishAt(page, 'legal', PAR.legal * 60000);

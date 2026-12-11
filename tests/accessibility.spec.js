@@ -178,7 +178,7 @@ test.describe('proceed links', () => {
     }
   });
 
-  test('alternative answers link to their ending', async ({ page }) => {
+  test('alternative answers link to their ending', { tag: '@long' }, async ({ page }) => {
     test.slow(); // reaches eight endings
     for (const [ending, room] of [['perpetual', '#room-2'], ['escalation', '#room-3'], ['assumed', '#room-4'], ['neverhappened', '#room-m2'], ['selfmanaged', '#room-m3'], ['selfgoverning', '#room-l3'], ['clauseten', '#room-l4'], ['conflict', '#room-h4']]) {
       await reach(page, ending);

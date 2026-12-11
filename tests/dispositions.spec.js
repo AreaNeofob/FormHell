@@ -85,7 +85,7 @@ test.describe('case file', () => {
     expect(await filedCount(page)).toBe(1);
   });
 
-  test('is complete when all fourteen are filed', async ({ page }) => {
+  test('is complete when all fourteen are filed', { tag: '@long' }, async ({ page }) => {
     test.slow(); // plays through every ending
     const order = ['perpetual', 'escalation', 'assumed', 'approved', 'neverhappened', 'selfmanaged', 'severance', 'selfgoverning', 'clauseten', 'executed', 'hired', 'oriented', 'conflict', 'returned'];
     for (const id of order) {

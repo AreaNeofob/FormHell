@@ -28,8 +28,10 @@ module.exports = defineConfig({
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'], viewport: { width: 1000, height: 900 }, ...localChromium } },
     { name: 'firefox', use: { ...devices['Desktop Firefox'], viewport: { width: 1000, height: 900 }, ...macFirefox } },
-    // WebKit gets twice the default 30 s per test. Playwright's WebKit is slow on Windows, and with
-    // many workers the longest tests (several whole tracks in a row) timed out there (issue #45).
-    { name: 'webkit', timeout: 60_000, use: { ...devices['Desktop Safari'], viewport: { width: 1000, height: 900 } } },
+    // WebKit gets twice the default 30 s per test: Playwright's WebKit is slow on Windows (issue #45).
+    // On Windows it also skips the tests tagged @long, which play several whole tracks in one page:
+    // with many workers they stall there for minutes (they pass when run alone), while CI's WebKit,
+    // Firefox and Chromium run them everywhere. Safari itself doesn't exist for Windows.
+    { name: 'webkit', timeout: 60_000, grepInvert: process.platform === 'win32' ? /@long/ : undefined, use: { ...devices['Desktop Safari'], viewport: { width: 1000, height: 900 } } },
   ],
 });
